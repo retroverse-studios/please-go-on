@@ -24,6 +24,18 @@ You need `dasm`, Stella and Python 3.11 or newer. `make` alone builds `build/ple
 | RESET | The book from the start |
 | Left difficulty switch | B (as it starts): scanlines, a terminal's look with no flicker. A: flicker, solid letters twice as tall that flicker at 30 a second. In Stella, F5 for A and F6 for B |
 
+## Play in the browser
+
+The landing page is `index.html`, published at <https://please-go-on.retroverse.studio/> from `main` with GitHub Pages. `play/` is the player, Stellerator 1.1.2, which runs `downloads/please-go-on.bin`. Its Picture button is the left difficulty switch.
+
+| Command | What it does |
+| --- | --- |
+| `make release` | Copies the built cartridge to `downloads/`, where the page plays it |
+| `make shots` | Takes the page's screenshots in `assets/` from the real picture: `tools/shots.py` plays a session in the 6507 model to find the frames, then in the atari-2600 checker to draw them |
+| `python3 kit/tools/check_page.py` | Opens the player in headless Chrome and checks the cartridge starts |
+
+The paintings are still to come: `art/README.md` has the prompts.
+
 ## Play in a terminal
 
 ```
@@ -55,3 +67,5 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `kit/` | The lab kit, copied in. Do not edit it here |
 | `tests/` | The model's tests, and `test_cart.py`, the cartridge against the model |
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |
+| `index.html`, `play/`, `assets/`, `downloads/` | The landing page, its player, its screenshots and the cartridge it plays |
+| `art/` | The prompts for the paintings |

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLEASE GO ON: a detective game for the Atari 2600 that you play by talking</title>
+<meta name="description" content="Gannet Rock, 1871. The lamp went dark for an hour and the supply boat is on the reef. Question four witnesses who answer the way ELIZA answered, on one Atari 2600 cartridge. Play it in your browser.">
+<meta property="og:title" content="PLEASE GO ON">
+<meta property="og:description" content="Four witnesses. One dark hour. Every word you learn is a clue. A detective game for the Atari 2600 that you play by talking.">
+<meta property="og:image" content="https://please-go-on.retroverse.studio/assets/reply.png">
+<meta property="og:url" content="https://please-go-on.retroverse.studio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090f'/%3E%3Cpath d='M12 30l2-20h4l2 20z' fill='%23efe6d2'/%3E%3Crect x='13' y='5' width='6' height='5' fill='%23f0a830'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* The landing page, in the manner of a 1981 games catalogue: a big painting,
+   bigger promises, and the real screen beside it. The five bands run from
+   the lighthouse's red to the lamp's amber, the colour of the cartridge's
+   letters. */
+:root {
+  --ink: #07090f; --night: #0d1424; --panel: #121a2c; --line: #263149;
+  --paper: #efe6d2; --dim: #a39d8f;
+  --brick: #8a2a1e; --red: #c8362f; --orange: #e0702e; --amber: #f0a830; --yellow: #f6d96b;
+  --display: "Anton", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --term: "VT323", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 18px/1.55 var(--body); overflow-x: hidden; }
+a { color: var(--amber); }
+a:hover { color: #fff; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 18px; }
+p { max-width: 40rem; }
+kbd { font: 600 .85em var(--cond); letter-spacing: .04em; border: 1px solid var(--line); background: var(--panel); padding: .05em .45em; white-space: nowrap; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; }
+
+.bands { display: block; height: 30px; background: linear-gradient(var(--brick) 0 20%, var(--red) 0 40%, var(--orange) 0 60%, var(--amber) 0 80%, var(--yellow) 0); }
+.bands.thin { height: 15px; }
+
+/* ---- top bar ---- */
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; flex-wrap: wrap; }
+.bar a { text-decoration: none; }
+.brand { font: 700 .95rem/1 var(--cond); letter-spacing: .34em; text-transform: uppercase; color: var(--paper); }
+.bar nav { display: flex; gap: 1.4rem; flex-wrap: wrap; font: 600 1rem var(--cond); letter-spacing: .12em; text-transform: uppercase; }
+.bar nav a { color: var(--dim); }
+.bar nav a:hover { color: var(--amber); }
+
+/* ---- type ---- */
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .01em; margin: 0; }
+h1 { font-size: clamp(4rem, 12.5vw, 10rem); }
+h2 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+h3 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+.over { font: 700 1rem/1 var(--cond); letter-spacing: .34em; text-transform: uppercase; color: var(--amber); margin: 0 0 1rem; }
+.shout { font: 700 clamp(1.3rem, 2.6vw, 1.75rem)/1.2 var(--cond); letter-spacing: .05em; text-transform: uppercase; color: var(--amber); margin: 1rem 0 .8rem; }
+.lede { font-size: 1.25rem; }
+.small { color: var(--dim); font-size: .92rem; }
+section { padding: 4.5rem 0; }
+
+/* ---- buttons ---- */
+.buttons { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.btn { display: inline-block; padding: .75rem 1.3rem .7rem; border: 3px solid var(--paper); color: var(--paper); text-decoration: none; font: 700 1.15rem/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #fff; border-color: #fff; }
+
+/* ---- hero ---- */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4.5rem; }
+.hero h1 span { display: block; color: var(--amber); }
+.boxwrap { position: relative; justify-self: center; width: min(100%, 25rem); }
+.box { position: relative; aspect-ratio: 3 / 4; background: var(--night); transform: rotate(2.5deg); box-shadow: -14px 18px 0 #000, -14px 18px 0 2px var(--line); border: 1px solid #000; overflow: hidden; }
+.box svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.box .title { position: absolute; left: 0; right: 0; top: 0; padding: 4% 6% 0; }
+.box .title b { display: block; font: 400 clamp(2.6rem, 9vw, 4.1rem)/.86 var(--display); text-transform: uppercase; color: var(--paper); text-shadow: 0 4px 0 #000; letter-spacing: .01em; }
+.box .title i { display: block; height: .7rem; margin: .7rem 0 .5rem; background: linear-gradient(var(--brick) 0 20%, var(--red) 0 40%, var(--orange) 0 60%, var(--amber) 0 80%, var(--yellow) 0); }
+.box .title small { font: 700 .8rem/1.2 var(--cond); letter-spacing: .26em; text-transform: uppercase; color: var(--amber); }
+.box .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: .55rem 6% .5rem; background: rgba(7, 9, 15, .82); font: 700 .78rem/1.2 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--paper); display: flex; justify-content: space-between; gap: .5rem; }
+.burst { position: absolute; left: -3.4rem; bottom: -2.6rem; width: 9.5rem; height: 9.5rem; display: grid; place-items: center; text-align: center;
+         background: var(--red); color: #fff; font: 400 1.35rem/1 var(--display); text-transform: uppercase; transform: rotate(-12deg);
+         clip-path: polygon(50% 0%,61% 12%,75% 6%,79% 21%,94% 21%,91% 36%,100% 50%,91% 64%,94% 79%,79% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,21% 79%,6% 79%,9% 64%,0% 50%,9% 36%,6% 21%,21% 21%,25% 6%,39% 12%); }
+.burst b { display: block; font-size: 2.2rem; font-weight: 400; color: var(--yellow); }
+.standin { position: absolute; right: -6px; top: -14px; z-index: 2; }
+
+/* ---- the shouted strip ---- */
+.strip { background: var(--amber); color: var(--ink); overflow: hidden; white-space: nowrap; padding: .55rem 0 .45rem; font: 400 1.6rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.strip span { display: inline-block; padding-left: 100%; animation: slide 30s linear infinite; }
+@keyframes slide { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .strip span { animation: none; padding-left: 1rem; } }
+
+.tag { display: inline-block; font: 700 .85rem/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; padding: .4rem .6rem .32rem; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); }
+.tag.real { background: var(--paper); color: var(--ink); }
+
+/* ---- the case ---- */
+.case { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.screen { position: relative; margin: 0; }
+.screen img { width: 100%; image-rendering: pixelated; background: #000; border: 5px solid var(--paper); }
+.screen .tag { position: absolute; right: -8px; top: -14px; }
+.screen figcaption { font: 600 1rem/1.3 var(--cond); letter-spacing: .04em; padding-top: .6rem; color: var(--dim); }
+
+.cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1.4rem; margin-top: 3rem; }
+.who { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--amber); padding: 1.2rem 1.2rem 1.3rem; display: flex; flex-direction: column; }
+.who h3 { font-size: 2rem; }
+.who .role { font: 700 .9rem/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--amber); margin: .45rem 0 .9rem; }
+.who p { margin: 0 0 1rem; }
+.says { margin-top: auto; background: #000; color: var(--amber); font: 1.45rem/1.05 var(--term); text-transform: uppercase; padding: .7rem .8rem .8rem; border: 1px solid var(--line); text-shadow: 0 0 6px rgba(240, 168, 48, .45); }
+
+/* ---- the talk, the real screens ---- */
+.truth { background: var(--paper); color: var(--ink); }
+.truth a { color: var(--brick); }
+.truth .over { color: var(--brick); }
+.truth .small { color: #5c574c; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 2rem 0; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; image-rendering: pixelated; border: 4px solid var(--ink); background: #000; }
+.shots figcaption { font: 600 1rem/1.3 var(--cond); letter-spacing: .04em; padding-top: .5rem; }
+.shots figcaption b { font: 400 1.4rem/1 var(--display); display: block; margin-bottom: .25rem; }
+.facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem 2rem; }
+.facts li { border-top: 4px solid var(--ink); padding-top: .6rem; }
+.facts b { display: block; font: 400 1.5rem/1.05 var(--display); text-transform: uppercase; margin-bottom: .3rem; }
+.eliza { background: var(--ink); color: var(--amber); font: 1.35rem/1.15 var(--term); padding: 1rem 1.2rem; margin: 1.6rem 0; max-width: 40rem; text-shadow: 0 0 6px rgba(240, 168, 48, .45); }
+.eliza span { color: #b07a22; }
+
+/* ---- play ---- */
+.playbox { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.player { width: 100%; max-width: 56rem; aspect-ratio: 4 / 3.85; border: 5px solid var(--paper); display: block; background: #000; margin-top: 1.6rem; }
+
+/* ---- shelf ---- */
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
+.book { border: 3px solid var(--line); padding: 1.1rem 1.1rem 1.2rem; position: relative; }
+.book.open { border-color: var(--amber); }
+.book .year { font: 400 3rem/1 var(--display); color: var(--amber); }
+.book h3 { font-size: 1.7rem; margin: .3rem 0 .6rem; }
+.book p { margin: 0; color: var(--dim); font-size: .98rem; }
+.book .tag { position: absolute; right: -8px; top: -14px; }
+
+.hero > *, .case > *, .two > *, .shots > *, .shelf > *, .cast > * { min-width: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+table { border-collapse: collapse; margin: 1.2rem 0; }
+th, td { text-align: left; padding: .5rem 1.2rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 700 .95rem var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+pre { background: var(--panel); border: 1px solid var(--line); padding: 1rem; overflow-x: auto; line-height: 1.5; margin: 0; }
+.help { border: 3px solid var(--amber); padding: 1.3rem 1.4rem; margin-top: 2rem; }
+.help h3 { font-size: 2rem; color: var(--amber); margin-bottom: .6rem; }
+footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; color: var(--dim); font-size: .92rem; }
+footer p { max-width: 52rem; }
+
+@media (max-width: 860px) {
+  .hero, .case, .two { grid-template-columns: 1fr; }
+  .shots, .shelf { grid-template-columns: 1fr; }
+  .boxwrap { width: min(100%, 21rem); }
+  .burst { left: -.6rem; bottom: -2.4rem; width: 7.5rem; height: 7.5rem; font-size: 1.05rem; }
+  .burst b { font-size: 1.7rem; }
+  section { padding: 3.2rem 0; }
+}
+</style>
+</head>
+<body>
+<div class="bands"></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="https://retroverse.studio/">Retroverse Studios</a>
+  <nav>
+    <a href="#play">Play</a>
+    <a href="#case">The case</a>
+    <a href="#talk">How you talk</a>
+    <a href="#rules">How to play</a>
+    <a href="https://github.com/retroverse-studios/please-go-on">Source</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="over">Retroverse Studios presents &middot; book one</p>
+      <h1>Please <span>go on</span></h1>
+      <p class="shout">Four witnesses. One dark hour. Every word is a clue.</p>
+      <p class="lede">Gannet Rock, 1871! The lamp went dark for an hour! By morning the supply boat was on the reef, and the keeper swears the light never went out. You have no gun, no magnifying glass and no notebook. You have words. Ask the right person the right question, and the truth comes out one sentence at a time.</p>
+      <div class="buttons">
+        <a class="btn go" href="#play">Play it now</a>
+        <a class="btn" href="downloads/please-go-on.bin" download>Take the cartridge</a>
+      </div>
+      <p class="small">For the Atari 2600. 128K, cartridge type 3E, no extra chips. Plays in your browser, in Stella, or on a Harmony, UnoCart or PlusCart.</p>
+    </div>
+    <div class="boxwrap">
+      <div class="box" role="img" aria-label="The box: PLEASE GO ON in tall letters over five bands of red and amber, above a lighthouse on a rock at night, its lamp dark, and a small boat broken on the reef below">
+        <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#05070f"/><stop offset=".45" stop-color="#16213f"/><stop offset=".72" stop-color="#3a3350"/><stop offset=".8" stop-color="#7a4a3c"/>
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1b2a44"/><stop offset="1" stop-color="#060a14"/>
+            </linearGradient>
+            <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8f8a80"/><stop offset=".35" stop-color="#efe6d2"/><stop offset="1" stop-color="#5d5a55"/>
+            </linearGradient>
+            <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5a1812"/><stop offset=".35" stop-color="#c8362f"/><stop offset="1" stop-color="#3d100c"/>
+            </linearGradient>
+            <radialGradient id="moonglow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#f6e7b8" stop-opacity=".55"/><stop offset="1" stop-color="#f6e7b8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="ember" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#f0a830" stop-opacity=".9"/><stop offset="1" stop-color="#f0a830" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="towerclip"><path d="M262 330 L338 330 L362 640 L238 640 Z"/></clipPath>
+          </defs>
+          <rect width="600" height="800" fill="url(#sky)"/>
+          <g fill="#efe6d2" opacity=".8">
+            <circle cx="60" cy="250" r="1.6"/><circle cx="130" cy="300" r="1.2"/><circle cx="520" cy="270" r="1.4"/><circle cx="440" cy="330" r="1.1"/>
+            <circle cx="210" cy="260" r="1"/><circle cx="560" cy="360" r="1.2"/><circle cx="90" cy="380" r="1"/><circle cx="380" cy="250" r="1.3"/>
+          </g>
+          <circle cx="455" cy="355" r="110" fill="url(#moonglow)"/>
+          <circle cx="455" cy="355" r="44" fill="#f3e6bd"/>
+          <path d="M330 372 q40 -34 92 -14 q30 -30 78 -6 q46 -10 70 22 q30 6 30 30 L600 420 L330 420 Z" fill="#1c2238"/>
+          <path d="M0 330 q50 -30 110 -8 q40 -26 96 -2 q30 10 20 34 L0 380 Z" fill="#141a2d"/>
+          <path d="M0 520 L600 520 L600 800 L0 800 Z" fill="url(#sea)"/>
+          <path d="M0 520 q75 -10 150 0 t150 0 t150 0 t150 0" stroke="#7a4a3c" stroke-width="3" fill="none" opacity=".6"/>
+          <!-- the rock -->
+          <path d="M150 700 L200 640 L236 628 L262 600 L340 600 L372 626 L420 640 L470 700 L510 800 L120 800 Z" fill="#10131c"/>
+          <path d="M200 640 L236 628 L262 600 L300 606 L262 650 L220 660 Z" fill="#232838"/>
+          <!-- the cottage, one window lit -->
+          <path d="M170 690 L190 650 L250 640 L250 700 Z" fill="#10131c"/>
+          <path d="M176 622 L240 622 L240 660 L176 660 Z" fill="#2a2a33"/>
+          <path d="M168 624 L208 596 L248 624 Z" fill="#1a1a22"/>
+          <rect x="214" y="633" width="14" height="14" fill="#f0a830"/>
+          <circle cx="221" cy="640" r="22" fill="url(#ember)" opacity=".7"/>
+          <!-- the tower -->
+          <path d="M262 330 L338 330 L362 640 L238 640 Z" fill="url(#tower)"/>
+          <g clip-path="url(#towerclip)">
+            <rect x="220" y="390" width="160" height="44" fill="url(#band)"/>
+            <rect x="220" y="490" width="160" height="44" fill="url(#band)"/>
+            <rect x="220" y="590" width="160" height="50" fill="url(#band)"/>
+          </g>
+          <rect x="290" y="440" width="12" height="20" fill="#0b0d14"/>
+          <rect x="294" y="545" width="12" height="20" fill="#0b0d14"/>
+          <!-- the gallery and the dark lantern -->
+          <rect x="246" y="318" width="108" height="14" fill="#1b1b22"/>
+          <path d="M248 318 L248 300 M262 318 L262 300 M276 318 L276 300 M290 318 L290 300 M304 318 L304 300 M318 318 L318 300 M332 318 L332 300 M346 318 L346 300 M352 318 L352 300" stroke="#2c2c36" stroke-width="3"/>
+          <rect x="246" y="298" width="108" height="5" fill="#2c2c36"/>
+          <rect x="266" y="246" width="68" height="56" fill="#05060a" stroke="#3a3a46" stroke-width="4"/>
+          <path d="M283 246 L283 302 M300 246 L300 302 M317 246 L317 302" stroke="#3a3a46" stroke-width="3"/>
+          <path d="M258 248 Q300 196 342 248 Z" fill="#c8362f"/>
+          <path d="M258 248 Q300 196 342 248" stroke="#5a1812" stroke-width="3" fill="none"/>
+          <rect x="297" y="190" width="6" height="22" fill="#2c2c36"/>
+          <circle cx="300" cy="188" r="6" fill="#2c2c36"/>
+          <!-- no beam: the light is out -->
+          <!-- the sea's crests -->
+          <g stroke="#9fb1c9" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round">
+            <path d="M20 590 q20 -12 40 0 t40 0"/><path d="M480 570 q20 -12 40 0 t40 0"/><path d="M70 660 q24 -14 48 0 t48 0"/>
+            <path d="M500 650 q24 -14 48 0 t48 0"/><path d="M10 740 q30 -16 60 0 t60 0"/><path d="M520 740 q30 -16 60 0"/>
+          </g>
+          <!-- the boat on the reef -->
+          <g transform="translate(560 676) rotate(14) scale(-1 1)">
+            <path d="M0 0 L110 0 L92 26 L14 26 Z" fill="#3a2418"/>
+            <path d="M0 0 L110 0" stroke="#7a5236" stroke-width="3"/>
+            <path d="M52 0 L58 -88" stroke="#3a2418" stroke-width="5"/>
+            <path d="M58 -84 L96 -20 L56 -14 Z" fill="#cfc4ad" opacity=".85"/>
+            <circle cx="18" cy="-6" r="4" fill="#f0a830"/>
+            <circle cx="18" cy="-6" r="16" fill="url(#ember)" opacity=".8"/>
+          </g>
+          <path d="M440 712 L470 692 L496 708 L530 696 L580 722 L540 736 L470 734 Z" fill="#0c0f17"/>
+          <g stroke="#dfe6ef" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round">
+            <path d="M432 708 q12 -18 26 -6"/><path d="M566 714 q14 -20 30 -4"/>
+          </g>
+          <!-- rain -->
+          <g stroke="#9fb1c9" stroke-width="1.4" opacity=".22">
+            <path d="M40 420 l-14 40 M140 380 l-14 40 M230 450 l-14 40 M420 430 l-14 40 M520 470 l-14 40 M90 520 l-14 40 M370 500 l-14 40 M560 400 l-14 40 M180 560 l-14 40 M470 580 l-14 40"/>
+          </g>
+        </svg>
+        <div class="title"><b>Please go on</b><i></i><small>Book one &middot; The Dark Light, 1871</small></div>
+        <div class="foot"><span>1 player &middot; joystick</span><span>128K cartridge</span></div>
+      </div>
+      <span class="tag standin">Stand-in painting</span>
+      <div class="burst"><span><b>3</b>endings<br>to find!</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="strip" aria-hidden="true"><span>Who put the light out? &nbsp;&bull;&nbsp; Why do you ask? &nbsp;&bull;&nbsp; Please go on &nbsp;&bull;&nbsp; Tell me about the boat &nbsp;&bull;&nbsp; 4 witnesses! &nbsp;&bull;&nbsp; 105 rules! &nbsp;&bull;&nbsp; 21 words to find! &nbsp;&bull;&nbsp; 3 endings! &nbsp;&bull;&nbsp; No typing! Just a joystick! &nbsp;&bull;&nbsp; Mind the stairs! They are wet!</span></div>
+
+<div class="wrap">
+<section id="case">
+  <div class="case">
+    <div>
+      <p class="over">Gannet Rock &middot; 1871 &middot; the case</p>
+      <h2>The lamp went out! The keeper says it didn't!</h2>
+      <p class="lede">A light on a rock in the sea has one job: to burn all night, every night. For one hour, the one on Gannet Rock did not. The supply boat went onto the reef in the dark, and the Board of Lights wants to know why.</p>
+      <p>Four people were on the rock that night. One of them is mistaken. One of them is lying. One of them will not say anything at all until you name the right thing. Act one: did the light go out? Act two: who let it, and why?</p>
+    </div>
+    <figure class="screen">
+      <img src="assets/opening.png" width="560" height="520" alt="The real screen: THE DARK LIGHT, GANNET ROCK, 1871, and the case in amber letters on black" loading="lazy">
+      <span class="tag real">As played</span>
+      <figcaption>The opening, on the cartridge. Amber letters, 24 to a line, the way a terminal printed them.</figcaption>
+    </figure>
+  </div>
+
+  <div class="cast">
+    <article class="who">
+      <h3>Abel Rusk</h3>
+      <p class="role">The head keeper</p>
+      <p>Old, warm and sure of himself. Says the lamp never went out, and he means every word of it.</p>
+      <p class="says">A visitor, in this? Sit by the stove. The glass is falling fast.</p>
+    </article>
+    <article class="who">
+      <h3>Tom Pardoe</h3>
+      <p class="role">The assistant keeper</p>
+      <p>Short with you and busy. Push too hard, too soon, and his face closes like a door. Some words calm him.</p>
+      <p class="says">I've work to do. Make it quick.</p>
+    </article>
+    <article class="who">
+      <h3>Nell Rusk</h3>
+      <p class="role">The keeper's daughter</p>
+      <p>Kind, quick and always putting the kettle on. She will tell you anything you ask. Listen to all of it.</p>
+      <p class="says">Oh! Hello. You'll want tea. Father is resting.</p>
+    </article>
+    <article class="who">
+      <h3>Mr Fenwick</h3>
+      <p class="role">Inspector, Board of Lights</p>
+      <p>From the Board of Lights, with his ledgers. He speaks only in particulars, and only when you give him some.</p>
+      <p class="says">Fenwick. Board of Lights. And you are?</p>
+    </article>
+  </div>
+</section>
+</div>
+
+<div class="truth"><div class="wrap">
+<section id="talk">
+  <p class="over">The small print, in large print</p>
+  <h2>You solve it by talking</h2>
+  <p class="lede">There is no map, no inventory and no GO NORTH. You question people, and that is all you do. Each witness answers the way ELIZA answered.</p>
+  <p>ELIZA was written by Joseph Weizenbaum at MIT in 1966. It was the first program people talked to, and many of them were sure it understood. It did not. It looked for a keyword, matched a pattern, turned your I into its YOU, and handed your own words back as a question. When it had nothing to say, it said PLEASE GO ON. Every witness on Gannet Rock is a script for that same engine.</p>
+  <div class="eliza" aria-label="ELIZA talking, from Weizenbaum's paper of 1966">
+    <span>&gt; MEN ARE ALL ALIKE.</span><br>
+    IN WHAT WAY<br>
+    <span>&gt; WELL, MY BOYFRIEND MADE ME COME HERE.</span><br>
+    YOUR BOYFRIEND MADE YOU COME HERE
+  </div>
+  <p class="small">ELIZA with its DOCTOR script, from Weizenbaum's paper of 1966. The witnesses on Gannet Rock run on the same rules. Their answers are for you to find.</p>
+
+  <div class="shots">
+    <figure><img src="assets/greeting.png" width="560" height="520" alt="The real screen: Abel Rusk greets you, and below are the groups of words FOLK, ASK, THING, DO and TALK" loading="lazy"><figcaption><b>1. Meet them</b>Pick a witness. They speak first. Below the talk are the words you hold, in five groups.</figcaption></figure>
+    <figure><img src="assets/sentence.png" width="560" height="520" alt="The real screen: the sentence WHAT HAPPENED being built from the word list" loading="lazy"><figcaption><b>2. Build a sentence</b>Left and right change the group, up and down choose a word, fire adds it. Hold fire to say it.</figcaption></figure>
+    <figure><img src="assets/reply.png" width="560" height="520" alt="The real screen: Abel Rusk answers that nothing happened, the light burns all night as it has since he came" loading="lazy"><figcaption><b>3. Listen</b>The answer prints a letter at a time. A good one hands you a new word. That word is your clue.</figcaption></figure>
+  </div>
+
+  <ul class="facts">
+    <li><b>Words are clues</b>You start with 49 words. 21 more are hidden in what people say. The case turns on saying the right ones to the right person.</li>
+    <li><b>Trust goes up and down</b>Each witness has a number for how far they trust you. Some words calm them. Some make them clam up.</li>
+    <li><b>ELIZA's own rules</b>Keywords with ranks, patterns with gaps, I swapped for YOU, replies taken in turn. The game adds three things: a reply can teach a word, set a fact, or change trust.</li>
+    <li><b>No processor in the cartridge</b>The console's own 6507 runs the engine, 105 rules and 138 replies. The cartridge is 128K of memory and nothing else.</li>
+    <li><b>Two pictures</b>The left difficulty switch picks one. B: scanlines, like a terminal, with no flicker. A: solid letters twice as tall that flicker at 30 a second.</li>
+    <li><b>Checked, line for line</b>Every line the cartridge prints is compared with a Python model of the engine, in a model of the 6507, over every ending and a hundred random sentences. Every frame is 262 lines.</li>
+  </ul>
+  <p class="small" style="margin-top:2rem">Not checked: nobody has run it on a real console yet, and few people have played it through by hand. That is where you come in.</p>
+</section>
+</div></div>
+
+<div class="playbox"><div class="wrap">
+<section id="play">
+  <p class="over">No quarters required</p>
+  <h2>Play it now! Right here!</h2>
+  <p class="lede">Press POWER ON, then click the picture so it hears the keys.</p>
+  <p><kbd>Space</kbd> is the fire button: past the opening, talk to a witness, add a word. <kbd>Left</kbd> and <kbd>Right</kbd> change the group of words. <kbd>Up</kbd> and <kbd>Down</kbd> choose one. <b>Hold</b> <kbd>Space</kbd> for a second to say the sentence. <kbd>Shift+Space</kbd> is SELECT, which takes back a word. <kbd>Shift+Enter</kbd> is RESET.</p>
+  <iframe class="player" src="play/index.html" title="PLEASE GO ON in an emulator" allow="fullscreen; autoplay"></iframe>
+  <p class="small">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/index.html">Open the player by itself.</a></p>
+</section>
+</div></div>
+
+<div class="wrap">
+<section id="rules">
+  <h2>How to play</h2>
+  <div class="two">
+    <div>
+      <p>Choose a witness from the list and press fire. They greet you. Under the talk is your sentence, and under that the words you hold, in five groups: FOLK, ASK, THING, DO and TALK. Arrows on the right of the list mean there are more words above or below.</p>
+      <p>Pick words one at a time and hold fire to say the sentence. Whatever they answer, read it twice. When a reply teaches you a word, it is added to its group. TALK has SAY IT, TAKE BACK, START AGAIN and GOODBYE, which goes back to the list.</p>
+      <table>
+        <tr><th>Control</th><th>What it does</th></tr>
+        <tr><td>Fire</td><td>Past the opening; talk to the chosen witness; add the chosen word</td></tr>
+        <tr><td>Hold fire</td><td>Say the sentence</td></tr>
+        <tr><td>Left, right</td><td>Change group</td></tr>
+        <tr><td>Up, down</td><td>Choose a word, or a witness</td></tr>
+        <tr><td>Fire while printing</td><td>Print the rest at once</td></tr>
+        <tr><td>SELECT</td><td>Take back the last word</td></tr>
+        <tr><td>RESET</td><td>The book from the start</td></tr>
+        <tr><td>Left difficulty</td><td>B: scanlines. A: the flicker picture. F5 and F6 in Stella</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="font-size:2rem;margin-bottom:.8rem">Or type it</h3>
+      <p>The engine is also a Python program. In a terminal you can type whole sentences. Words you do not hold yet are passed over, and everyday words count as the book's: LIGHTHOUSE is LIGHT, FATHER is ABEL.</p>
+<pre>git clone https://github.com/retroverse-studios/please-go-on
+cd please-go-on
+python3 tools/play.py books/dark-light</pre>
+      <p class="small">Python 3.11 or newer. <code>/words</code> lists what you hold, <code>/why</code> shows what the engine did with your last sentence, <code>/bye</code> leaves.</p>
+      <div class="help">
+        <h3>We need players!</h3>
+        <p>This is a first playtest. Did you get stuck? Did someone say something that made no sense? Which ending did you find? <a href="https://github.com/retroverse-studios/please-go-on/issues">Tell us on GitHub</a>, and say what you said to whom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shelf" style="border-top:1px solid var(--line)">
+  <p class="over">Coming to the bookshelf</p>
+  <h2>One shelf. Many years.</h2>
+  <p class="lede">The cartridge will open on a bookshelf. Pick a book, the date spins back to its year, and a new case begins. ELIZA itself is the librarian, the one character in every book.</p>
+  <div class="shelf">
+    <div class="book open"><span class="tag real">Out now</span><div class="year">1871</div><h3>The Dark Light</h3><p>A lighthouse, a dark hour and a boat on the reef.</p></div>
+    <div class="book"><span class="tag">Planned</span><div class="year">1909</div><h3>One Passenger Short</h3><p>A liner, a cabin and a trunk that went ashore unopened.</p></div>
+    <div class="book"><span class="tag">Planned</span><div class="year">1966</div><h3>The Night Operator</h3><p>A computer room after midnight, and a program that keeps records.</p></div>
+  </div>
+</section>
+
+<section id="made" style="border-top:1px solid var(--line)">
+  <h2>How it was made</h2>
+  <p>PLEASE GO ON grew out of the ELIZA room in <a href="https://hands-on-ai.retroverse.studio/">Hands-on AI Lab</a>. Michael Borck had the idea and set the direction. The engine, the book, the cartridge, the tests and this page were written with Claude, an AI model made by Anthropic, working in Claude Code, in 2026.</p>
+  <p>The box on this page is drawn in the browser and stands in for a painting that is still to come. The loud copy is in the manner of the games catalogues of the early 1980s. The facts in it are true: the glass is falling, and the stairs are wet.</p>
+  <p>It is built on the <a href="https://github.com/retroverse-studios/atari-lab-kit">Atari lab kit</a>, the same framework as <a href="https://many-worlds.retroverse.studio/">Many Worlds</a>, with its letters drawn from Many Worlds' font.</p>
+</section>
+</div>
+</main>
+
+<div class="bands thin"></div>
+<footer><div class="wrap">
+  <p>Code and ROM: MIT licence. The book, documents and this page: CC BY-NC-SA 4.0. The emulator is Stellerator, under its own MIT licence. Atari and Atari 2600 are trademarks of their owner. This is an independent project, not made or endorsed by Atari.</p>
+  <p><a href="https://github.com/retroverse-studios/please-go-on">github.com/retroverse-studios/please-go-on</a> &middot; <a href="https://retroverse.studio/">Retroverse Studios</a></p>
+</div></footer>
+</body>
+</html>

@@ -33,4 +33,13 @@ test: $(ROM)
 run: $(ROM)
 	stella -type 3E $(ROM)
 
-.PHONY: all test run
+# The landing page's screenshots, from the real picture: tools/shots.py.
+shots: $(ROM)
+	$(PY) tools/shots.py
+
+# The cartridge the landing page plays and offers.
+release: $(ROM)
+	@mkdir -p downloads
+	cp $(ROM) downloads/$(NAME).bin
+
+.PHONY: all test run shots release
