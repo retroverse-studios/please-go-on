@@ -52,6 +52,12 @@ Settled choices and open questions. Add to this file as things are decided. Star
 
 **24. Every road to an ending goes through Nell's lie.** 2026-12-01. The first solver run found a nine-sentence road that skipped it. Her handwriting confession now needs her to have said she was asleep.
 
+**25. The cartridge before the playtest.** Michael, 2026-12-01: the terminal did not give the feel. Build steps 2 and 3 are done together, so The Dark Light can be played on a cartridge in Stella, ahead of decision 18's playtest. The model stays the authority: the cartridge's tests play it against the model, line for line. What a playtest changes in the book reaches the cartridge by rebuilding, since the book is data (`tools/cart.py`).
+
+**26. Words not held are passed over.** 2026-12-01, from the first playtest. A typed or spoken word the player does not hold is dropped and shown as NOT HEARD, the way ELIZA passed over a word with no keyword. One stray word no longer stops a conversation. `Game.hear` in the model; the input roadmap has the rule for every way in that types or speaks.
+
+**27. Two pictures, on the left difficulty switch.** Michael, 2026-12-01. B, the switch's usual place, gives the kit's scanlines: no flicker, and a terminal's look. A gives the kit's flicker picture: solid letters two scanlines tall, which some prefer on a television or with an emulator's phosphor blending. It can change at any time, with no settings page. Built on the kit's `KIT_DISPLAY_SWITCH`, which cost the fixed slice 160 bytes; the screen code's small helpers moved out to pay for it. A settings page could offer the same choice later, beside the librarian.
+
 ## Open
 
 **C. The librarian's words: Weizenbaum's 1966 DOCTOR script or new writing in its style?** Needs MIT's licence file read. Until then, new writing. `manual.md`, "The DOCTOR script's licence".

@@ -114,6 +114,14 @@ class DarkLight(unittest.TestCase):
         res = game.say("fenwick", ["TOM"])
         self.assertIn(res.reply, self.book.witnesses["fenwick"].nothing)
 
+    def test_stray_words_are_passed_over(self):
+        game = Game(self.book)
+        kept, dropped = game.hear("What happened to the light, Tom's lamps? LEDGER xyzzy")
+        self.assertEqual(kept, ["WHAT", "HAPPENED", "TO", "THE", "LIGHT", "TOM", "LAMP"])
+        # LEDGER is in the book but not held yet, and is dropped no differently
+        self.assertEqual(dropped, ["LEDGER", "XYZZY"])
+        self.assertLessEqual(len(game.hear("I " * 20)[0]), 8)
+
     def test_replies_are_taken_in_turn(self):
         game = Game(self.book)
         a = game.say("abel", ["YOU"]).reply

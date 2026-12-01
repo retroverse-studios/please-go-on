@@ -2,15 +2,35 @@
 
 A detective game for the Atari 2600 that you play by talking. Every witness answers the way ELIZA, the 1966 program, answered. Read [BRIEF.md](BRIEF.md) for the idea and [docs/01-spec.md](docs/01-spec.md) for the first build.
 
-There is no cartridge yet. The engine runs as a Python model, and the first book, *The Dark Light*, can be played in a terminal. You need Python 3.11 or newer and nothing else.
+The first book, *The Dark Light*, plays on a cartridge in Stella, and in a terminal on the Python model of the engine. The cartridge is held to the model letter for letter by its tests. There is no bookshelf, librarian or workings screen yet.
 
-## Play
+## Play on the cartridge
+
+```
+make run
+```
+
+You need `dasm`, Stella and Python 3.11 or newer. `make` alone builds `build/please-go-on.bin`, a 32K 3E cartridge; open it in any emulator that knows 3E.
+
+| Control | What it does |
+| --- | --- |
+| Fire | Past the opening; talk to the chosen witness; add the chosen word to the sentence |
+| Hold fire for a second | Say the sentence |
+| Left and right | Change group: FOLK, ASK, THING, DO, TALK |
+| Up and down | Choose a word, or a witness |
+| SELECT | Take back the last word |
+| TALK group | SAY IT, TAKE BACK, START AGAIN, GOODBYE (back to the list of witnesses) |
+| Fire while a reply prints | Print the rest at once |
+| RESET | The book from the start |
+| Left difficulty switch | B (as it starts): scanlines, a terminal's look with no flicker. A: flicker, solid letters twice as tall that flicker at 30 a second. In Stella, F5 for A and F6 for B |
+
+## Play in a terminal
 
 ```
 python3 tools/play.py books/dark-light
 ```
 
-Choose a witness by number, then type sentences from the words you hold. In a conversation, `/words` lists them, `/why` shows what the engine did with each sentence, and `/bye` goes back to the list. `--slow` prints at teletype speed.
+Choose a witness by number, then type sentences. Words you do not hold are passed over. In a conversation, `/words` lists the words you hold, `/why` shows what the engine did with each sentence, and `/bye` goes back to the list. `--slow` prints at teletype speed.
 
 ## Check
 
@@ -20,13 +40,18 @@ Choose a witness by number, then type sentences from the words you hold. In a co
 | `python3 tools/solve.py books/dark-light` | Walks every state: can each ending be reached, can anyone get stuck, does every rule fire |
 | `python3 tools/solve.py books/dark-light --path report` | The shortest play to one ending, as a script |
 | `python3 tools/play.py books/dark-light --script books/dark-light/walkthrough.txt --expect nell` | Plays a written script |
-| `python3 -m unittest discover tests` | All of the above as tests, about 15 seconds |
+| `python3 -m unittest tests/test_engine.py` | All of the above as tests, about 15 seconds |
+| `make test` | Those, and the cartridge played in the lab kit's 6507 against the model: the walkthrough (in both pictures), every ending, 100 random sentences and the joystick. About 2 minutes |
 
 ## Files
 
 | Path | What |
 | --- | --- |
 | `books/dark-light/book.toml` | The first book: words, witnesses, scripts, endings. Spoilers |
-| `tools/engine.py` | The engine. The cartridge will be held to it letter for letter |
+| `tools/engine.py` | The engine as a Python model. The cartridge is held to it letter for letter |
 | `tools/book.py`, `tools/solve.py`, `tools/play.py` | Checker, solver, desktop player |
+| `tools/cart.py` | Packs a book into the cartridge's data slices |
+| `src/` | The cartridge: `game.inc` the screens, `engine.inc` the engine, `compose.inc` the rows it builds, `cart_fixed.inc` its routines in the fixed slice |
+| `kit/` | The lab kit, copied in. Do not edit it here |
+| `tests/` | The model's tests, and `test_cart.py`, the cartridge against the model |
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |

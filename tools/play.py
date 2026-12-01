@@ -5,9 +5,10 @@
     python3 tools/play.py books/dark-light --slow          # print at teletype speed
     python3 tools/play.py books/dark-light --script walk.txt [--expect report]
 
-Type a sentence from the words you hold and press Enter. A word of three
-letters or more can be cut short if what you typed starts only one word you
-hold: LOG for LOGBOOK.
+Type a sentence and press Enter. Words you hold are heard; any other word is
+passed over and shown as NOT HEARD, so one stray word never stops the talk.
+Punctuation, TOM'S and plurals are fine, and a word of three letters or more
+can be cut short if it starts only one word you hold: LOG for LOGBOOK.
 
     /words   the words you hold, in their groups
     /why     show the workings under each reply (the keyword, its rank, trust)
@@ -51,22 +52,6 @@ class Screen:
             sys.stdout.flush()
             time.sleep(1 / 15)
         sys.stdout.write("\n")
-
-
-def expand(game: Game, toks: list) -> tuple[list, str | None]:
-    out = []
-    for t in toks:
-        if t in game.held or t in game.book.words or len(t) < 3:
-            out.append(t)
-            continue
-        hits = sorted(w for w in game.held if w.startswith(t))
-        if len(hits) == 1:
-            out.append(hits[0])
-        elif hits:
-            return [], f"{t} COULD BE {' OR '.join(hits)}."
-        else:
-            out.append(t)
-    return out, None
 
 
 def show_words(game: Game, scr: Screen, fresh: set):
@@ -117,12 +102,13 @@ def converse(game: Game, wid: str, scr: Screen, lines, opts) -> str | None:
             continue
         if raw.startswith("@"):
             return raw                       # a script switching witness
-        toks, err = expand(game, raw.upper().split())
-        err = err or game.check_sentence(toks)
+        toks, dropped = game.hear(raw)
         if opts["echo"]:
-            scr.text(" ".join(toks) if not err else raw.upper(), ">")
-        if err:
-            scr.text(err)
+            scr.text(raw.upper(), ">")
+        if dropped:
+            scr.text(f"(NOT HEARD: {' '.join(dropped)})")
+        if not toks:
+            scr.text("(NO WORD YOU KNOW. /WORDS LISTS THEM.)")
             continue
         res = game.say(wid, toks)
         scr.text(res.reply)

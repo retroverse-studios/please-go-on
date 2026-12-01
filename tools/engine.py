@@ -390,6 +390,39 @@ class Game:
         self.greets[wid] += 1
         return text
 
+    def hear(self, typed: str) -> tuple[list, list]:
+        """Turn typed or spoken words into a sentence the engine can take.
+
+        This is the model of what a keyboard or voice driver does before it
+        hands over word numbers: it keeps the words the player holds and drops
+        the rest, the way ELIZA passed over any word that was not a keyword.
+        One stray word never stops a conversation. Returns (kept, dropped).
+
+        Before giving up on a word it tries, in order: the word as it is,
+        without its punctuation (LIGHT? and TOM'S), without a plural S
+        (BOATS), and the start of one held word (LOG for LOGBOOK, three
+        letters at least). A word the player has not learned yet is dropped
+        the same as a word not in the book, so typing never gives away which
+        words a book has.
+        """
+        kept, dropped = [], []
+        for raw in typed.upper().split():
+            w = re.sub(r"'S$", "", raw.strip(".,;:!?\"()"))
+            w = re.sub(r"[^A-Z]", "", w)
+            if not w:
+                continue
+            if w not in self.held and w.endswith("S") and w[:-1] in self.held:
+                w = w[:-1]
+            if w not in self.held and len(w) >= 3:
+                hits = [h for h in self.held if h.startswith(w)]
+                if len(hits) == 1:
+                    w = hits[0]
+            if w in self.held and len(kept) < MAX_WORDS:
+                kept.append(w)
+            else:
+                dropped.append(raw)
+        return kept, dropped
+
     def check_sentence(self, toks: list) -> str | None:
         if not toks:
             return "SAY AT LEAST ONE WORD."

@@ -26,6 +26,8 @@ So the game has two halves that never meet:
 
 An input is a small driver that runs once a frame while the picture is off and may hand back one word number or one command. Adding a way in means writing one driver. The engine, the scripts, the solver and the Python model do not change, and the model's tests already cover the new input, because the tests feed it word numbers directly.
 
+**Stray words are passed over.** An input where the player types or speaks freely (a keyboard, the dongle, the browser) can bring words the player does not hold. The driver drops them, says NOT HEARD with the words it dropped, and hands over the rest. ELIZA did the same with any word that was not a keyword, so one stray word never stops a conversation. Before dropping a word the driver tries it without punctuation, without a possessive or plural S, and as the start of one held word. A word in the book that the player has not learned yet is dropped the same way, so typing gives nothing away. The Python model of this is `Game.hear` in `tools/engine.py`.
+
 Replies go the other way. Every word in a reply comes from the same list or from fixed script text, all known when the cartridge is built. That is what lets the AtariVox speak without spelling rules: each word is stored ready as the chip's sound codes.
 
 Free typing of any word is ruled out by this. A word not on the list could not be matched, spoken or checked by the solver. On a 2600 nobody will miss it, and in a case the list is the game.

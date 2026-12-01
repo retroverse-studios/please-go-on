@@ -4,7 +4,7 @@ A detective game for the Atari 2600 that you play by talking. The title screen i
 
 PLEASE GO ON is what ELIZA says when it has nothing else to say. It is also what you say to someone telling a story, and what turning the page does.
 
-**Status, 2026-12-01:** The Dark Light is written in full and plays in a desktop terminal on a Python model of the engine; see `README.md`. No cartridge code yet. Also here: `docs/01-spec.md` (the library and The Dark Light), `docs/decisions.md`, `docs/books.md`, `docs/input-roadmap.md` and a first draft of `docs/manual.md`. No spec, no code. The earlier brief, set in the Selvage, is kept in `docs/archive/`.
+**Status, 2026-12-01:** The Dark Light is written in full and plays on a 32K cartridge in Stella (`make run`) and in a desktop terminal on the Python model of the engine; see `README.md`. The cartridge's tests play it against the model line for line. No shelf, librarian or workings yet. Also here: `docs/01-spec.md` (the library and The Dark Light), `docs/decisions.md`, `docs/books.md`, `docs/input-roadmap.md` and a first draft of `docs/manual.md`. The earlier brief, set in the Selvage, is kept in `docs/archive/`.
 
 ## What kind of game this is
 
