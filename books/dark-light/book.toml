@@ -1,0 +1,770 @@
+# THE DARK LIGHT, 1871
+#
+# The first book. The case, the chain of clues and the endings are described
+# in docs/01-spec.md, "The Dark Light". This file is the source for both the
+# Python model (tools/engine.py) and, later, the cartridge.
+#
+# How a witness is written:
+#   trust, guard   trust starts at `trust` (0 to 7). A sentence with a calm
+#                  word adds 1. A sentence with a hard word takes 1 away, but
+#                  only while trust is below `guard`.
+#   greet          the first line is said on meeting; the rest in turn after.
+#   nothing        said in turn when no rule fires.
+#   [[...rule]]    key      the keyword or keywords this rule belongs to
+#                  rank     the keyword's rank, 0 to 7; higher is tried first
+#                  match    ELIZA's pattern: words, (A|B) for either,
+#                           * for a gap of any length, + for a gap of one or
+#                           more. Leave it out to match the key anywhere.
+#                  all      instead of match: these words, in any order
+#                  need     conditions: a flag, !flag, trust>=N, trust<N, act=N
+#                  say      replies, taken in turn. {1}, {2} are the gaps,
+#                           with I and YOU swapped
+#                  teach, set, clear, trust, trust_to, act, ending: effects
+#
+# Spoiler: Tom slept on watch. Nell relit the lamp and wrote the log.
+
+[book]
+id = "dark-light"
+title = "THE DARK LIGHT"
+place = "GANNET ROCK"
+year = 1871
+opening = [
+  "THE LAMP ON GANNET ROCK WENT DARK FOR AN HOUR. BY MORNING THE SUPPLY BOAT WAS ON THE REEF.",
+  "THE KEEPER SAYS THE LAMP NEVER WENT OUT.",
+]
+acts = ["ACT 1: DID IT GO OUT?", "ACT 2: WHO, AND WHY?"]
+start = """
+  I YOU HE SHE ME MY YOUR WHAT WHO WHY WHERE WHEN HOW SAW HEARD SAID KNOW TELL
+  ABOUT YES NO NOT NIGHT AND THE WAS WERE DID LAMP LIGHT BOAT REEF KEEPER
+  ABEL TOM NELL FENWICK IS ARE IT THAT THERE A TO IN AT KEPT HAPPENED OUT
+"""
+
+# Every word in the book, in the groups the player picks from.
+[groups]
+FOLK = "I YOU HE SHE ME MY YOUR ABEL TOM NELL FENWICK KEEPER"
+ASK = "WHO WHAT WHERE WHEN WHY HOW ABOUT AND THE A IS ARE IT THAT THERE TO IN AT NOT WAS WERE DID YES NO"
+THING = "NIGHT LAMP LIGHT BOAT REEF STORM BELL DAWN FOG WEATHER HOME LOGBOOK WATCH OIL HAND LEDGER RUM MIDNIGHT"
+DO = "SAW HEARD SAID KNOW TELL KEPT HAPPENED OUT SLEPT LIT WROTE FILLED ASLEEP MISSING NEAT SORRY"
+
+
+# ------------------------------------------------------------------ ABEL
+# The one in the wrong year. He thinks it is the winter of 1853, the night
+# of the great storm, when Nell was a baby and he kept the light alone.
+# Everything he says is true, about the wrong night.
+
+[witness.abel]
+name = "ABEL RUSK"
+line = "ABEL RUSK, HEAD KEEPER"
+kind = "wrong year"
+trust = 5
+greet = [
+  "A VISITOR, IN THIS? SIT BY THE STOVE. THE GLASS IS FALLING FAST.",
+  "BACK AGAIN? MIND THE STAIRS. THEY ARE WET.",
+  "SIT DOWN. THE WIND IS RISING.",
+]
+nothing = ["EH? SPEAK UP.", "THE WIND TAKES YOUR WORDS.", "PLEASE GO ON. I AM LISTENING."]
+
+[[witness.abel.rule]]
+key = "SLEPT"
+rank = 7
+all = ["TOM", "SLEPT", "NELL", "LIT|WROTE|FILLED"]
+need = ["nell_confessed"]
+ending = "keeper"
+say = "TOM. YES. THE BOY. AND MY NELL, GROWN. ... THE WATCH WAS MINE, NOT HIS."
+
+[[witness.abel.rule]]
+key = "SLEPT"
+rank = 7
+say = [
+  "SLEEP? NOT IN A STORM. A KEEPER SLEEPS IN SUMMER.",
+  "NOBODY SLEEPS ON MY ROCK WHILE THE LAMP IS LIT.",
+]
+
+[[witness.abel.rule]]
+key = "NELL"
+rank = 5
+say = [
+  "MY NELL IS IN HER CRADLE. SHE SLEEPS THROUGH STORM AND BELL ALIKE.",
+  "NELL? SHE IS TWO MONTHS OLD. HER MOTHER HAS HER BY THE STOVE.",
+]
+
+[[witness.abel.rule]]
+key = "TOM"
+rank = 4
+say = [
+  "TOM? I KNOW NO TOM. THE BOARD SENDS ME NO ASSISTANT. I KEEP THIS LIGHT ALONE.",
+  "THERE IS NO TOM ON THIS ROCK. JUST ME, THE WIFE AND THE BABY.",
+]
+
+[[witness.abel.rule]]
+key = "FENWICK"
+rank = 4
+say = "FENWICK? A CLERK OF THAT NAME WROTE TO ME ONCE. A BOY. HE WILL GO FAR."
+
+[[witness.abel.rule]]
+key = "STORM"
+rank = 4
+teach = "BELL"
+say = [
+  "THIS STORM? WORST I HAVE KNOWN. I RANG THE BELL TILL MY ARMS GAVE OUT.",
+  "LISTEN TO HER BLOW. I WILL RING THE BELL AGAIN BEFORE DAWN.",
+]
+
+[[witness.abel.rule]]
+key = "LAMP LIGHT"
+rank = 3
+teach = "STORM DAWN"
+say = [
+  "THE LIGHT? SHE WILL BURN TILL DAWN. NO STORM HAS EVER PUT HER OUT.",
+  "I TRIMMED HER AT TEN. SHE BURNS TILL DAWN, STORM OR NO STORM.",
+]
+
+[[witness.abel.rule]]
+key = "BELL"
+rank = 3
+say = [
+  "THE BELL IS MY JOB IN WEATHER LIKE THIS. IT WANTS A MAN'S ARM.",
+  "I RING THE BELL EVERY HALF HOUR WHILE IT BLOWS.",
+]
+
+[[witness.abel.rule]]
+key = "FOG WEATHER"
+rank = 3
+say = "FOG? NO FOG TONIGHT. CAN YOU NOT HEAR THE WIND?"
+
+[[witness.abel.rule]]
+key = "LOGBOOK HAND NEAT"
+rank = 3
+say = "I WRITE THE LOG MYSELF, EVERY WATCH. A KEEPER WHO CANNOT WRITE IS NO KEEPER."
+
+[[witness.abel.rule]]
+key = "OIL LEDGER MISSING"
+rank = 3
+say = "COLZA OIL. FIVE GALLONS A NIGHT IN WINTER. I FILL HER MYSELF."
+
+[[witness.abel.rule]]
+key = "RUM"
+rank = 3
+say = "NOT A DROP ON THIS ROCK. NOT WHILE I KEEP IT."
+
+[[witness.abel.rule]]
+key = "ASLEEP MIDNIGHT"
+rank = 3
+say = "ASLEEP? THE WIFE AND THE BABY, YES. NOT ME. NOT TONIGHT."
+
+[[witness.abel.rule]]
+key = "LIT WROTE FILLED"
+rank = 2
+say = "LIT AT DUSK, OUT AT DAWN. THAT IS THE RULE OF THE BOARD."
+
+[[witness.abel.rule]]
+key = "NIGHT"
+rank = 2
+teach = "STORM"
+say = [
+  "TONIGHT? A HARD STORM FROM THE WEST. YOU HEAR IT IN THE STONES.",
+  "A BAD NIGHT, AND A WORSE STORM COMING.",
+]
+
+[[witness.abel.rule]]
+key = "BOAT REEF"
+rank = 2
+say = "NO BOAT WILL COME IN THIS. THE REEF HAS HAD THREE SHIPS SINCE I CAME."
+
+[[witness.abel.rule]]
+key = "KEEPER ABEL"
+rank = 2
+say = "I HAVE KEPT THIS LIGHT SIX YEARS. FORTY MORE IF THE BOARD WILL HAVE ME."
+
+[[witness.abel.rule]]
+key = "MY"
+rank = 1
+match = "* MY +"
+say = "YOUR {2}? I HAVE NO TIME FOR YOUR {2}. I HAVE A LIGHT TO KEEP."
+
+[[witness.abel.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}? SPEAK UP, THE WIND IS LOUD.", "YOU SAY YOU {2}. AND THEN?"]
+
+[[witness.abel.rule]]
+key = "YOU"
+rank = 0
+say = ["NEVER MIND ME. MIND THE STAIRS.", "WE ARE NOT HERE TO TALK OF ME."]
+
+
+# ------------------------------------------------------------------ TOM
+# The suspicious one. He fell asleep on watch with rum off the supply boat
+# and never filled the lamp at ten. Calm words win him round; hard words
+# put him off while he does not trust you.
+
+[witness.tom]
+name = "TOM PARDOE"
+line = "TOM PARDOE, ASSISTANT"
+kind = "suspicious"
+trust = 2
+guard = 4
+calm = "HOME BOAT WEATHER SORRY"
+hard = "WATCH NIGHT LAMP LIGHT RUM SLEPT OIL"
+warmer = "TOM LOOKS A LITTLE EASIER."
+cooler = "TOM'S FACE CLOSES LIKE A DOOR."
+greet = ["I'VE WORK TO DO. MAKE IT QUICK.", "YOU AGAIN.", "WHAT NOW?"]
+nothing = ["HM.", "IF YOU SAY SO.", "I'VE WORK TO DO."]
+
+[[witness.tom.rule]]
+key = "SLEPT"
+rank = 7
+all = ["TOM", "SLEPT", "NELL", "LIT|WROTE|FILLED"]
+need = ["nell_confessed"]
+trust_to = 0
+say = "DON'T. PLEASE. IF FENWICK HEARS THAT I'M FINISHED. AND NELL WITH ME."
+
+[[witness.tom.rule]]
+key = "SLEPT"
+rank = 7
+need = ["tom_confessed"]
+say = "I'VE SAID I SLEPT. WHAT MORE DO YOU WANT?"
+
+[[witness.tom.rule]]
+key = "SLEPT"
+rank = 7
+say = "WHO SAYS I SLEPT? WHO'S BEEN TALKING?"
+
+[[witness.tom.rule]]
+key = "RUM MISSING"
+rank = 5
+need = ["act=2", "trust>=5", "!tom_confessed"]
+teach = "SLEPT MIDNIGHT"
+set = "tom_confessed"
+say = [
+  "... ALL RIGHT. A DROP OF RUM OFF THE BOAT. I NEVER FILLED HER AT TEN. I SLEPT. MIDNIGHT, MAYBE.",
+  "I SLEPT. THERE. THE RUM AND THE FOG. I WOKE AFTER MIDNIGHT AND SHE WAS BURNING AGAIN.",
+]
+
+[[witness.tom.rule]]
+key = "RUM MISSING"
+rank = 5
+need = ["tom_confessed"]
+say = "I'VE TOLD YOU ABOUT THE RUM. I SLEPT, AND SOMEONE LIT HER WHILE I DID."
+
+[[witness.tom.rule]]
+key = "RUM MISSING"
+rank = 5
+say = ["I DON'T KNOW WHAT YOU MEAN.", "WHO'S BEEN TALKING TO YOU?"]
+
+[[witness.tom.rule]]
+key = "WATCH"
+rank = 4
+need = ["trust>=4"]
+say = "TEN TILL TWO. THEN THE OLD MAN. NOT THAT HE EVER COMES UP."
+
+[[witness.tom.rule]]
+key = "WATCH"
+rank = 4
+say = "MY WATCH IS MY BUSINESS."
+
+[[witness.tom.rule]]
+key = "OIL LEDGER"
+rank = 4
+need = ["tom_confessed"]
+say = "I NEVER FILLED HER. I PUT IT IN THE LEDGER, THOUGH. GOD HELP ME."
+
+[[witness.tom.rule]]
+key = "OIL LEDGER"
+rank = 4
+need = ["trust>=4"]
+say = "FILLED HER AT TEN. FIVE GALLONS. THE INSPECTOR CAN COUNT IF HE LIKES."
+
+[[witness.tom.rule]]
+key = "OIL LEDGER"
+rank = 4
+say = "THE OIL'S NONE OF YOUR CONCERN."
+
+[[witness.tom.rule]]
+key = "LAMP LIGHT"
+rank = 3
+need = ["tom_confessed"]
+say = "SOMEONE LIT HER WHILE I SLEPT. NOT THE OLD MAN. HE NEVER WAKES."
+
+[[witness.tom.rule]]
+key = "LAMP LIGHT"
+rank = 3
+need = ["trust>=4"]
+teach = "WATCH OIL"
+say = [
+  "I TOOK THE WATCH AT TEN. I FILLED THE OIL MYSELF. THE LAMP WAS FINE.",
+  "LOOK, I HAD THE WATCH. THE OIL WAS FILLED AT TEN. ASK ANYONE.",
+]
+
+[[witness.tom.rule]]
+key = "LAMP LIGHT"
+rank = 3
+say = ["THE LIGHT'S THE KEEPER'S BUSINESS. ASK HIM.", "WHAT'S IT TO YOU?"]
+
+[[witness.tom.rule]]
+key = "STORM WEATHER FOG"
+rank = 3
+teach = "FOG"
+say = [
+  "STORM? THERE WAS NO STORM. FOG, THICK AS WOOL, AND NOT A BREATH OF WIND.",
+  "FOG ALL NIGHT. YOU COULDN'T SEE YOUR OWN HAND.",
+  "THE OLD MAN SAYS STORM. IT WAS FOG. HE'S BACK IN FIFTY THREE AGAIN.",
+]
+
+[[witness.tom.rule]]
+key = "SORRY"
+rank = 3
+say = ["SORRY? WHAT FOR? ... ALL RIGHT. IT'S BEEN A HARD WEEK.", "DON'T BE. NOBODY DROWNED."]
+
+[[witness.tom.rule]]
+key = "NELL"
+rank = 3
+need = ["tom_confessed"]
+say = "NELL? SHE'D HAVE SEEN THE DARK FROM HER WINDOW. SHE'S UP HALF THE NIGHT."
+
+[[witness.tom.rule]]
+key = "NELL"
+rank = 3
+say = "NELL'S ALL RIGHT. SHE LOOKS AFTER THE OLD MAN. AND ME, SOMETIMES."
+
+[[witness.tom.rule]]
+key = "ABEL KEEPER"
+rank = 3
+say = "THE OLD MAN SLEEPS LIKE THE DEAD. THINKS IT'S FIFTY THREE HALF THE TIME."
+
+[[witness.tom.rule]]
+key = "FENWICK"
+rank = 3
+say = "THE INSPECTOR WANTS SOMEBODY TO HANG. IT WON'T BE ME."
+
+[[witness.tom.rule]]
+key = "HAND NEAT"
+rank = 3
+say = "MY HAND? I CAN BARELY WRITE MY NAME. NEVER HAD THE SCHOOLING."
+
+[[witness.tom.rule]]
+key = "LIT WROTE FILLED"
+rank = 3
+need = ["tom_confessed"]
+say = "IT WASN'T ME THAT LIT HER. I WAS ASLEEP, I'VE TOLD YOU."
+
+[[witness.tom.rule]]
+key = "LIT WROTE FILLED"
+rank = 3
+say = "I DID MY JOB."
+
+[[witness.tom.rule]]
+key = "LOGBOOK"
+rank = 3
+need = ["tom_confessed"]
+say = "NELL WRITES IT UP FOR ME MOST NIGHTS. MY HAND'S POOR. I NEVER ASKED HER TO THAT NIGHT."
+
+[[witness.tom.rule]]
+key = "LOGBOOK"
+rank = 3
+say = "THE LOGBOOK SAYS WHAT IT SAYS."
+
+[[witness.tom.rule]]
+key = "HOME"
+rank = 2
+say = "HOME'S ASHBY. MY MOTHER KEEPS A SHOP. SHE THINKS THIS IS A GOOD POST."
+
+[[witness.tom.rule]]
+key = "BOAT REEF"
+rank = 2
+say = ["THE BOAT? POOR DEVILS. NOBODY DROWNED, THANK GOD.", "IT WASN'T THE LIGHT. IT WAS THE FOG, I TELL YOU."]
+
+[[witness.tom.rule]]
+key = "NIGHT"
+rank = 2
+need = ["trust>=4"]
+say = "A QUIET NIGHT. NOTHING TO TELL."
+
+[[witness.tom.rule]]
+key = "NIGHT"
+rank = 2
+say = ["WHY DO YOU ASK ME ABOUT THE NIGHT?", "WHAT ABOUT THE NIGHT? IT WAS DARK. NIGHTS ARE."]
+
+[[witness.tom.rule]]
+key = "ABOUT"
+rank = 1
+match = "* ABOUT +"
+say = ["WHY DO YOU WANT TO KNOW ABOUT {2}?", "{2}? WHAT ABOUT IT?"]
+
+[[witness.tom.rule]]
+key = "YOU YOUR TOM"
+rank = 1
+teach = "HOME"
+say = [
+  "ME? I'M FROM ASHBY. I'D BE HOME NOW IF THE BOAT HAD COME.",
+  "NEVER MIND ME. I'D SOONER BE HOME.",
+]
+
+[[witness.tom.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}. AND?", "WHY TELL ME THAT YOU {2}?"]
+
+
+# ------------------------------------------------------------------ NELL
+# The liar. Kind, quick, and covering for Tom: she found the lamp dark,
+# filled it, lit it and wrote the log in his name. She says she was asleep
+# by ten. Two of her answers cannot both be true.
+
+[witness.nell]
+name = "NELL RUSK"
+line = "NELL RUSK, HIS DAUGHTER"
+kind = "liar"
+trust = 5
+greet = [
+  "OH! HELLO. YOU'LL WANT TEA. FATHER IS RESTING.",
+  "BACK AGAIN? THE KETTLE'S ON.",
+  "MORE QUESTIONS? SIT DOWN, THEN.",
+]
+nothing = ["MORE TEA?", "I'M SURE I DON'T KNOW.", "FATHER WOULD KNOW BETTER THAN ME."]
+
+[[witness.nell.rule]]
+key = "SLEPT"
+rank = 7
+all = ["TOM", "SLEPT", "NELL", "LIT|WROTE|FILLED"]
+need = ["nell_confessed"]
+ending = "nell"
+say = "... YES. THAT IS WHAT HAPPENED. I'LL TELL MR FENWICK MYSELF."
+
+[[witness.nell.rule]]
+key = "SLEPT"
+rank = 7
+need = ["nell_confessed"]
+say = "TOM SLEPT. I'VE TOLD YOU EVERYTHING NOW."
+
+[[witness.nell.rule]]
+key = "SLEPT"
+rank = 7
+all = ["TOM", "SLEPT"]
+teach = "LIT"
+set = "nell_slipped"
+say = [
+  "SLEPT? NO, HE WAS ONLY ... WHEN I CAME UP THE LAMP WAS LIT. I MEAN, IT WAS ALWAYS LIT.",
+  "TOM WOULDN'T SLEEP ON WATCH. WHEN I SAW HIM THE LAMP WAS LIT. THAT'S ALL.",
+]
+
+[[witness.nell.rule]]
+key = "SLEPT"
+rank = 7
+say = "SLEPT? WHO SLEPT?"
+
+[[witness.nell.rule]]
+key = "ASLEEP MIDNIGHT"
+rank = 6
+need = ["nell_asleep", "nell_slipped", "!nell_confessed"]
+teach = "WROTE FILLED"
+set = "nell_confessed"
+say = [
+  "... ALL RIGHT. I WASN'T ASLEEP. I SAW NO LIGHT ON THE WATER. I FILLED IT, LIT IT AND WROTE THE LOG. FOR TOM.",
+  "YOU'RE RIGHT. I WAS UP AT MIDNIGHT. TOM SLEPT IN HIS CHAIR. I FILLED THE LAMP AND WROTE THE LOG.",
+]
+
+[[witness.nell.rule]]
+key = "ASLEEP MIDNIGHT"
+rank = 6
+need = ["nell_confessed"]
+say = "I'VE TOLD YOU. I WAS UP, AND TOM WAS ASLEEP."
+
+[[witness.nell.rule]]
+key = "ASLEEP MIDNIGHT"
+rank = 6
+say = ["ASLEEP BY TEN. I SLEEP LIKE A STONE.", "MIDNIGHT? I WAS ASLEEP LONG BEFORE."]
+
+[[witness.nell.rule]]
+key = "HAND NEAT"
+rank = 5
+need = ["neat_hand", "nell_asleep", "!nell_confessed"]
+teach = "WROTE FILLED LIT SLEPT"
+set = ["nell_confessed", "nell_slipped"]
+say = "... ASLEEP BY TEN WAS A LIE. IT WAS MY HAND. TOM SLEPT IN HIS CHAIR. I FILLED IT, LIT IT, WROTE THE LOG."
+
+[[witness.nell.rule]]
+key = "HAND NEAT"
+rank = 5
+say = "MY HAND? FATHER TAUGHT ME MY LETTERS. WHY?"
+
+[[witness.nell.rule]]
+key = "LIT WROTE FILLED"
+rank = 4
+need = ["nell_confessed"]
+say = "I'D DO IT AGAIN. NOBODY DROWNED."
+
+[[witness.nell.rule]]
+key = "LIT WROTE FILLED"
+rank = 4
+say = "THE LAMP IS ALWAYS LIT. FATHER SEES TO THAT."
+
+[[witness.nell.rule]]
+key = "NIGHT"
+rank = 4
+need = ["nell_confessed"]
+say = "THAT NIGHT ... I'VE TOLD YOU ALL OF IT NOW."
+
+[[witness.nell.rule]]
+key = "NIGHT"
+rank = 4
+teach = "ASLEEP"
+set = "nell_asleep"
+say = [
+  "THAT NIGHT? I WAS ASLEEP BY TEN, LIKE A GOOD GIRL. I HEARD NOTHING.",
+  "ASLEEP, IN BED, BY TEN. I'M NO HELP, I'M AFRAID.",
+]
+
+[[witness.nell.rule]]
+key = "LAMP LIGHT"
+rank = 3
+need = ["nell_confessed"]
+say = "I LIT IT. I'VE TOLD YOU."
+
+[[witness.nell.rule]]
+key = "LAMP LIGHT"
+rank = 3
+teach = "LOGBOOK"
+say = [
+  "IT BURNED ALL NIGHT. IT'S ALL IN THE LOGBOOK.",
+  "THE LIGHT NEVER WENT OUT. LOOK IN THE LOGBOOK IF YOU LIKE.",
+]
+
+[[witness.nell.rule]]
+key = "WHERE"
+rank = 3
+say = "ON THE ROCK. WHERE ELSE WOULD A GIRL BE?"
+
+[[witness.nell.rule]]
+key = "TOM"
+rank = 3
+need = ["nell_confessed"]
+say = "DON'T BE HARD ON TOM. HE'S NOT A BAD SORT."
+
+[[witness.nell.rule]]
+key = "TOM"
+rank = 3
+say = "TOM IS A GOOD SORT. HE KEPT HIS WATCH, I'M SURE."
+
+[[witness.nell.rule]]
+key = "ABEL KEEPER"
+rank = 3
+teach = "SORRY"
+say = [
+  "FATHER IS NOT WELL. HE LIVES IN THE OLD STORM OF FIFTY THREE. I'M SORRY IF HE WANDERED.",
+  "FATHER THINKS I'M STILL IN MY CRADLE. I'M SORRY. HE MEANS NO HARM.",
+]
+
+[[witness.nell.rule]]
+key = "LOGBOOK"
+rank = 3
+need = ["nell_confessed"]
+say = "I WROTE IT. IN HIS NAME."
+
+[[witness.nell.rule]]
+key = "LOGBOOK"
+rank = 3
+say = "TOM WRITES THE NIGHT IN THE LOGBOOK. IT'S ALL THERE."
+
+[[witness.nell.rule]]
+key = "FENWICK"
+rank = 3
+say = "MR FENWICK HAS BEEN VERY KIND. HE TAKES HIS TEA BLACK."
+
+[[witness.nell.rule]]
+key = "OIL LEDGER MISSING"
+rank = 3
+say = "THE OIL IS FATHER'S AND TOM'S BUSINESS, NOT MINE."
+
+[[witness.nell.rule]]
+key = "RUM"
+rank = 3
+say = "RUM? ON THIS ROCK? FATHER WOULDN'T HAVE IT."
+
+[[witness.nell.rule]]
+key = "BOAT REEF"
+rank = 2
+teach = "WEATHER"
+say = [
+  "THE POOR BOAT. IT WAS THE WEATHER. NOBODY COULD SEE A THING.",
+  "SUCH WEATHER. THE BOAT NEVER HAD A CHANCE.",
+]
+
+[[witness.nell.rule]]
+key = "FOG WEATHER STORM"
+rank = 2
+say = "FOG. I COULDN'T SEE THE WATER FROM MY WINDOW."
+
+[[witness.nell.rule]]
+key = "BELL"
+rank = 2
+say = "THE BELL? NOBODY RANG IT. NOBODY KNEW TO."
+
+[[witness.nell.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}? GOODNESS.", "AND YOU {2}. HOW INTERESTING."]
+
+[[witness.nell.rule]]
+key = "YOU"
+rank = 0
+say = "ME? I'M NOBODY. I KEEP HOUSE."
+
+
+# ------------------------------------------------------------------ FENWICK
+# The clerk. Says nothing useful until you name the LOGBOOK or the OIL.
+# Then he reads the records, and the oil ledger shows the lamp ran dry.
+
+[witness.fenwick]
+name = "MR FENWICK"
+line = "MR FENWICK, INSPECTOR"
+kind = "clerk"
+trust = 4
+greet = ["FENWICK. BOARD OF LIGHTS. AND YOU ARE?", "YES?", "WELL?"]
+nothing = [
+  "THE BOARD REQUIRES PARTICULARS. STATE YOUR BUSINESS.",
+  "I DEAL IN RECORDS, NOT GOSSIP. BRING ME SOMETHING WRITTEN DOWN.",
+  "PLEASE GO ON. BRIEFLY.",
+]
+
+[[witness.fenwick.rule]]
+key = "SLEPT"
+rank = 7
+all = ["TOM", "SLEPT", "NELL", "LIT|WROTE|FILLED"]
+need = ["nell_confessed"]
+ending = "report"
+say = "FENWICK WRITES IT ALL DOWN. 'THANK YOU. THAT IS A REPORT.'"
+
+[[witness.fenwick.rule]]
+key = "SLEPT"
+rank = 7
+need = ["tom_confessed"]
+say = "PARDOE SLEPT. THAT IS HALF A REPORT. WHO LIT THE LAMP AGAIN, AND WHO WROTE THE LOG?"
+
+[[witness.fenwick.rule]]
+key = "SLEPT"
+rank = 7
+say = "SLEPT? WHO SAYS SO? I NEED PARTICULARS."
+
+[[witness.fenwick.rule]]
+key = "LOGBOOK"
+rank = 5
+teach = "HAND"
+set = "fenwick_open"
+say = [
+  "THE LOGBOOK. LIT AT DUSK, OUT AT DAWN, ALL IN ORDER. A GOOD HAND, TOO.",
+  "THE LOG SAYS THE LAMP BURNED ALL NIGHT. IN A GOOD CLEAR HAND.",
+]
+
+[[witness.fenwick.rule]]
+key = "OIL LEDGER"
+rank = 5
+need = ["act=1"]
+teach = "LEDGER MISSING"
+set = "fenwick_open"
+act = 2
+say = "THE OIL LEDGER SAYS FIVE GALLONS DRAWN AT TEN. THE CASK SAYS NONE. ONE FILL IS MISSING. THE LAMP RAN DRY."
+
+[[witness.fenwick.rule]]
+key = "OIL LEDGER"
+rank = 5
+say = "THE LEDGER SAYS A FILL AT TEN. THE CASK SAYS NO. SOMEBODY WROTE WHAT NEVER HAPPENED."
+
+[[witness.fenwick.rule]]
+key = "MISSING"
+rank = 5
+say = "ONE FILL MISSING. THE LAMP RAN DRY BEFORE DAWN. THE MASTER OF THE BOAT WAS RIGHT."
+
+[[witness.fenwick.rule]]
+key = "HAND NEAT"
+rank = 4
+all = ["HAND|NEAT", "TOM"]
+need = ["act=2"]
+teach = "NEAT"
+set = "neat_hand"
+say = "PARDOE? I HAVE SEEN HIM SIGN. A POOR SCRAWL. THE LOGBOOK IS IN A NEAT HAND. NOT HIS."
+
+[[witness.fenwick.rule]]
+key = "HAND NEAT"
+rank = 4
+need = ["fenwick_open"]
+say = "WHOSE HAND? THE NIGHT WATCH WRITES THE LOG. SEE FOR YOURSELF."
+
+[[witness.fenwick.rule]]
+key = "LIT WROTE FILLED"
+rank = 4
+need = ["nell_confessed"]
+say = "WHO DID WHAT? SAY IT PLAINLY. ALL OF IT."
+
+[[witness.fenwick.rule]]
+key = "LIT WROTE FILLED"
+rank = 4
+need = ["fenwick_open"]
+say = "PROVE IT."
+
+[[witness.fenwick.rule]]
+key = "BOAT RUM"
+rank = 3
+need = ["act=2"]
+teach = "RUM"
+say = "THE SUPPLY BOAT BRINGS OIL, BREAD, LETTERS AND, I AM TOLD, RUM. NONE OF IT ON THE MANIFEST."
+
+[[witness.fenwick.rule]]
+key = "BOAT RUM"
+rank = 3
+need = ["fenwick_open"]
+say = "THE BOAT IS A MATTER FOR THE BOARD OF TRADE. I AM HERE FOR THE LIGHT."
+
+[[witness.fenwick.rule]]
+key = "TOM"
+rank = 3
+need = ["fenwick_open"]
+say = "PARDOE. YOUNG. THE BOARD HAD ITS DOUBTS ABOUT HIM."
+
+[[witness.fenwick.rule]]
+key = "NELL"
+rank = 3
+need = ["fenwick_open"]
+say = "MISS RUSK HAS BEEN MOST HELPFUL. MOST HELPFUL."
+
+[[witness.fenwick.rule]]
+key = "ABEL KEEPER"
+rank = 3
+need = ["fenwick_open"]
+say = "MR RUSK HAS KEPT LIGHTS FOR FORTY YEARS. HE IS NOT WHAT HE WAS."
+
+[[witness.fenwick.rule]]
+key = "LAMP LIGHT"
+rank = 2
+need = ["fenwick_open"]
+say = "THE BOAT'S MASTER SWEARS THE LIGHT WAS OUT FOR AN HOUR. THE LOG SWEARS IT WAS NOT."
+
+[[witness.fenwick.rule]]
+key = "FOG BELL STORM WEATHER"
+rank = 2
+need = ["fenwick_open"]
+say = "IN FOG THE KEEPER MUST RING THE BELL. THE MASTER HEARD NO BELL."
+
+[[witness.fenwick.rule]]
+key = "REEF"
+rank = 2
+need = ["fenwick_open"]
+say = "THE BOAT WILL MEND. THE BOARD'S GOOD NAME MAY NOT."
+
+
+# ------------------------------------------------------------------ ENDINGS
+
+[ending.report]
+title = "THE REPORT"
+text = "FENWICK WRITES FOR AN HOUR. TOM PARDOE IS DISMISSED THE SERVICE. MISS RUSK IS NAMED FOR THE FALSE LOG. ABEL KEEPS THE LIGHT, AND THE BOARD SENDS A NEW ASSISTANT IN THE SPRING."
+
+[ending.keeper]
+title = "THE KEEPER'S CHOICE"
+text = "ABEL IS QUIET A LONG TIME. NEXT MORNING HE TELLS FENWICK THE WATCH WAS HIS, AND HE SLEPT. HE LEAVES THE ROCK ON THE NEXT BOAT. TOM AND NELL KEEP THE LIGHT."
+
+[ending.nell]
+title = "NELL'S OWN ACCOUNT"
+text = "NELL PUTS DOWN THE TEAPOT AND GOES TO FENWICK HERSELF. TOM IS FINED A MONTH'S PAY, NOT DISMISSED. THE LIGHT ON GANNET ROCK HAS NOT GONE OUT SINCE."

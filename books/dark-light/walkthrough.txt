@@ -1,0 +1,38 @@
+# The Dark Light: one full play, by the long road, to Nell's own account.
+# python3 tools/play.py books/dark-light --script books/dark-light/walkthrough.txt --expect nell
+
+# Act one. Abel is in the wrong year.
+@abel
+WHAT ABOUT THE LIGHT
+TELL ME ABOUT THE STORM
+WHO IS TOM
+# Tom: no storm, only fog. He does not trust you yet.
+@tom
+WAS THERE A STORM
+WHO KEPT THE LIGHT
+WHO ARE YOU
+# Calm words win him round: HOME, the BOAT, the WEATHER, SORRY.
+TELL ME ABOUT YOUR HOME
+TELL ME ABOUT THE BOAT
+WHERE IS YOUR HOME
+WHAT ABOUT THE LAMP
+# Nell: the logbook, and a lie about where she was.
+@nell
+WAS THE LIGHT OUT
+WHERE WERE YOU THAT NIGHT
+WHAT ABOUT ABEL
+# Fenwick: nothing until the logbook, then the oil.
+@fenwick
+WHAT HAPPENED
+THE LOGBOOK
+WHAT ABOUT THE OIL
+# Act two.
+WHAT ABOUT THE BOAT
+@tom
+SORRY
+TELL ME ABOUT THE RUM
+@nell
+TOM SLEPT
+YOU SAID YOU WERE ASLEEP
+# The last sentence.
+TOM SLEPT AND NELL LIT THE LAMP
