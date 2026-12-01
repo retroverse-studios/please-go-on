@@ -127,7 +127,27 @@ section { padding: 4.5rem 0; }
 
 /* ---- play ---- */
 .playbox { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.player { width: 100%; max-width: 56rem; aspect-ratio: 4 / 3.85; border: 5px solid var(--paper); display: block; background: #000; margin-top: 1.6rem; }
+.player { border: 1px solid var(--line); background: var(--ink); padding: 1rem; margin-top: 1.6rem;
+          display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.4rem; }
+.screen { position: relative; background: #000; aspect-ratio: 4 / 3; outline: none; border: 5px solid var(--paper); overflow: hidden; }
+.screen:focus-visible { border-color: var(--amber); }
+.screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cover { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1rem; text-align: center; padding: 1rem; background: rgba(0, 0, 0, .45); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: -1; image-rendering: pixelated; opacity: .5; }
+.cover[hidden] { display: none; }
+.cover .note { color: var(--paper); font-size: .95rem; text-shadow: 0 1px 6px #000; max-width: 24rem; margin: 0; }
+.side h3 { font-size: 1.5rem; margin: 1.1rem 0 .5rem; }
+.side h3:first-child { margin-top: 0; }
+.controls { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0; }
+.controls td { padding: .32rem 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--dim); }
+.controls td:first-child { color: var(--paper); white-space: nowrap; padding-right: .75rem; }
+.switches { display: flex; flex-wrap: wrap; gap: .5rem; }
+.switches button { background: var(--panel); color: var(--paper); border: 2px solid var(--line); padding: .55rem .75rem .5rem; font: 700 .9rem/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.switches button:hover:not([disabled]) { border-color: var(--amber); color: var(--amber); }
+.switches button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+.switches button[disabled] { opacity: .45; cursor: default; }
+.side .small { margin: .7rem 0 0; }
+@media (max-width: 860px) { .player { grid-template-columns: 1fr; padding: .6rem; } }
 
 /* ---- shelf ---- */
 .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
@@ -365,9 +385,37 @@ footer p { max-width: 52rem; }
 <section id="play">
   <p class="over">No quarters required</p>
   <h2>Play it now! Right here!</h2>
-  <p class="lede">Press POWER ON, then click the picture so it hears the keys.</p>
-  <p><kbd>Space</kbd> is the fire button: past the opening, talk to a witness, add a word. <kbd>Left</kbd> and <kbd>Right</kbd> change the group of words. <kbd>Up</kbd> and <kbd>Down</kbd> choose one. <b>Hold</b> <kbd>Space</kbd> for a second to say the sentence. <kbd>Shift+Space</kbd> is SELECT, which takes back a word. <kbd>Shift+Enter</kbd> is RESET.</p>
-  <iframe class="player" src="play/index.html" title="PLEASE GO ON in an emulator" allow="fullscreen; autoplay"></iframe>
+  <p class="lede">Power on, then click the screen so it hears the keys. Abel is first on the list, and he likes a visitor.</p>
+  <div class="player">
+    <div class="screen" id="screen" tabindex="0" aria-label="The game screen. Click it, then use the arrow keys and Space.">
+      <canvas id="tv"></canvas>
+      <div class="cover" id="cover">
+        <img src="assets/opening.png" width="560" height="520" alt="">
+        <button class="btn go" id="power" type="button">Power on</button>
+        <p class="note" id="status">The cartridge runs in a 2600 emulator, here in your browser.</p>
+      </div>
+    </div>
+    <div class="side">
+      <h3>Controls</h3>
+      <table class="controls">
+        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Change group</td></tr>
+        <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>Choose a word</td></tr>
+        <tr><td>Tap <kbd>Space</kbd></td><td>Add the word</td></tr>
+        <tr><td>Hold <kbd>Space</kbd></td><td>Say the sentence</td></tr>
+        <tr><td><kbd>Space</kbd> as it prints</td><td>Print the rest</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>Space</kbd></td><td>Take back a word</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Full screen</td></tr>
+      </table>
+      <h3>Console</h3>
+      <div class="switches" role="group" aria-label="Console switches">
+        <button id="select" type="button" disabled title="Takes back the last word">Select</button>
+        <button id="reset" type="button" disabled title="The book from the start">Reset</button>
+        <button id="picture" type="button" aria-pressed="false" title="The left difficulty switch">Scanlines</button>
+        <button id="sound" type="button" aria-pressed="true">Sound on</button>
+      </div>
+      <p class="small">RESET starts the book again. The picture button is the left difficulty switch: scanlines, or solid letters that flicker. To talk to someone else, say GOODBYE from TALK, the last group. A gamepad works too.</p>
+    </div>
+  </div>
   <p class="small">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/index.html">Open the player by itself.</a></p>
 </section>
 </div></div>
@@ -431,5 +479,107 @@ python3 tools/play.py books/dark-light</pre>
   <p>Code and ROM: MIT licence. The book, documents and this page: CC BY-NC-SA 4.0. The emulator is Stellerator, under its own MIT licence. Atari and Atari 2600 are trademarks of their owner. This is an independent project, not made or endorsed by Atari.</p>
   <p><a href="https://github.com/retroverse-studios/please-go-on">github.com/retroverse-studios/please-go-on</a> &middot; <a href="https://retroverse.studio/">Retroverse Studios</a></p>
 </div></footer>
+<script src="play/stellerator-embedded.js"></script>
+<script>
+(function () {
+  'use strict';
+  var screen = document.getElementById('screen'), canvas = document.getElementById('tv');
+  var cover = document.getElementById('cover'), power = document.getElementById('power');
+  var status = document.getElementById('status');
+  var reset = document.getElementById('reset'), select = document.getElementById('select');
+  var picture = document.getElementById('picture'), sound = document.getElementById('sound');
+  var st = null, panel = null, flicker = false, soundOn = true;
+  if (!window.$6502) {                        // the emulator's script did not arrive
+    power.disabled = true;
+    status.textContent = 'The player did not load. Reload the page to try again.';
+    return;
+  }
+  var S = $6502.Stellerator;
+
+  power.addEventListener('click', async function () {
+    power.disabled = true;
+    status.textContent = 'Loading...';
+    try {
+      var response = await fetch('downloads/please-go-on.bin');
+      if (!response.ok) throw new Error('the cartridge did not load: ' + response.status);
+      var rom = new Uint8Array(await response.arrayBuffer());
+      st = new S(canvas, 'play/worker/stellerator.js', {
+        gamma: 1,
+        scalingMode: S.ScalingMode.qis,
+        tvEmulation: S.TvEmulation.composite,
+        phosphorLevel: 0.5,                   // joins the flicker picture's two halves
+        scanlineLevel: 0.2,
+        keyboardTarget: screen                // the keys are the game's only while the screen has focus
+      });
+      // 3E over 64K is not recognised by its size, so the type is given.
+      await st.run(rom, S.TvMode.ntsc, { cartridgeType: 'bankswitch_3E' });
+      panel = st.getControlPanel();
+      setPicture();
+      setSound(soundOn);
+      cover.hidden = true;
+      reset.disabled = select.disabled = false;
+      screen.focus();
+      window.addEventListener('resize', function () { st.isFullscreen() || st.resize(); });
+    } catch (e) {
+      st = null;
+      power.disabled = false;
+      status.textContent = 'The emulator could not start: ' + e.message;
+    }
+  });
+
+  // RESET and SELECT are held while the button is down, as on the console,
+  // and for a tenth of a second at least: the game reads them once a frame.
+  function hold(button, get) {
+    var since = 0, sw = null;
+    function down(e) {
+      e.preventDefault();
+      if (sw || !panel) return;
+      sw = get(); since = Date.now(); sw.toggle(true);
+    }
+    function up() {
+      if (!sw) return;
+      var was = sw; sw = null;
+      setTimeout(function () { was.toggle(false); }, Math.max(0, 100 - (Date.now() - since)));
+      screen.focus();
+    }
+    button.addEventListener('pointerdown', down);
+    button.addEventListener('pointerup', up);
+    button.addEventListener('pointerleave', up);
+    button.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') down(e); });
+    button.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });
+  }
+  hold(reset, function () { return panel.reset(); });
+  hold(select, function () { return panel.select(); });
+
+  // The left difficulty switch. Stellerator starts it at B (toggled on):
+  // B is scanlines, A the flicker picture. The cartridge reads it every frame.
+  function setPicture() {
+    picture.textContent = flicker ? 'Flicker' : 'Scanlines';
+    picture.setAttribute('aria-pressed', flicker ? 'true' : 'false');
+    if (panel) panel.difficultyPlayer1().toggle(!flicker);
+  }
+  picture.addEventListener('click', function () { flicker = !flicker; setPicture(); if (st) screen.focus(); });
+
+  // The sound, on or off, remembered for the next visit where the browser allows.
+  try { soundOn = localStorage.getItem('please-go-on-sound') !== 'off'; } catch (e) {}
+  function setSound(on) {
+    soundOn = on;
+    if (st) st.setVolume(on ? 0.5 : 0);
+    sound.textContent = on ? 'Sound on' : 'Sound off';
+    sound.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { localStorage.setItem('please-go-on-sound', on ? 'on' : 'off'); } catch (e) {}
+  }
+  setSound(soundOn);
+  sound.addEventListener('click', function () { setSound(!soundOn); if (st) screen.focus(); });
+
+  // Keep the arrow keys and Space for the game while the screen has focus.
+  screen.addEventListener('keydown', function (e) {
+    if (st && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault();
+  });
+  screen.addEventListener('click', function () { if (st) screen.focus(); });
+  // ?autostart=1 powers on without a click, for a check in a headless browser.
+  if (new URLSearchParams(location.search).get('autostart') === '1') power.click();
+})();
+</script>
 </body>
 </html>
