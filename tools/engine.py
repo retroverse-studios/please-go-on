@@ -131,6 +131,7 @@ class Book:
     path: Path
     flags_used: set = field(default_factory=set)
     flags_set: set = field(default_factory=set)
+    heard: dict = field(default_factory=dict)    # a typed or spoken word -> the book's word for it
 
     def word_index(self, word: str) -> int:
         return self.words.index(word)
@@ -218,6 +219,7 @@ def load_book(path: str | Path) -> Book:
         id=b["id"], title=b["title"], place=b["place"], year=int(b["year"]),
         opening=b["opening"], acts=b["acts"], start=_split(b["start"]), groups=groups,
         words=words, reflect=reflect, witnesses=witnesses, endings=endings, path=path,
+        heard={k.upper(): v.upper() for k, v in raw.get("heard", {}).items()},
     )
     for w in witnesses.values():
         for r in w.rules:
@@ -399,7 +401,8 @@ class Game:
         One stray word never stops a conversation. Returns (kept, dropped).
 
         Before giving up on a word it tries, in order: the word as it is,
-        without its punctuation (LIGHT? and TOM'S), without a plural S
+        without its punctuation (LIGHT? and TOM'S), the book's word for it
+        (its [heard] list: LIGHTHOUSE is heard as LIGHT), without a plural S
         (BOATS), and the start of one held word (LOG for LOGBOOK, three
         letters at least). A word the player has not learned yet is dropped
         the same as a word not in the book, so typing never gives away which
@@ -411,6 +414,8 @@ class Game:
             w = re.sub(r"[^A-Z]", "", w)
             if not w:
                 continue
+            if w not in self.held and w in self.book.heard:
+                w = self.book.heard[w]
             if w not in self.held and w.endswith("S") and w[:-1] in self.held:
                 w = w[:-1]
             if w not in self.held and len(w) >= 3:

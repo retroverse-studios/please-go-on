@@ -10,7 +10,7 @@ The first book, *The Dark Light*, plays on a cartridge in Stella, and in a termi
 make run
 ```
 
-You need `dasm`, Stella and Python 3.11 or newer. `make` alone builds `build/please-go-on.bin`, a 32K 3E cartridge; open it in any emulator that knows 3E.
+You need `dasm`, Stella and Python 3.11 or newer. `make` alone builds `build/please-go-on.bin`, a 128K 3E cartridge with no ARM chip; open it in any emulator that knows 3E.
 
 | Control | What it does |
 | --- | --- |

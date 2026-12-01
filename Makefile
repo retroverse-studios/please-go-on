@@ -10,7 +10,7 @@ GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc $(KIT)/src/*.inc)
-SLICES   := 16
+SLICES   := 64
 
 all: $(ROM)
 

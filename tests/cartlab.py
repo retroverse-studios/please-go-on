@@ -95,6 +95,11 @@ class Cart:
         ram = self.lab.m.e3ram[1]
         return [uncells(bytes(ram[r * 32:r * 32 + WIDTH]).decode("latin1")) for r in range(13)]
 
+    def cells(self, r) -> str:
+        """Screen row r as stored: one character a cell, M and W as two."""
+        ram = self.lab.m.e3ram[1]
+        return bytes(ram[r * 32:r * 32 + WIDTH]).decode("latin1")
+
     def held(self) -> set:
         out = set()
         for i, w in enumerate(self.book.words):

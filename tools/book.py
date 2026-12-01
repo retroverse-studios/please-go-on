@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from font import RESERVED  # noqa: E402
 from engine import (FONT, MAX_VOCAB, MAX_WORDS, REPLY_LINES, WIDTH, Book,  # noqa: E402
                     cells, fill, load_book, wrap)
 
@@ -67,6 +68,11 @@ def check(book: Book):
     for w in book.start:
         if w not in vocab:
             errors.append(f"starting word {w} is in no group")
+    for k, v in book.heard.items():
+        if k in vocab:
+            errors.append(f"heard: {k} is a word of the book already")
+        if v not in vocab:
+            errors.append(f"heard: {k} is heard as {v}, which is not a word of the book")
 
     taught = set()
     for wit in book.witnesses.values():
@@ -81,6 +87,9 @@ def check(book: Book):
         bad = sorted({c for c in re.sub(r"\{\d\}", "", t) if c not in FONT})
         if bad:
             errors.append(f"{where}: characters the font has not got: {''.join(bad)!r}")
+        kept = sorted({c for c in t if c in RESERVED})
+        if kept:
+            errors.append(f"{where}: characters the cartridge keeps for itself: {''.join(kept)!r}")
         if where == "word" and cells(t) > WIDTH // 2:
             warnings.append(f"word {t} is wide for the word picker")
 

@@ -58,6 +58,14 @@ Settled choices and open questions. Add to this file as things are decided. Star
 
 **27. Two pictures, on the left difficulty switch.** Michael, 2026-12-01. B, the switch's usual place, gives the kit's scanlines: no flicker, and a terminal's look. A gives the kit's flicker picture: solid letters two scanlines tall, which some prefer on a television or with an emulator's phosphor blending. It can change at any time, with no settings page. Built on the kit's `KIT_DISPLAY_SWITCH`, which cost the fixed slice 160 bytes; the screen code's small helpers moved out to pay for it. A settings page could offer the same choice later, beside the librarian.
 
+**28. 128K, and still no ARM chip.** Michael, 2026-12-01. The cartridge grows from 32K to 128K, the size of Many Worlds, still plain 3E bank switching (decision 3). A book takes about 20K, so there is room for the librarian, four or five books and the shelf. Flash cartridges run 3E on a real console.
+
+**29. Every witness answers the obvious first questions.** 2026-12-01, from the first playtest: WHAT HAPPENED got EH? SPEAK UP. Each witness now answers HAPPENED, and Fenwick answers YOU, with a reply that names something the player already holds to ask about next. Abel's answer to YOU now says who he is.
+
+**30. Other words are heard as the book's.** 2026-12-01. A book's `[heard]` list maps words a player might type or say to its own: LIGHTHOUSE is heard as LIGHT, FATHER as ABEL. Only typing and speaking use it. It goes into each book's Hey Stella profile later.
+
+**31. The word list keeps every group's name, and says when there is more.** Michael, 2026-12-01, of three designs. The row of group names stays whole; the rule above it is broken by arrows over the open group (a mark beside or under the name crowded its letters). An arrow at the right of the word rows says there are more words above or below. ASK keeps its 24 words over three pages.
+
 ## Open
 
 **C. The librarian's words: Weizenbaum's 1966 DOCTOR script or new writing in its style?** Needs MIT's licence file read. Until then, new writing. `manual.md`, "The DOCTOR script's licence".

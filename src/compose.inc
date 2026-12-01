@@ -50,19 +50,35 @@ CGroups lda #ROW_GROUPS
         lda #SL_BOOK
         ldx #24
         jsr CopyIn
+        ldx #ROW_GROUPS
+        jsr CDirty
+        lda #ROW_RULE           ; the rule above, with arrows over the open group
+        jsr CRowPtr
+        lda #"-"
+        ldx #24
+        jsr RamFill
         ldy grp
-        BREAD GrPos
+        BREAD GrPos             ; a space, an arrow over each letter, a space
         sta tmp
         iny
         BREAD GrPos
-        tay
-        lda #">"
+        sta tmp+1
         ldx #RAM_SCR
-        jsr RamWr
         ldy tmp
-        lda #"<"
+        lda #" "
         jsr RamWr
-        ldx #ROW_GROUPS
+.a      iny
+        cpy tmp+1
+        bcs .b
+        lda #"#"
+        jsr RamWr
+        bne .a
+.b      cpy #24
+        bcs .c
+        lda #" "
+        jsr RamWr
+.c
+        ldx #ROW_RULE
         jsr CDirty
         lda #T_GROUPS
         jmp Did
@@ -99,7 +115,32 @@ CWRows  lda wr
         ora #1
         ldy #13
         jsr CWordY
-        inc wr
+        lda wr                  ; an arrow at the right: more words above, or below
+        bne .a3
+        lda gcur
+        cmp #8
+        bcc .arr
+        lda #"@"
+        bne .put
+.a3     cmp #3
+        bne .arr
+        lda gcur
+        ora #7
+        clc
+        adc #1                  ; the next page's first word
+        cmp gn
+        bcs .arr
+        lda #"#"
+.put    pha
+        lda wr
+        clc
+        adc #ROW_WORDS
+        jsr CRowPtr
+        pla
+        ldy #23
+        ldx #RAM_SCR
+        jsr RamWr
+.arr    inc wr
         lda wr
         cmp #4
         bcc .more

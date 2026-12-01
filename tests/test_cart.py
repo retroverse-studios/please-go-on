@@ -132,7 +132,10 @@ class Stick(unittest.TestCase):
         cart.talk("abel")
         cart.press("R")                     # FOLK to ASK
         cart.wait()
-        self.assertEqual(cart.screen()[8], " FOLK<ASK>THING DO TALK ")
+        self.assertEqual(cart.screen()[8], " FOLK ASK THING DO TALK ")
+        self.assertEqual(cart.cells(7), "----- ### --------------")   # arrows over ASK
+        self.assertEqual(cart.cells(12)[23], "#")    # more words below
+        self.assertEqual(cart.cells(9)[23], " ")     # none above
         cart.press("D")                     # WHO to WHAT
         cart.press(fire=True)
         cart.wait()
@@ -141,7 +144,12 @@ class Stick(unittest.TestCase):
         cart.press("L")                     # back to FOLK: I
         cart.press(fire=True)
         cart.wait()
-        self.assertEqual(cart.screen()[7].rstrip(), ">WHAT I_")
+        self.assertEqual(cart.screen()[6].rstrip(), ">WHAT I_")
         cart.press(select=True)             # SELECT takes back the last word
         cart.wait()
-        self.assertEqual(cart.screen()[7].rstrip(), ">WHAT_")
+        self.assertEqual(cart.screen()[6].rstrip(), ">WHAT_")
+        for _ in range(8):                  # FOLK's second page: its last four words
+            cart.press("D")
+        cart.wait()
+        self.assertEqual(cart.cells(9)[23], "@")     # more words above
+        self.assertEqual(cart.cells(12)[23], " ")    # none below

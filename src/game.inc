@@ -29,7 +29,8 @@ T_CURSOR        = $20
 COL_TEXT        = $2A           ; amber, for 1871
 PAIR_FRAMES     = 6             ; frames between pairs of letters: 20 a second
 SAY_HOLD        = 40            ; frames fire is held to say the sentence
-ROW_SENT        = 7
+ROW_SENT        = 6
+ROW_RULE        = 7             ; a rule, with arrows over the open group
 ROW_GROUPS      = 8
 ROW_WORDS       = 9
 
@@ -148,17 +149,9 @@ GoTalk  lda #S_TALK
         lda #0
         ldy #1
         jsr PushRows
-        lda #1
+        lda #1                  ; the rest blank: the game makes the rule and below
         ldx #$FF
-        ldy #5
-        jsr PushRows
-        lda #6
-        ldx #TX_RULE
-        ldy #1
-        jsr PushRows
-        lda #7
-        ldx #$FF
-        ldy #6
+        ldy #12
         jsr PushRows
         lda #0
         sta slen
@@ -523,7 +516,7 @@ Done    lda #0
         sta scr
         lda #$FF
         sta cur
-        lda #6
+        lda #ROW_RULE
         ldx #TX_FIRE
         ldy #1
         jmp PushRows

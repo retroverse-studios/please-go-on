@@ -13,7 +13,7 @@ KIT_DISPLAY_SWITCH = 1          ; or the flicker picture, solid letters: the lef
 KIT_NO_MULTIPLY = 1             ; the game does not multiply
 KIT_NO_CELLS    = 1             ; or shade squares
 
-SLICES          = 16            ; 32K. Each slice is 2K; the last is the kit's fixed slice
+SLICES          = 64            ; 128K, as Many Worlds. Each slice is 2K; the last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: the game's screens
 SL_ENGINE       = 1             ; the engine
 SL_DATA         = SL_ENGINE     ; the kit's help pages: none, but it needs the labels

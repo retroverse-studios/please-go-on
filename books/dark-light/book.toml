@@ -46,6 +46,29 @@ ASK = "WHO WHAT WHERE WHEN WHY HOW ABOUT AND THE A IS ARE IT THAT THERE TO IN AT
 THING = "NIGHT LAMP LIGHT BOAT REEF STORM BELL DAWN FOG WEATHER HOME LOGBOOK WATCH OIL HAND LEDGER RUM MIDNIGHT"
 DO = "SAW HEARD SAID KNOW TELL KEPT HAPPENED OUT SLEPT LIT WROTE FILLED ASLEEP MISSING NEAT SORRY"
 
+# Words a player may type or say for one of the book's own. Only typing and
+# speaking use them; on the joystick every word is the book's.
+[heard]
+LIGHTHOUSE = "LIGHT"
+LANTERN = "LAMP"
+SHIP = "BOAT"
+ROCKS = "REEF"
+FATHER = "ABEL"
+DAUGHTER = "NELL"
+ASSISTANT = "TOM"
+INSPECTOR = "FENWICK"
+SEE = "SAW"
+SEEN = "SAW"
+HEAR = "HEARD"
+SAY = "SAID"
+WRITE = "WROTE"
+WRITTEN = "WROTE"
+FILL = "FILLED"
+SLEEP = "SLEPT"
+SLEEPING = "ASLEEP"
+LOG = "LOGBOOK"
+DARK = "OUT"
+
 
 # ------------------------------------------------------------------ ABEL
 # The one in the wrong year. He thinks it is the winter of 1853, the night
@@ -189,9 +212,20 @@ match = "* I +"
 say = ["YOU {2}? SPEAK UP, THE WIND IS LOUD.", "YOU SAY YOU {2}. AND THEN?"]
 
 [[witness.abel.rule]]
+key = "HAPPENED"
+rank = 1
+say = [
+  "HAPPENED? NOTHING HAPPENED. THE LIGHT BURNS ALL NIGHT, AS IT HAS SINCE I CAME.",
+  "NOTHING HAPPENS ON THIS ROCK BUT WEATHER. ASK ME ABOUT THE LAMP, IF YOU MUST ASK.",
+]
+
+[[witness.abel.rule]]
 key = "YOU"
 rank = 0
-say = ["NEVER MIND ME. MIND THE STAIRS.", "WE ARE NOT HERE TO TALK OF ME."]
+say = [
+  "ABEL RUSK, KEEPER OF THIS LIGHT. ASK ME ABOUT THE LIGHT, NOT ABOUT ME.",
+  "WE ARE NOT HERE TO TALK OF ME. MIND THE STAIRS.",
+]
 
 
 # ------------------------------------------------------------------ TOM
@@ -402,6 +436,14 @@ say = [
 ]
 
 [[witness.tom.rule]]
+key = "HAPPENED"
+rank = 1
+say = [
+  "THE BOAT'S ON THE REEF. THAT'S WHAT HAPPENED. ASK ME ABOUT THE BOAT IF YOU LIKE.",
+  "NOTHING THAT I SAW. ASK THE KEEPER.",
+]
+
+[[witness.tom.rule]]
 key = "I"
 rank = 0
 match = "* I +"
@@ -609,6 +651,14 @@ match = "* I +"
 say = ["YOU {2}? GOODNESS.", "AND YOU {2}. HOW INTERESTING."]
 
 [[witness.nell.rule]]
+key = "HAPPENED"
+rank = 1
+say = [
+  "A BOAT WENT ON THE REEF. ASK FATHER ABOUT THE LIGHT. I KNOW NOTHING OF NIGHTS.",
+  "IT'S ALL ANYONE TALKS OF. MORE TEA?",
+]
+
+[[witness.nell.rule]]
 key = "YOU"
 rank = 0
 say = "ME? I'M NOBODY. I KEEP HOUSE."
@@ -753,6 +803,16 @@ key = "REEF"
 rank = 2
 need = ["fenwick_open"]
 say = "THE BOAT WILL MEND. THE BOARD'S GOOD NAME MAY NOT."
+
+[[witness.fenwick.rule]]
+key = "HAPPENED"
+rank = 1
+say = "WHAT HAPPENED IS WHAT THE RECORDS SAY. A KEEPER KEEPS A LOGBOOK. FIND IT, AND COME BACK."
+
+[[witness.fenwick.rule]]
+key = "YOU"
+rank = 0
+say = "FENWICK, BOARD OF LIGHTS. I READ RECORDS. BRING ME SOMETHING WRITTEN DOWN."
 
 
 # ------------------------------------------------------------------ ENDINGS

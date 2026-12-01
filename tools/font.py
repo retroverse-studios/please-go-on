@@ -33,8 +33,19 @@ WIDE = {
 }
 HALVES = {"M": "[\\", "W": "]^"}          # the two characters that stand for each wide letter
 
+# Two small arrows for the word list, "more above" and "more below", in two
+# characters no book uses. tools/book.py keeps them, and the halves of M and
+# W, out of a book's text.
+ARROWS = {
+    "@": ["...", ".#.", "###", "###", "..."],
+    "#": ["...", "###", "###", ".#.", "..."],
+}
+RESERVED = "[\\]^@#"
+
 # Every character's rows as 4 dots, '#' lit. The kit's have a blank fourth dot.
 G = {ch: [r + "." for r in rows] for ch, rows in KIT.items()}
+for ch, rows in ARROWS.items():
+    G[ch] = [r + "." for r in rows]
 for letter, (a, b) in HALVES.items():
     G[a] = [r[:4] for r in WIDE[letter]]
     G[b] = [r[4:] for r in WIDE[letter]]

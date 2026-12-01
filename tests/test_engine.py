@@ -122,6 +122,16 @@ class DarkLight(unittest.TestCase):
         self.assertEqual(dropped, ["LEDGER", "XYZZY"])
         self.assertLessEqual(len(game.hear("I " * 20)[0]), 8)
 
+    def test_other_words_are_heard_as_the_books(self):
+        game = Game(self.book)
+        self.assertEqual(game.hear("Where is your father's lighthouse?")[0],
+                         ["WHERE", "IS", "YOUR", "ABEL", "LIGHT"])
+
+    def test_every_witness_answers_what_happened(self):
+        for wid in self.book.witnesses:
+            res = Game(self.book).say(wid, ["WHAT", "HAPPENED"])
+            self.assertNotIn(res.reply, self.book.witnesses[wid].nothing, wid)
+
     def test_replies_are_taken_in_turn(self):
         game = Game(self.book)
         a = game.say("abel", ["YOU"]).reply
