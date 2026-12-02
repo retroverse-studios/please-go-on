@@ -149,6 +149,17 @@ section { padding: 4.5rem 0; }
 .side .small { margin: .7rem 0 0; }
 @media (max-width: 860px) { .player { grid-template-columns: 1fr; padding: .6rem; } }
 
+/* ---- take it home ---- */
+.extras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin: 2rem 0 1.2rem; align-items: start; }
+.extras figure { margin: 0; min-width: 0; }
+.extras img { width: 100%; border: 4px solid var(--paper); background: #000; }
+.extras figcaption { font: 600 1rem/1.3 var(--cond); letter-spacing: .04em; padding-top: .6rem; color: var(--dim); }
+.extras figcaption b { font: 400 1.4rem/1 var(--display); display: block; margin-bottom: .25rem; color: var(--paper); text-transform: uppercase; }
+.extras .get { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.extras .get a { font: 700 .85rem/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--amber); padding: .4rem .55rem .35rem; }
+.extras .get a:hover { background: var(--amber); color: var(--ink); }
+@media (max-width: 1000px) { .extras { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .extras { grid-template-columns: 1fr; } }
 /* ---- shelf ---- */
 .shelf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 2rem; }
 .book { border: 3px solid var(--line); padding: 1.1rem 1.1rem 1.2rem; position: relative; }
@@ -188,6 +199,7 @@ footer p { max-width: 52rem; }
     <a href="#case">The case</a>
     <a href="#talk">How you talk</a>
     <a href="#rules">How to play</a>
+    <a href="#extras">Take it home</a>
     <a href="https://github.com/retroverse-studios/please-go-on">Source</a>
   </nav>
 </div></header>
@@ -479,6 +491,27 @@ python3 tools/play.py books/signs-of-life</pre>
     <figure><img src="assets/signs-greeting.png" width="560" height="520" alt="The real screen: the ship greets you in five small signs, a moon, a cross, a ring, an eye and a heart, over the word list FOLK, SHIP, DO, COLD and TALK" loading="lazy"><figcaption><b>Every word a sign</b>Sixteen pictures in the cartridge's font, each two letters wide.</figcaption></figure>
     <figure><img src="assets/signs-reply.png" width="560" height="520" alt="The real screen: you say sprout and flake to the ship, it answers in a line of signs, three new signs are learned, and ACT 2: WHO, AND WHY? begins" loading="lazy"><figcaption><b>Learn as you go</b>What a sign means is for you to work out.</figcaption></figure>
   </div>
+</section>
+
+<section id="extras" style="border-top:1px solid var(--line)">
+  <p class="over">Take it home</p>
+  <h2>Print it. Frame it. Shelve it.</h2>
+  <p class="lede">A box, a label for your cartridge and a poster, ready to print, and the date spinning to share. The screens on all of them are the cartridge's own.</p>
+  <div class="extras">
+    <figure><img src="downloads/date-spin.gif" width="560" height="520" alt="The real screen, moving: the shelf, the year rolling back from 1966 to 1871 and The Dark Light's opening, then along the shelf and forward to 2190 and Signs of Life" loading="lazy">
+      <figcaption><b>The date spins</b>Back to 1871, then forward to 2190. 19 seconds, looping.
+      <span class="get"><a href="downloads/date-spin.gif" download>GIF, 133K</a></span></figcaption></figure>
+    <figure><img src="assets/extra-poster.jpg" width="600" height="800" alt="The poster: PLEASE GO ON in tall letters over four rows, 1871, 1909, 1966 and 2190, each with its book's title, a line about it and its real opening screen" loading="lazy">
+      <figcaption><b>The poster</b>18 by 24 inches.
+      <span class="get"><a href="downloads/please-go-on-poster.pdf" download>PDF</a><a href="downloads/please-go-on-poster.png" download>PNG</a></span></figcaption></figure>
+    <figure><img src="assets/extra-box.jpg" width="600" height="800" alt="The box: PLEASE GO ON over a painting of a library at night, a brass lamp, the sea through the window, and an old monitor showing the game's real title screen. A red burst says 4 books, 12 endings" loading="lazy">
+      <figcaption><b>The box</b>Front and back, 5&#8541; by 7&frac12; inches.
+      <span class="get"><a href="downloads/please-go-on-box.pdf" download>PDF</a><a href="downloads/please-go-on-box-front.png" download>Front</a><a href="downloads/please-go-on-box-back.png" download>Back</a></span></figcaption></figure>
+    <figure><img src="assets/extra-label.jpg" width="600" height="493" alt="The cartridge label: PLEASE GO ON over the five bands, the library painting below, A DETECTIVE GAME YOU PLAY BY TALKING along the foot" loading="lazy">
+      <figcaption><b>The label</b>3.4 by 2.75 inches, with an eighth of an inch to bleed, and a label for the end.
+      <span class="get"><a href="downloads/please-go-on-label.pdf" download>PDF</a><a href="downloads/please-go-on-label.png" download>PNG</a><a href="downloads/please-go-on-label-end.pdf" download>End label</a></span></figcaption></figure>
+  </div>
+  <p class="small">Cartridge shells differ, so measure yours before you print the label. The painting was made with an image model on our own machine and the real title screen put on its monitor; <a href="https://github.com/retroverse-studios/please-go-on/blob/main/art/README.md">how it was made</a>. Print them for yourself and your friends; they are under CC BY-NC-SA 4.0.</p>
 </section>
 
 <section id="made" style="border-top:1px solid var(--line)">

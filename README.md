@@ -32,6 +32,8 @@ The landing page is `index.html`, published at <https://please-go-on.retroverse.
 | --- | --- |
 | `make release` | Copies the built cartridge to `downloads/`, where the page plays it |
 | `make shots` | Takes the page's screenshots in `assets/` from the real picture: `tools/shots.py` plays a session in the 6507 model to find the frames, then in the atari-2600 checker to draw them |
+| `make gif` | Records the date spinning, back to 1871 and forward to 2190, as `downloads/date-spin.gif`: `tools/spin_gif.py`, the same way as the screenshots, every third frame |
+| `make print` | Lays out the poster, the box and the cartridge label as HTML in `build/print/` and has headless Chrome make each a PDF and a PNG in `downloads/`: `tools/print_art.py`. The screens on them are the real cartridge's; the painting is `art/boxart-screen.jpg` |
 | `python3 kit/tools/check_page.py` | Opens the player in headless Chrome and checks the cartridge starts |
 
 The paintings are still to come: `art/README.md` has the prompts.

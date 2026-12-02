@@ -45,9 +45,16 @@ run: $(ROM)
 shots: $(ROM)
 	$(PY) tools/shots.py
 
+# The date spin as a GIF, and the poster, box and label to print, in downloads/.
+gif: $(ROM)
+	$(PY) tools/spin_gif.py
+
+print: $(ROM)
+	$(PY) tools/print_art.py
+
 # The cartridge the landing page plays and offers.
 release: $(ROM)
 	@mkdir -p downloads
 	cp $(ROM) downloads/$(NAME).bin
 
-.PHONY: all test run shots release
+.PHONY: all test run shots gif print release

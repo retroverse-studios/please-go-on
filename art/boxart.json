@@ -1,0 +1,11 @@
+{
+  "prompt": "1981 vintage video game box art, epic airbrushed painting: a dark old library at night, a single long wooden bookshelf with four tall old leather books standing upright, from the open pages of the books rise glowing scenes like smoke: a stormy lighthouse, a steam ocean liner at a dock, a glowing green computer terminal, a starship among stars, at the end of the shelf an old green screen computer terminal glowing, a brass reading lamp, mystery, rich saturated gouache and airbrush, dramatic rim light, 1980s pulp illustration, no text",
+  "provider": "swarmui",
+  "model": "juggernautXL_v9",
+  "size": [
+    896,
+    1152
+  ],
+  "seed": 1871,
+  "negative": "text, letters, numbers, words, typography, logo, watermark, signature, frame, border, photo, 3d render, anime"
+}

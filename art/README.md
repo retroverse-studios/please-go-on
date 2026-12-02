@@ -1,10 +1,15 @@
 # The paintings
 
-There are none yet. The box on the landing page is drawn in SVG, in `index.html`, and is tagged as a stand-in. These are the prompts for the real ones, in the manner of Many Worlds' (see `../many-worlds/art/README.md`): a painting is how the game feels, and the landing page shows the real screen beside it and says which is which.
+**The box painting is made, 2026-12-02.** `boxart.jpg` is a library at night: a brass lamp, a green sea and a ship through the window, shelves of old books and an old monitor. `boxart-screen.jpg` is the same with the cartridge's real title screen put on the monitor, which is the one the box, the label and the landing page's downloads use (`tools/print_art.py`).
+
+It was made with limn and the SDXL model `juggernautXL_v9` on the author's own machine, at 896 by 1152, seed 1871, with the negative prompt below. The prompt (in `boxart.json`) asked for four books with their scenes rising from them; the model painted the library and the terminal and left those out. Seed 47 of the same prompt was a close second. The lighthouse prompt below was tried with seeds 47 and 1871 and not used: both times the model lit the lamp, and the story needs it dark.
+
+The title screen went on the monitor in Python: `assets/title.png` cropped to its picture, scaled into the screen's rectangle (343, 569 to 551, 767), brightened, with a soft glow and rounded corners, over a dark green.
+
+The rest are still to make. The box on the landing page's first screen is still the SVG stand-in.
 
 Wanted:
 
-- `boxart.jpg`, 896 by 1152: the painting on the box. The type is set over it afterwards, so leave the top fifth quiet.
 - `key.jpg`, 1344 by 768: the wide painting for the top of the case section.
 - `abel.jpg`, `tom.jpg`, `nell.jpg`, `fenwick.jpg`, 1152 by 896: one for each witness card.
 
