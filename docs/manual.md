@@ -1,28 +1,166 @@
 # PLEASE GO ON: the manual
 
-**Draft, 2026-12-01.** The story, the controls and the characters come from the spec when it is written. The history and provenance sections below are ready to edit. Facts marked *(check)* need a source read before the manual is printed.
+**Draft, 2026-12-02.** It describes the cartridge as built, with four books. Facts marked *(check)* need a source read before the manual is printed.
 
 ## What this is
 
-A detective game for the Atari 2600 that you play by talking. The library shelf holds a row of books, and each book is a case set in its own year. Open one and the date spins back. Everyone you question there answers the way ELIZA answered in 1966. You build your questions from words, and the words you learn are your clues.
+A detective game for the Atari 2600 that you play by talking. The library shelf holds four books, and each book is a case set in its own year. Open one and the date spins from 1966 to that year, back or forward. Everyone you question there answers the way ELIZA answered in 1966. You build your questions from words, and the words you learn are your clues.
 
-The librarian is ELIZA itself: an old terminal at the end of the shelf, running the 1966 DOCTOR script.
+The librarian is ELIZA itself: an old terminal at the end of the shelf. On this cartridge it is not wired up yet.
 
 ## How to play
 
-*To come from the spec: starting a game, building a sentence, taking a word, telling someone what happened.*
+**The title and the shelf.** Press fire at the title. The shelf has four books and the librarian's terminal. Push left and right to choose a book; its title, place and year show underneath. Press fire to open it.
+
+**The date spins.** The year rolls from 1966, the librarian's year, to the book's year, and slows as it lands. Press fire to land it at once. Then the book's opening tells you what happened. Press fire to go on.
+
+**Choose a witness.** Every book has four people to question, one a line. Push up and down to choose one and press fire to talk to them. The last line, BACK TO THE SHELF, closes the book. Once the second act starts, its question shows at the top of the list.
+
+**Build a sentence.** The witness greets you. Under the talk is the sentence you are building, then a rule, then the words you hold, in five groups:
+
+| Group | Holds |
+| --- | --- |
+| FOLK | Names, and I, YOU, HE, SHE, ME, MY, YOUR |
+| ASK | WHO, WHAT, WHERE, WHEN, WHY, HOW, YES, NO and the small joining words |
+| THING | Things and places |
+| DO | Doing words |
+| TALK | SAY IT, TAKE BACK, START AGAIN, GOODBYE |
+
+Left and right change the group. Up and down choose a word. Fire adds it to your sentence. Arrows at the right of the list mean there are more words above or below. A sentence can be up to eight words, in any order.
+
+**Say it.** Hold fire for a second, or choose SAY IT from TALK. The reply prints a letter at a time, like a teletype. Press fire to print the rest at once. Read every reply twice.
+
+**Learn words.** When a reply teaches you a word, NEW WORD shows under the rule, and the word joins its group. A word you do not hold yet cannot be said. Most of a book's words are earned this way, and they are the clues.
+
+**Leave.** GOODBYE in TALK takes you back to the list of witnesses. What they told you stays told.
+
+**Solve it.** When you know what happened, and who did it and why, say it in one sentence to someone. Who you tell decides the ending. Every book has three endings, and none of them is wrong. After the last page, fire takes you back to the shelf, and the book has a star under its spine until the console is switched off.
+
+### Controls
+
+| Control | What it does |
+| --- | --- |
+| Fire | Go past the title; open the chosen book; go past the opening; talk to the chosen witness; add the chosen word |
+| Hold fire | Say the sentence |
+| Fire while a reply prints | Print the rest at once |
+| Left, right | Choose a book; change group |
+| Up, down | Choose a witness; choose a word |
+| SELECT | Take back the last word |
+| RESET | Back to the shelf. A book opened again starts from the beginning |
+| Left difficulty switch | B: scanlines, steady, like a terminal. A: solid letters that flicker, which some prefer on a television |
+
+### People are not all alike
+
+The engine is the same for everyone, but people talk in different ways. Learning which way a witness talks is half of questioning them.
+
+- **The mirror** turns what you say back into a question, as ELIZA did. Safe to talk to. It says little, but shows you which words matter.
+- **The clerk** says nothing useful until you name the right thing: a ledger, a cabin number, a job number. Then a lot.
+- **The suspicious one** closes up if you push too soon. A wrong word lowers their trust and a calm one raises it. A line under the reply tells you which way it went. Talk about something easy first. This one comes from Kenneth Colby's PARRY.
+- **The liar** is friendly and helpful, and two of their answers cannot both be true. Catch that, and bring it back to them.
+- **The one in the wrong year** answers truly about the wrong night.
+- **The echo** gives your words back in another order. Nothing new, but it shows which of your words it has heard before.
+
+### When nobody understands
+
+If no word in your sentence means anything to a witness, they say something like PLEASE GO ON, as ELIZA did. Try a word they used in their last reply. If you are stuck, talk to someone else: the word you need is usually held by another witness.
 
 ## Ways to talk
 
-*To come. One short paragraph per controller, from `input-roadmap.md`: joystick, spelling, voice, keypad, paddles, the browser, and which go in which port.*
+**A joystick in port 1.** The whole game, on a real console or in an emulator.
+
+**In a browser.** The game's page runs the cartridge in an emulator. The arrow keys are the stick. Tap Space to add a word, hold Space to say the sentence, and Shift with Space takes a word back. A gamepad works too.
+
+**Typing, in a terminal.** The engine is also a Python program, and in a desktop terminal you can type whole sentences. It needs Python 3.11 or newer.
+
+```
+python3 tools/play.py books/dark-light
+```
+
+A word you do not hold is passed over and shown as NOT HEARD, so one stray word never stops the talk. Everyday words count as the book's: LIGHTHOUSE is LIGHT, FATHER is ABEL. `/words` lists what you hold, `/why` shows what the engine did with your last sentence, and `/bye` leaves.
+
+**Later.** Speaking the words through the Hey Stella dongle, hearing the replies through an AtariVox, spelling words on the stick, paddles and the keypad are all planned. None is built yet. Every one of them hands the engine a word, never letters, so a book plays the same whichever you use.
 
 ## The library and the books
 
-*To come: the shelf, the librarian, and a page per book with its year and opening lines. `books.md` has the proposals.*
+The shelf runs in time from left to right. Every book starts you with about forty plain words, the same in each so the controls feel the same, plus a few for its own story. Signs of Life is the exception. All the books, places and people are invented.
+
+### The Dark Light, 1871
+
+*Gannet Rock.* In amber.
+
+> The lamp on Gannet Rock went dark for an hour. By morning the supply boat was on the reef. The keeper says the lamp never went out.
+
+Act one: did it go out? Act two: who, and why?
+
+| Witness | |
+| --- | --- |
+| Abel Rusk | The head keeper, old |
+| Tom Pardoe | The assistant keeper, on watch that night |
+| Nell Rusk | Abel's daughter |
+| Mr Fenwick | The inspector from the lighthouse board |
+
+The first book, and the gentlest. Start here.
+
+### One Passenger Short, 1909
+
+*Port Ashby.* In blue.
+
+> The liner Merrow has docked at Port Ashby. 212 came aboard at Kell. 211 walked off. Nobody remembers the last name on the list.
+
+Act one: who is missing? Act two: where did he go?
+
+| Witness | |
+| --- | --- |
+| Mr Gale | The purser |
+| Mrs Vance | A widow in cabin 12 |
+| Danny Shore | A steward |
+| Pip | Aged nine |
+
+### The Night Operator, 1966
+
+*The computing annexe.* The librarian's own year, so the date does not spin.
+
+> The computing annexe never sleeps. On Monday a printout was pinned to the noticeboard: a private talk with the therapist program.
+
+Act one: what printed it? Act two: who, and why?
+
+| Witness | |
+| --- | --- |
+| The therapist program | It turns every question back on you |
+| Mr Lyle | The night operator |
+| Ruth Adair | A student |
+| Hal Brennan | A graduate student |
+
+The book closest to ELIZA, and to what worried Weizenbaum about it: people telling a machine what they would not tell a person.
+
+### Signs of Life, 2190
+
+*The ship.* The date spins forward.
+
+> You wake from a long sleep. Nobody aboard speaks as you do now. Everyone knows the signs. Last night the garden froze.
+
+Act one: what froze it? Act two: who, and why?
+
+You were the ship's judge, asleep since it left Earth. In that time the language aboard drifted, and nobody speaks as you do any more. What everyone still shares is the ship's sixteen signs, painted on every door. So in this book every witness speaks only in signs, and you can only answer in signs. The story around them, the opening, the list of people and the endings, is told to you in English.
+
+The signs are named for how they look, not what they mean: hand, ring, eye, cross, flake, sprout, flame, arrow, moon, door, key, bolt, mouth, heart, person and star. You start with nine. Working out what the others mean is the game.
+
+| Witness | |
+| --- | --- |
+| A child | Wide awake, and up in the night |
+| The gardener | Blamed for the garden |
+| The ship itself | It answers only about the ship |
+| The keeper | Holds the ship's one key |
+
+### The librarian
+
+The terminal at the end of the shelf will run the 1966 DOCTOR's way of talking. Its first talk will teach the controls, as ELIZA would, and after a book it will ask how things ended. On this cartridge it says NOT WIRED UP YET.
 
 ## After the ending
 
-Once a case is solved you can talk to anyone in that book again with the workings shown: the word that caught their attention, how much it mattered to them, the pattern it matched, and the reply that pattern filled in. Someone who felt understood finds the character read one word. Weizenbaum spent years telling people the same about his program.
+Planned, not on the cartridge yet. Once a case is solved you will be able to talk to anyone in that book again with the workings shown: the word that caught their attention, how much it mattered to them, the pattern it matched, and the reply that pattern filled in. Someone who felt understood finds the character read one word. Weizenbaum spent years telling people the same about his program.
+
+For now, the terminal version shows the workings at any time: type `/why` after a reply.
 
 ## A short history of ELIZA
 
@@ -56,6 +194,7 @@ Once a case is solved you can talk to anyone in that book again with the working
 | Every book, witness and word list | New writing for this game. All invented: no real people, ships or crimes |
 | A reply that teaches a word, sets a flag, or changes trust | New to this game |
 | The suspicious kind of witness | After PARRY, Kenneth Colby, 1972. Credited by name. No PARRY code or text is used |
+| The sixteen signs of Signs of Life | Drawn for this game, 7 dots across, in the cartridge's font |
 | The Night Operator's plot, a person confiding in a program | Inspired by Weizenbaum's account of his secretary and ELIZA in *Computer Power and Human Reason*. Credited by name |
 | The picture, the letters and the text screen | The lab kit from Hands-on AI Lab |
 | Voice input | Hey Stella |
