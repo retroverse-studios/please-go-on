@@ -80,7 +80,7 @@ Settled choices and open questions. Add to this file as things are decided. Star
 
 **38. Signs of Life is the fourth book, on the cartridge, and every witness speaks in signs.** Michael, 2026-12-02: try it on the cartridge, with a language barrier as the reason for the signs. The barrier is time, not a people: you were asleep on the ship since it left, and nobody aboard speaks as you do now. Sixteen signs; four witnesses, all in signs; 46 rules, three endings, the shortest road 9 sentences. For the cartridge: the font is 96 characters, codes 96 to 127 the halves of the signs (`tools/font.py`), which took 160 bytes of the fixed slice; the kit gained `KIT_NO_DOTS` and `KIT_NO_HELP` to leave out what this cartridge never used, about 220 bytes, changed in the kit's own repository and copied in. Sixteen signs is the font's limit, since a code of 128 or more marks a gap in a reply. The date spin rolls forward to a book after 1966 (`BookFwd`), and the shelf holds four spines.
 
-**39. Four books, and no more.** Michael, 2026-12-02. The shelf stays at The Dark Light, One Passenger Short, The Night Operator and Signs of Life. The 20 free slices go to the librarian and the workings. The idea of a book where you play ELIZA's part goes to a sibling project, since it needs a different engine.
+**39. Four books, and no more.** Michael, 2026-12-02. The shelf stays at The Dark Light, One Passenger Short, The Night Operator and Signs of Life. That leaves 20 slices free, room for the librarian and the workings, which are still to come. The idea of a book where you play ELIZA's part goes to a sibling project, since it needs a different engine.
 
 ## Open
 
