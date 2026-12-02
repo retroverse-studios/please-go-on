@@ -327,13 +327,16 @@ ReadInput
         sty btn
         and btn
         sta btnNew
+    IFNCONST KIT_KEEP_SELECT
         and #$02                ; SELECT from any room goes back to the menu
         beq .done
         lda room
         beq .done
         lda #ROOM_MENU
         sta nextroom
-.done   rts
+.done
+    ENDIF
+        rts
 
 ; ---------------------------------------------------------------- the picture
 ; Twelve column arrays of 80 bytes, three to a page, so an index never
@@ -359,6 +362,15 @@ ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>
         .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
     ENDIF
 
+; The dots: Plot, Unplot, FlipDot and ClearCol, about 165 bytes. Left out
+; with KIT_NO_DOTS, by a cartridge that draws its picture some other way.
+    IFCONST KIT_NO_DOTS
+      IFCONST KIT_MAP
+        ECHO "the map plots dots: KIT_MAP needs the dots, so not KIT_NO_DOTS"
+        ERR
+      ENDIF
+    ENDIF
+    IFNCONST KIT_NO_DOTS
 ; Plot: light the dot at column X (0-95), row Y (0-79).
         SUBROUTINE
 Plot    txa
@@ -393,11 +405,13 @@ Plot    txa
         lda curslice
         sta $3F
         rts
+    ENDIF
 
     IFNCONST KIT_GAP
 BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
     ENDIF
 
+    IFNCONST KIT_NO_DOTS
 ; Unplot: put out the dot at column X (0-95), row Y (0-79).
 ; FlipDot: turn it over. A = what it was, 0 off and not 0 on, with Z set
 ; if it was off. Both use g1 and wp, as Plot does, and FlipDot three bytes
@@ -471,6 +485,7 @@ ClearCol
         lda curslice
         sta $3F
         rts
+    ENDIF
 
 ; SetCursor: the cursor to column A (0-94), row Y (0-79). Takes three
 ; scanlines, and must be called with the picture off: any room's work is.
@@ -523,7 +538,9 @@ PosObject
 
 ; HelpStep: draw half line A (0-13) of help page X: line A / 2, its left
 ; half first. A page is seven rows, then seven lines of 24 characters, in
-; the data slice. The room counts the half lines and stops at 14.
+; the data slice. The room counts the half lines and stops at 14. Left out
+; with KIT_NO_HELP, and then a cartridge needs no HelpLo or HelpHi.
+    IFNCONST KIT_NO_HELP
         SUBROUTINE
 HelpStep
         lsr                     ; the line. Carry: the right half
@@ -559,6 +576,7 @@ HelpStep
         rts
 
 HelpOff .byte 7, 31, 55, 79, 103, 127, 151
+    ENDIF
 
 ; DrawStr: tlen characters (even) from tptr, at column tcol (even) and
 ; picture row trow. Each line of characters is 5 rows and a blank row under
@@ -609,6 +627,58 @@ PutPair lda tcol
         inc tcol
         inc tcol
         rts
+
+; The map's three routines in the fixed slice (kit_map.inc): 69 bytes.
+    IFCONST KIT_MAP
+      IFNCONST MAP_RAM
+MAP_RAM = 2                     ; the RAM bank the map keeps its bytes in
+      ENDIF
+; MapKeep: the map's kept bytes, MKEEP on, to RAM bank MAP_RAM (carry set)
+; or back from it (carry clear), so the walker and the rooms visited outlast
+; the rooms. The kit clears only bank 0, the picture. Changes A and X.
+        SUBROUTINE
+MapKeep ldx #MAP_RAM
+        stx $3E
+        ldx #MKEEPN-1
+.l      bcc .ld
+        lda MKEEP,x
+        sta $F400,x
+        bcs .n
+.ld     lda $F000,x
+        sta MKEEP,x
+.n      dex
+        bpl .l
+        lda curslice
+        sta $3F
+        rts
+
+; MapRow: the twelve bytes at MROW to a row of the picture. Y = 79 - the
+; row. Uses wp. About 360 cycles.
+        SUBROUTINE
+MapRow  lda #RAM_PIC
+        sta $3E
+        ldx #11
+.l      lda ColWLo,x
+        sta wp
+        lda ColWHi,x
+        sta wp+1
+        lda MROW,x
+        sta (wp),y
+        dex
+        bpl .l
+        lda curslice
+        sta $3F
+        rts
+
+; FarRd: A = the byte at (mw),Y in slice X: a room's data that will not fit
+; in its own slice. Changes X.
+        SUBROUTINE
+FarRd   stx $3F
+        lda (mw),y
+        ldx curslice
+        stx $3F
+        rts
+    ENDIF
 
 ; DrawCell: A = shade 0-16, X = column 0-11, Y = row 0-7 of the 12 by 8
 ; map of 8 by 8 squares in picture rows 0-63. Left out with KIT_NO_CELLS.

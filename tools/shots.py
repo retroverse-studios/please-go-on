@@ -2,8 +2,8 @@
 
     python3 tools/shots.py            (after make; writes assets/*.png)
 
-A session is written below as steps: presses, and waits for the cartridge
-to go quiet. It is played first in the lab kit's 6507 model, which knows
+A session is written below as steps: the title, the shelf, the date spin,
+then presses, and waits for the cartridge to go quiet. It is played first in the lab kit's 6507 model, which knows
 when the printing has finished and so when each press falls. Those frames
 are then played in the atari-2600 checker (6502.ts, with no window), which
 draws the real picture. The two start a frame or two apart, so every press
@@ -31,9 +31,14 @@ CROP = (120, 20, 680, 540)  # the 96 by 80 picture and a margin of black, at tha
 
 # The session. ("press", stick, fire, select): one push, 4 frames down and 8
 # up. ("say",): fire held 60 frames. ("wait",): until the cartridge is quiet.
-# ("shot", name): a screenshot here.
+# ("screen", n): until it is quiet on screen n (S_ in src/game.inc).
+# ("frames", n): n frames. ("shot", name): a screenshot here.
+S_OPEN, S_TITLE, S_SHELF, S_SPIN = 0, 6, 7, 8
 STEPS = [
-    ("wait",), ("shot", "opening"),
+    ("screen", S_TITLE), ("shot", "title"),
+    ("press", "", True, False), ("screen", S_SHELF), ("shot", "shelf"),
+    ("press", "", True, False), ("screen", S_SPIN), ("frames", 24), ("shot", "spin"),
+    ("screen", S_OPEN), ("shot", "opening"),
     ("press", "", True, False), ("wait",), ("shot", "witnesses"),
     ("press", "", True, False), ("wait",), ("shot", "greeting"),
     # WHAT HAPPENED: ASK, down to WHAT, fire; DO, down to HAPPENED, fire
@@ -47,9 +52,34 @@ STEPS = [
     ("say",), ("wait",), ("shot", "reply"),
 ]
 
+# A second session: the fourth book, in signs. Along the shelf to 2190, the
+# date rolling forward, then the ship, told of the garden and the cold.
+STEPS_SIGNS = [
+    ("screen", S_TITLE),
+    ("press", "", True, False), ("screen", S_SHELF),
+] + [("press", "R", False, False), ("wait",)] * 3 + [
+    ("shot", "signs-shelf"),
+    ("press", "", True, False), ("screen", S_SPIN), ("frames", 60), ("shot", "signs-spin"),
+    ("screen", S_OPEN), ("shot", "signs-opening"),
+    ("press", "", True, False), ("wait",),
+    ("press", "D", False, False), ("wait",),
+    ("press", "D", False, False), ("wait",),
+    ("press", "", True, False), ("wait",), ("shot", "signs-greeting"),
+    # THE SHIP, then SPROUT; COLD, then FLAKE
+    ("press", "R", False, False), ("wait",),
+    ("press", "", True, False), ("wait",),
+    ("press", "R", False, False), ("wait",),
+    ("press", "R", False, False), ("wait",),
+    ("press", "", True, False), ("wait",),
+    ("press", "R", False, False), ("wait",),
+    ("press", "D", False, False), ("wait",),
+    ("press", "", True, False), ("wait",), ("shot", "signs-sentence"),
+    ("say",), ("wait",), ("shot", "signs-reply"),
+]
 
-def plan():
-    """Play STEPS in the model. Returns the taps [(button, from, to)], the
+
+def plan(steps):
+    """Play the steps in the model. Returns the taps [(button, from, to)], the
     shots {name: frame} and the number of frames."""
     import cartlab
     lab = cartlab.Lab(str(cartlab.ROM), str(cartlab.SYM))
@@ -58,11 +88,12 @@ def plan():
     def quiet():
         return (z("phase") == 0 and z("qhead") == z("qtail") and z("pcol") == 24
                 and z("rqh") == z("rqt") and z("todo") == 0 and z("drow") == 0xFF
-                and z("dirty") == 0 and z("dirty", 1) == 0)
+                and z("dirty") == 0 and z("dirty", 1) == 0
+                and (z("scr") < S_TITLE or (z("lart") == z("lend") and z("ltodo") == 0)))
 
     taps, shots = [], {}
     names = {"U": "up", "D": "down", "L": "left", "R": "right"}
-    for step in STEPS:
+    for step in steps:
         kind = step[0]
         if kind == "wait":
             n = 0
@@ -72,6 +103,16 @@ def plan():
                 if n > 4000:
                     sys.exit("the cartridge never went quiet")
             lab.frames(SLACK)
+        elif kind == "screen":
+            n = 0
+            while not (z("scr") == step[1] and quiet()):
+                lab.frame()
+                n += 1
+                if n > 4000:
+                    sys.exit(f"the cartridge never came to screen {step[1]}")
+            lab.frames(SLACK)
+        elif kind == "frames":
+            lab.frames(step[1])
         elif kind == "shot":
             shots[step[1]] = lab.n
         elif kind == "press":
@@ -117,11 +158,12 @@ def run_rom(taps, shots, frames):
 def main():
     if not os.path.exists(CHECK):
         sys.exit(f"the checker is not at {CHECK}: set ATARI_CHECK")
-    taps, shots, frames, lab = plan()
     os.makedirs(OUT, exist_ok=True)
-    for name, im in run_rom(taps, shots, frames).items():
-        im.save(os.path.join(OUT, name + ".png"), optimize=True)
-    print(f"{len(shots)} pictures in assets/: {', '.join(shots)}")
+    for steps in (STEPS, STEPS_SIGNS):
+        taps, shots, frames, lab = plan(steps)
+        for name, im in run_rom(taps, shots, frames).items():
+            im.save(os.path.join(OUT, name + ".png"), optimize=True)
+        print(f"{len(shots)} pictures in assets/: {', '.join(shots)}")
 
 
 if __name__ == "__main__":

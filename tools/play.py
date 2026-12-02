@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from engine import WIDTH, Game, load_book, wrap  # noqa: E402
+from engine import GLYPH, WIDTH, Game, load_book, wrap  # noqa: E402
 
 RULE = "-" * WIDTH
 
@@ -38,12 +38,17 @@ RULE = "-" * WIDTH
 class Screen:
     def __init__(self, slow: bool = False):
         self.slow = slow
+        self.glyphs = {}            # the book's glyphs, :FLAKE: -> what to show
+
+    def show(self, line: str) -> str:
+        return GLYPH.sub(lambda m: self.glyphs.get(m.group(0), m.group(0)), line)
 
     def text(self, text: str, prefix: str = ""):
         for line in wrap(text, WIDTH - len(prefix)):
             self.line(prefix + line)
 
     def line(self, line: str = ""):
+        line = self.show(line)
         if not self.slow:
             print(line)
             return
@@ -136,6 +141,7 @@ def converse(game: Game, wid: str, scr: Screen, lines, opts) -> str | None:
 def run(book_path: str, lines, scr: Screen, interactive: bool) -> str | None:
     book = load_book(book_path)
     game = Game(book)
+    scr.glyphs = book.glyphs
     opts = {"why": False, "fresh": set(), "echo": not interactive, "workings_mode": False}
 
     scr.line(book.title)

@@ -35,6 +35,8 @@ Every book starts the player with the same twenty or so plain words, so the cont
 
 ## 2. One Passenger Short, 1909
 
+**Chosen as the second book, 2026-12-01, and written in full in `../books/one-passenger-short/book.toml`.** The plan below is the first proposal. As written: Henry Vance sails as "Mr Grey" in cabin 14, which nobody sleeps in, because he hides in his wife's cabin, 12. He walks off in her black dress and veil and the gangway counts him as Mrs Vance, so the passenger the list is short of is the one still aboard. The purser was paid in cash and asked no names. The opening says the liner sailed from Kell.
+
 **The opening.** "1909. The liner Merrow docks at Port Ashby. 212 came aboard. 211 walk off."
 
 **Act one: did passenger 212 exist?** The passenger list has a name in it. Nobody remembers who it was. The cabin is empty and made up as if never slept in.
@@ -55,6 +57,8 @@ Every book starts the player with the same twenty or so plain words, so the cont
 **Why it is on the shelf.** A bigger cast, a real liar and an echo. It tests whether the engine and the solver hold up with more words. A good second book.
 
 ## 3. The Night Operator, 1966
+
+**Written in full as the third book, 2026-12-01, in `../books/night-operator/book.toml`.** The plan below is the first proposal. As written, the cartridge's four witnesses per book left no room for "Sam", so the therapist program itself is the one that keeps records: Hal Brennan made it log every session to his tape. The witnesses are the program (the mirror), Mr Lyle (the clerk, who needs a JOB number), Ruth Adair (the suspicious one) and Hal (the liar, at home on Sunday night and yet sure the annexe was freezing). Hal printed Ruth's session and left it in the print tray; Ruth found it at five on Monday and pinned it up herself, with no name on it, so everyone would know the program listens. Tell Lyle, tell Ruth, or tell the program, which asks why you say so, and keeps that too.
 
 **The opening.** "1966. The computing annexe never sleeps. On Monday someone's private session with the new therapist program was pinned to the noticeboard."
 
@@ -78,6 +82,29 @@ Every book starts the player with the same twenty or so plain words, so the cont
 
 The annexe, its people and its program are invented. The idea of someone confiding in a program comes from Weizenbaum's own account of his secretary and ELIZA, and the manual credits that.
 
+## 4. Signs of Life, 2190
+
+**Written in full as the fourth book, 2026-12-02, in `../books/signs-of-life/book.toml`, and on the cartridge.** Michael asked whether a book could be spoken in symbols, like emoji, with a language barrier as the reason. Of a future, a lost tribe or a foreign country, the future is the one that makes nobody real into the stranger: here the stranger is you. A first draft, kept only in git, had one witness in glyphs among three in English; this one has every witness in glyphs.
+
+**The setting.** You were the ship's judge, asleep since it left Earth. The ship has woken you because the garden froze. Nobody aboard speaks as you do now; all anyone shares with you is the ship's signs, painted on every door. So every witness speaks only in signs, and only signs reach them. The story around them (the opening, the list of witnesses, the endings) is told to you in English.
+
+**The signs.** Sixteen, named for how they look, not what they mean: hand, ring, eye, cross, flake, sprout, flame, arrow, moon, door, key, bolt, mouth, heart, person and star. The hand is I and the ring is you, turned round as ELIZA turns I and YOU. Working out the rest is the game. The moon is the night, and also sleep: the sleepers are moon people. A terminal shows each sign as an emoji; the cartridge draws each as a picture 7 dots across in two cells of its font.
+
+**The opening.** "You wake from a long sleep. Nobody aboard speaks as you do now. Everyone knows the signs. Last night the garden froze."
+
+| Witness | Kind | Holds |
+| --- | --- | --- |
+| A child, wide awake | The mirror | Gives your signs back turned round. Was up in the night and saw a person at the heat, jingling keys |
+| The gardener | The suspicious one | Blamed for the garden. Talk of keys and doors too soon and she turns away; talk of the garden kindly and she says the heat went off three nights running, and the keeper told her to say nothing |
+| The ship itself | The clerk | Answers only about a system: the garden, the doors, the heat, the power. No door opened; the heat went out; its power went to the moon people, forty of them, and you are one |
+| The keeper of the key | The liar | Holds the ship's one key, which works the heat, the doors and the power. Says the gardener left the door open, and that at night the keeper sleeps |
+
+**The truth.** The ship's power is failing. For four nights the keeper turned the garden's heat off and sent its power to the sleepers, who would have died without it, and on the fourth night the garden froze. The keeper is not wicked, only frightened, and blamed the gardener to keep the secret.
+
+**Endings.** Each is one sentence in signs, the keeper sent the power to the sleepers (key, bolt, arrow, moon), said once the keeper has confessed and the ship has shown where the power went. Tell the child, and the whole ship hears it at breakfast; tell the gardener, and she plants again with seeds from her pocket; tell the ship, and it shows the truth on every door, and the sleepers are woken one a year and taught the signs. The solver's shortest road is 9 sentences; the walkthrough's is 16.
+
+**What the cartridge needed for it.** The font grew from 64 characters to 96, the last 32 the halves of the sixteen signs; the room in the fixed slice came from leaving out the kit's dot and help routines, which this cartridge never used (decision 38). The date spin rolls forward from 1966 as well as back. The shelf holds four spines.
+
 ## More books later
 
-The shelf can run forward as well as back. A book set in 2190 could have a witness who is a much better program than ELIZA, and still be caught out by one word. Leave it until three books play.
+A witness who is a much better program than ELIZA, and still caught out by one word, is still a good idea for a later book. It was in the first draft of Signs of Life, as the station's mind.

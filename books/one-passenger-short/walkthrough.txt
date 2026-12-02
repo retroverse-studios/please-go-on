@@ -1,0 +1,41 @@
+# One Passenger Short: one full play, by the long road, to the whole dock knowing.
+# python3 tools/play.py books/one-passenger-short --script books/one-passenger-short/walkthrough.txt --expect teatime
+
+# Act one. The purser wants a cabin number, and nobody has one to give.
+@gale
+WHAT HAPPENED
+WHO IS NOT THERE
+# Mrs Vance, in black, has not left her cabin since Kell.
+@vance
+WHO ARE YOU
+TELL ME ABOUT YOUR HUSBAND
+WHERE WERE YOU THAT NIGHT
+# Danny will not talk while he thinks he will be blamed.
+@danny
+WHAT ABOUT THE PASSENGER
+WHAT ABOUT VANCE
+WHO ARE YOU
+# Talk of the ship, the dock and his work, and he warms.
+TELL ME ABOUT YOUR WORK
+TELL ME ABOUT THE SHIP
+WHAT ABOUT THE DOCK
+WHO WAS THE PASSENGER
+# The purser opens his list.
+@gale
+WHAT ABOUT THE CABIN
+TELL ME ABOUT THE FARE
+WHERE IS THE TRUNK
+# Act two. Mrs Vance was counted off at ten, yet here she is.
+@pip
+WHAT ABOUT THE PASSENGER LIST
+TELL ME ABOUT DANNY
+WHO IS HER HUSBAND
+@danny
+TELL ME ABOUT THE SHIP
+WHAT ABOUT VANCE AND HER DINNERS
+@vance
+WHAT ABOUT THE DINNERS
+YOU SAID YOU WERE ALONE
+# The last sentence.
+@pip
+HER HUSBAND IS ALIVE AND WORE THE VEIL

@@ -32,6 +32,10 @@ TRUST_MAX = 7
 MEMORY_SLOTS = 4
 FONT = {chr(c) for c in range(32, 96)}   # the kit's font: ASCII 32 to 95
 WIDE = {"M", "W"}                        # drawn two cells wide (Many Worlds)
+# A glyph is a word written as its name between colons, :FLAKE:, as emoji
+# codes are. A book's [glyphs] table says what each looks like: an emoji in a
+# terminal, and later a picture on the cartridge. On screen it takes 2 cells.
+GLYPH = re.compile(r":[A-Z]+:")
 
 DEFAULT_REFLECT = {
     "I": "YOU", "ME": "YOU", "MY": "YOUR", "MYSELF": "YOURSELF", "AM": "ARE",
@@ -132,6 +136,8 @@ class Book:
     flags_used: set = field(default_factory=set)
     flags_set: set = field(default_factory=set)
     heard: dict = field(default_factory=dict)    # a typed or spoken word -> the book's word for it
+    colour: int = 0x2A                           # the text's colour on the cartridge (NTSC)
+    glyphs: dict = field(default_factory=dict)   # a glyph word, :FLAKE:, -> how a terminal shows it
 
     def word_index(self, word: str) -> int:
         return self.words.index(word)
@@ -220,6 +226,8 @@ def load_book(path: str | Path) -> Book:
         opening=b["opening"], acts=b["acts"], start=_split(b["start"]), groups=groups,
         words=words, reflect=reflect, witnesses=witnesses, endings=endings, path=path,
         heard={k.upper(): v.upper() for k, v in raw.get("heard", {}).items()},
+        colour=int(b.get("colour", 0x2A)),
+        glyphs={f":{k.upper()}:": v for k, v in raw.get("glyphs", {}).items()},
     )
     for w in witnesses.values():
         for r in w.rules:
@@ -231,7 +239,8 @@ def load_book(path: str | Path) -> Book:
 # ---------------------------------------------------------------- text
 
 def cells(text: str) -> int:
-    """Width on screen: M and W take two cells."""
+    """Width on screen: M and W take two cells, and so does a glyph."""
+    text = GLYPH.sub("##", text)
     return sum(2 if c in WIDE else 1 for c in text)
 
 
@@ -409,7 +418,15 @@ class Game:
         words a book has.
         """
         kept, dropped = [], []
+        shown = {v: k for k, v in self.book.glyphs.items()}
         for raw in typed.upper().split():
+            if raw in shown or raw.strip(":") and f":{raw.strip(':')}:" in self.book.glyphs:
+                g = shown.get(raw) or f":{raw.strip(':')}:"     # the emoji, or its name
+                if g in self.held and len(kept) < MAX_WORDS:
+                    kept.append(g)
+                else:
+                    dropped.append(raw)
+                continue
             w = re.sub(r"'S$", "", raw.strip(".,;:!?\"()"))
             w = re.sub(r"[^A-Z]", "", w)
             if not w:

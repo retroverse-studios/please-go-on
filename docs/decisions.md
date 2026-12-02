@@ -66,11 +66,25 @@ Settled choices and open questions. Add to this file as things are decided. Star
 
 **31. The word list keeps every group's name, and says when there is more.** Michael, 2026-12-01, of three designs. The row of group names stays whole; the rule above it is broken by arrows over the open group (a mark beside or under the name crowded its letters). An arrow at the right of the word rows says there are more words above or below. ASK keeps its 24 words over three pages.
 
+**32. One Passenger Short is the second book.** Michael, 2026-12-01, as proposed in `books.md`. Written in full in `books/one-passenger-short/book.toml`: four witnesses (the purser, the widow, the steward, Pip), 69 words, 88 rules, three endings. The solver finds all three endings, no state that leaves the player stuck, and every rule firing; the fewest sentences to an ending is 9.
+
+**33. The title, the shelf and the date spin.** Michael asked for them with the second book, 2026-12-01. The title and the shelf are whole pictures in the kit's dots, drawn in Python from the cartridge's font (`tools/art.py`) and copied in a piece at a time; the shelf's rows of text are written over them. The shelf has the two books, 1966 as a spine not yet written, and the librarian's terminal, which says NOT WIRED UP YET. The year rolls like a counter from 1966 to the book's year in digits four times the font's size, a sixteenth of the way left each frame, so it slows as it lands; fire lands it at once. The library is green, the colour of a 1966 terminal; each book has its own colour (`colour` in its `[book]`), amber for 1871 and blue for 1909.
+
+**34. Every book is laid out the same way.** 2026-12-01. So that one engine reads any book, `tools/cart.py` packs every book to the same layout, and the code reads the open book's slice from a variable (`bsl`) instead of a fixed number. The witnesses' slices follow the book's slice. The first texts of every book are the same kinds in the same order, so their numbers are fixed. Every book needs four witnesses, two acts and four groups for now; the packer says if one does not.
+
+**35. RESET goes back to the shelf.** 2026-12-01. So does the last line of the list of witnesses, BACK TO THE SHELF, and fire on an ending's last page. An ending marks the book solved with a star under its spine until the console is switched off. Opening a book starts it from the beginning.
+
+**36. The Night Operator is the third book.** Michael, 2026-12-01. Written in full: four witnesses (the program, Lyle, Ruth, Hal; "Sam" is folded into the program, since every book has four), 61 words, 60 rules, three endings. The solver finds all three, no state stuck, every rule firing; the fewest sentences to an ending is 10. Its year is the librarian's, so its date does not spin: 1966 shows and lands. The book checker now holds an opening to 8 lines, an ending to 8 and a witness's line on the list to 23 cells, as the cartridge's pages do.
+
+**37. A book can be spoken in glyphs.** Michael, 2026-12-01: emoji, or something like them. A glyph is a word like any other to the engine, which never sees letters, written `:NAME:` as emoji codes are and named for how it looks. A book's `[glyphs]` table says how a terminal shows each; on screen a glyph takes two cells.
+
+**38. Signs of Life is the fourth book, on the cartridge, and every witness speaks in signs.** Michael, 2026-12-02: try it on the cartridge, with a language barrier as the reason for the signs. The barrier is time, not a people: you were asleep on the ship since it left, and nobody aboard speaks as you do now. Sixteen signs; four witnesses, all in signs; 46 rules, three endings, the shortest road 9 sentences. For the cartridge: the font is 96 characters, codes 96 to 127 the halves of the signs (`tools/font.py`), which took 160 bytes of the fixed slice; the kit gained `KIT_NO_DOTS` and `KIT_NO_HELP` to leave out what this cartridge never used, about 220 bytes, changed in the kit's own repository and copied in. Sixteen signs is the font's limit, since a code of 128 or more marks a gap in a reply. The date spin rolls forward to a book after 1966 (`BookFwd`), and the shelf holds four spines.
+
 ## Open
 
 **C. The librarian's words: Weizenbaum's 1966 DOCTOR script or new writing in its style?** Needs MIT's licence file read. Until then, new writing. `manual.md`, "The DOCTOR script's licence".
 
-**E. How long is a book?** Twenty to forty minutes would suit a sitting without saving. The solver's shortest road is 10 sentences; the walkthrough, with mistakes, is 31. Only people playing it will say.
+**E. How long is a book?** Twenty to forty minutes would suit a sitting without saving. For The Dark Light the solver's shortest road is 10 sentences and the walkthrough, with mistakes, 31; for One Passenger Short, 9 and 23; for The Night Operator, 10 and 23. Only people playing them will say.
 
 **F. Saving.** A SaveKey or AtariVox could mark solved books and keep a book half done.
 

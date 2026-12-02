@@ -10,6 +10,7 @@
 ;   ComposeUnit  the rows made here: the sentence, the groups, the words
 ;   EngUnit      the engine, in its own slice
 ;   PrintUnit    the next pair of a line the engine wrote, at teletype speed
+;   LibUnit      the library's pictures and rows, in its own slice (lib.inc)
 ;   PaintUnit    the next pair of a dirty row onto the picture
 
 S_OPEN          = 0
@@ -18,6 +19,9 @@ S_TALK          = 2
 S_ENDWAIT       = 3             ; talking, and the case is over: fire to read on
 S_END           = 4
 S_BOOT          = 5             ; the case is being set up
+S_TITLE         = 6             ; the library's screens, lib.inc: the title page
+S_SHELF         = 7             ; the shelf
+S_SPIN          = 8             ; the date spinning back to a book's year
 
 T_LIST          = $01           ; ComposeUnit's jobs, in todo
 T_GROUPS        = $02
@@ -26,7 +30,6 @@ T_SENT          = $08
 T_SCLR          = $10
 T_CURSOR        = $20
 
-COL_TEXT        = $2A           ; amber, for 1871
 PAIR_FRAMES     = 6             ; frames between pairs of letters: 20 a second
 SAY_HOLD        = 40            ; frames fire is held to say the sentence
 ROW_SENT        = 6
@@ -40,11 +43,11 @@ RQ              = $C0           ; the row queue, in the counter page of RAM_WRK:
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
-GmInit  lda #COL_TEXT
-        sta COLUP0
-        sta COLUP1
-; NewGame: the case from the start. The counters and the screen's state
-; now; the words and trust on the next frame (InBoot), for time.
+GmInit  FAR LibTitle, SL_LIB    ; power on: the title page
+        rts
+
+; NewGame: the open book (bsl) from the start. The counters and the
+; screen's state now; the words and trust on the next frame (InBoot), for time.
 NewGame jsr CntPage             ; the counters, the witnesses met, the ending
         lda #0
         ldx #C_GROUP
@@ -124,13 +127,13 @@ GoWho   lda #S_WHO
         ldx #$FF
         ldy #1
         jsr PushRows
-        lda #3
+        lda #3                  ; the witnesses, a gap, and the way back to the shelf
         ldx #TX_LINE0
-        ldy #NWIT
+        ldy #NWIT+2
         jsr PushRows
-        lda #3+NWIT
+        lda #5+NWIT
         ldx #$FF
-        ldy #9-NWIT
+        ldy #7-NWIT
         jsr PushRows
         lda #12
         ldx #TX_WHO
@@ -235,16 +238,18 @@ GmWork  cmp #0
         jsr EngUnit
         jsr PrintUnit
         bcs .units
+        jsr LibUnit
+        bcs .units
         jsr PaintUnit
         bcs .units
         rts
 
 ; ---------------------------------------------------------------- input
         SUBROUTINE
-Input   lda btnNew              ; RESET: the book from the start
+Input   lda btnNew              ; RESET: back to the shelf
         lsr
         bcc .nr
-        jmp NewGame
+        jmp GoShelf
 .nr     ldx scr
         lda InLo,x
         sta tmp
@@ -252,8 +257,8 @@ Input   lda btnNew              ; RESET: the book from the start
         sta tmp+1
         jmp (tmp)
 
-InLo    .byte <InOpen, <InWho, <InTalk, <InTalk, <InEnd, <InBoot
-InHi    .byte >InOpen, >InWho, >InTalk, >InTalk, >InEnd, >InBoot
+InLo    .byte <InOpen, <InWho, <InTalk, <InTalk, <InEnd, <InBoot, <InLib, <InLib, <InLib
+InHi    .byte >InOpen, >InWho, >InTalk, >InTalk, >InEnd, >InBoot, >InLib, >InLib, >InLib
 
 InOpen  lda rqh                 ; once the page is up, fire
         cmp rqt
@@ -269,13 +274,17 @@ InWho   lda rqh
         bne .x
         bit btnNew
         bpl .ud
-        jmp GoTalk
+        lda wid                 ; a witness, or the last line: back to the shelf
+        cmp #NWIT
+        bcc .talk
+        jmp GoShelf
+.talk   jmp GoTalk
 .ud     lda joyNew
         and #$10                ; up
         beq .nu
         dec wid
         bpl .c
-        lda #NWIT-1
+        lda #NWIT
         sta wid
         bpl .c
 .nu     lda joyNew
@@ -283,7 +292,7 @@ InWho   lda rqh
         beq .x
         inc wid
         lda wid
-        cmp #NWIT
+        cmp #NWIT+1
         bcc .c
         lda #0
         sta wid
@@ -293,7 +302,39 @@ InWho   lda rqh
         jsr Tick
 .x      rts
 
-InEnd   rts                     ; RESET, above, starts again
+        SUBROUTINE
+InEnd   lda rqh                 ; once the page is up, fire: back to the shelf
+        cmp rqt
+        bne .x
+        bit btnNew
+        bpl .x
+        jmp GoShelf
+.x      rts
+
+; GoShelf: to the library's shelf (lib.inc), from RESET, the list of
+; witnesses or an ending.
+GoShelf FAR LibShelf, SL_LIB
+        rts
+
+; InLib: the library's screens take the stick in their own slice. Carry
+; set: a book has been chosen and its year has come round, so open it.
+        SUBROUTINE
+InLib   FAR LibIn, SL_LIB
+        bcc .x
+        jmp NewGame
+.x      rts
+
+; LibUnit: on the library's screens, its pictures and rows. Before its
+; own gates it looks over the spin's four digits, about 6 ticks, so it
+; starts only with time for that.
+        SUBROUTINE
+LibUnit lda scr
+        cmp #S_TITLE
+        bcc .x
+        TIME_LEFT 8
+        bcc .x
+        FAR LibStep, SL_LIB
+.x      rts
 
         SUBROUTINE
 InTalk  lda phase               ; busy while the engine works or lines print
@@ -749,8 +790,10 @@ Scroll  lda pcol
 ; PaintUnit: the next pair of a dirty row onto the picture.
         SUBROUTINE
 PaintUnit
+        TIME_LEFT 11            ; finding a row, then a pair: about 8 ticks
+        bcc .none
         lda drow
-        bpl .paint
+        bpl .go
         ldx #0                  ; the first dirty row
         lda dirty
         bne .find
@@ -771,12 +814,11 @@ PaintUnit
         eor #$FF
         and dirty+1
         sta dirty+1
-        jmp .paint
+        jmp .go
 .lo     eor #$FF
         and dirty
         sta dirty
-.paint  TIME_LEFT 10
-        bcs .go
+        jmp .go
 .none   clc
         rts
 .go     ldx drow

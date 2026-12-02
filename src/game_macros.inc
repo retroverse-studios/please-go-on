@@ -10,13 +10,13 @@
         jsr RdByte
         ENDM
 
-; BREAD table: A = table[Y] in the book's slice. Keeps Y.
+; BREAD table: A = table[Y] in the open book's slice. Keeps Y.
         MAC BREAD
         lda #<{1}
         sta dptr
         lda #>{1}
         sta dptr+1
-        ldx #SL_BOOK
+        ldx bsl
         jsr RdByte
         ENDM
 
@@ -30,12 +30,12 @@
         jsr FarCall
         ENDM
 
-; WDREAD table: A = table[Y] in the words' slice. Keeps Y.
+; WDREAD table: A = table[Y] from the book's words, in its slice. Keeps Y.
         MAC WDREAD
         lda #<{1}
         sta dptr
         lda #>{1}
         sta dptr+1
-        ldx #SL_WORDS
+        ldx bsl
         jsr RdByte
         ENDM

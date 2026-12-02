@@ -150,7 +150,7 @@ section { padding: 4.5rem 0; }
 @media (max-width: 860px) { .player { grid-template-columns: 1fr; padding: .6rem; } }
 
 /* ---- shelf ---- */
-.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
+.shelf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 2rem; }
 .book { border: 3px solid var(--line); padding: 1.1rem 1.1rem 1.2rem; position: relative; }
 .book.open { border-color: var(--amber); }
 .book .year { font: 400 3rem/1 var(--display); color: var(--amber); }
@@ -196,7 +196,7 @@ footer p { max-width: 52rem; }
 <div class="wrap">
   <div class="hero">
     <div>
-      <p class="over">Retroverse Studios presents &middot; book one</p>
+      <p class="over">Retroverse Studios presents &middot; four books on the shelf</p>
       <h1>Please <span>go on</span></h1>
       <p class="shout">Four witnesses. One dark hour. Every word is a clue.</p>
       <p class="lede">Gannet Rock, 1871! The lamp went dark for an hour! By morning the supply boat was on the reef, and the keeper swears the light never went out. You have no gun, no magnifying glass and no notebook. You have words. Ask the right person the right question, and the truth comes out one sentence at a time.</p>
@@ -385,7 +385,7 @@ footer p { max-width: 52rem; }
 <section id="play">
   <p class="over">No quarters required</p>
   <h2>Play it now! Right here!</h2>
-  <p class="lede">Power on, then click the screen so it hears the keys. Abel is first on the list, and he likes a visitor.</p>
+  <p class="lede">Power on, then click the screen so it hears the keys. Press Space at the title, choose a book on the shelf, and press Space again. The date spins to the book's year, and the case begins.</p>
   <div class="player">
     <div class="screen" id="screen" tabindex="0" aria-label="The game screen. Click it, then use the arrow keys and Space.">
       <canvas id="tv"></canvas>
@@ -398,9 +398,9 @@ footer p { max-width: 52rem; }
     <div class="side">
       <h3>Controls</h3>
       <table class="controls">
-        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Change group</td></tr>
+        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Choose a book, or change group</td></tr>
         <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>Choose a word</td></tr>
-        <tr><td>Tap <kbd>Space</kbd></td><td>Add the word</td></tr>
+        <tr><td>Tap <kbd>Space</kbd></td><td>Open the book, or add the word</td></tr>
         <tr><td>Hold <kbd>Space</kbd></td><td>Say the sentence</td></tr>
         <tr><td><kbd>Space</kbd> as it prints</td><td>Print the rest</td></tr>
         <tr><td><kbd>Shift</kbd>+<kbd>Space</kbd></td><td>Take back a word</td></tr>
@@ -409,11 +409,11 @@ footer p { max-width: 52rem; }
       <h3>Console</h3>
       <div class="switches" role="group" aria-label="Console switches">
         <button id="select" type="button" disabled title="Takes back the last word">Select</button>
-        <button id="reset" type="button" disabled title="The book from the start">Reset</button>
+        <button id="reset" type="button" disabled title="Back to the shelf">Reset</button>
         <button id="picture" type="button" aria-pressed="false" title="The left difficulty switch">Scanlines</button>
         <button id="sound" type="button" aria-pressed="true">Sound on</button>
       </div>
-      <p class="small">RESET starts the book again. The picture button is the left difficulty switch: scanlines, or solid letters that flicker. To talk to someone else, say GOODBYE from TALK, the last group. A gamepad works too.</p>
+      <p class="small">RESET goes back to the shelf. So does the last line of the list of witnesses. The picture button is the left difficulty switch: scanlines, or solid letters that flicker. To talk to someone else, say GOODBYE from TALK, the last group. A gamepad works too.</p>
     </div>
   </div>
   <p class="small">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/index.html">Open the player by itself.</a></p>
@@ -425,17 +425,18 @@ footer p { max-width: 52rem; }
   <h2>How to play</h2>
   <div class="two">
     <div>
+      <p>The cartridge opens on its title. Press fire for the shelf, push left and right to choose a book, and press fire to open it. The year rolls from 1966, the librarian's year, back or forward to the book's own. Press fire to land it at once.</p>
       <p>Choose a witness from the list and press fire. They greet you. Under the talk is your sentence, and under that the words you hold, in five groups: FOLK, ASK, THING, DO and TALK. Arrows on the right of the list mean there are more words above or below.</p>
       <p>Pick words one at a time and hold fire to say the sentence. Whatever they answer, read it twice. When a reply teaches you a word, it is added to its group. TALK has SAY IT, TAKE BACK, START AGAIN and GOODBYE, which goes back to the list.</p>
       <table>
         <tr><th>Control</th><th>What it does</th></tr>
-        <tr><td>Fire</td><td>Past the opening; talk to the chosen witness; add the chosen word</td></tr>
+        <tr><td>Fire</td><td>Past the title; open the chosen book; past the opening; talk to the chosen witness; add the chosen word</td></tr>
         <tr><td>Hold fire</td><td>Say the sentence</td></tr>
-        <tr><td>Left, right</td><td>Change group</td></tr>
+        <tr><td>Left, right</td><td>Choose a book on the shelf; change group</td></tr>
         <tr><td>Up, down</td><td>Choose a word, or a witness</td></tr>
         <tr><td>Fire while printing</td><td>Print the rest at once</td></tr>
         <tr><td>SELECT</td><td>Take back the last word</td></tr>
-        <tr><td>RESET</td><td>The book from the start</td></tr>
+        <tr><td>RESET</td><td>Back to the shelf. A book opened again starts from the beginning</td></tr>
         <tr><td>Left difficulty</td><td>B: scanlines. A: the flicker picture. F5 and F6 in Stella</td></tr>
       </table>
     </div>
@@ -444,7 +445,10 @@ footer p { max-width: 52rem; }
       <p>The engine is also a Python program. In a terminal you can type whole sentences. Words you do not hold yet are passed over, and everyday words count as the book's: LIGHTHOUSE is LIGHT, FATHER is ABEL.</p>
 <pre>git clone https://github.com/retroverse-studios/please-go-on
 cd please-go-on
-python3 tools/play.py books/dark-light</pre>
+python3 tools/play.py books/dark-light
+python3 tools/play.py books/one-passenger-short
+python3 tools/play.py books/night-operator
+python3 tools/play.py books/signs-of-life</pre>
       <p class="small">Python 3.11 or newer. <code>/words</code> lists what you hold, <code>/why</code> shows what the engine did with your last sentence, <code>/bye</code> leaves.</p>
       <div class="help">
         <h3>We need players!</h3>
@@ -455,13 +459,25 @@ python3 tools/play.py books/dark-light</pre>
 </section>
 
 <section id="shelf" style="border-top:1px solid var(--line)">
-  <p class="over">Coming to the bookshelf</p>
+  <p class="over">The bookshelf</p>
   <h2>One shelf. Many years.</h2>
-  <p class="lede">The cartridge will open on a bookshelf. Pick a book, the date spins back to its year, and a new case begins. ELIZA itself is the librarian, the one character in every book.</p>
+  <p class="lede">The cartridge opens on a bookshelf. Pick a book, the date spins back to its year, and a new case begins. A book you have solved gets a star under its spine, until the console is switched off.</p>
+  <div class="shots" style="grid-template-columns:repeat(3,1fr)">
+    <figure><img src="assets/title.png" width="560" height="520" alt="The real screen: RETROVERSE STUDIOS, PLEASE GO ON in large letters, A DETECTIVE GAME, YOU PLAY BY TALKING, PRESS FIRE" loading="lazy"><figcaption><b>The title</b>In the library's green, the colour of a 1966 terminal.</figcaption></figure>
+    <figure><img src="assets/shelf.png" width="560" height="520" alt="The real screen: four book spines marked 1871, 1909, 1966 and 2190, and an old terminal, on a shelf. THE DARK LIGHT, GANNET ROCK, 1871 is chosen" loading="lazy"><figcaption><b>The shelf</b>Four books to open, and the librarian's terminal.</figcaption></figure>
+    <figure><img src="assets/spin.png" width="560" height="520" alt="The real screen: the year rolling back in large digits, over THE DARK LIGHT, GANNET ROCK, 1871" loading="lazy"><figcaption><b>The date spins</b>From 1966 to the book's year, back or forward, slowing as it lands.</figcaption></figure>
+  </div>
   <div class="shelf">
     <div class="book open"><span class="tag real">Out now</span><div class="year">1871</div><h3>The Dark Light</h3><p>A lighthouse, a dark hour and a boat on the reef.</p></div>
-    <div class="book"><span class="tag">Planned</span><div class="year">1909</div><h3>One Passenger Short</h3><p>A liner, a cabin and a trunk that went ashore unopened.</p></div>
-    <div class="book"><span class="tag">Planned</span><div class="year">1966</div><h3>The Night Operator</h3><p>A computer room after midnight, and a program that keeps records.</p></div>
+    <div class="book open"><span class="tag real">New</span><div class="year">1909</div><h3>One Passenger Short</h3><p>The liner Merrow docks with one passenger fewer than it sailed with. Ask the purser, a widow in black, a nervous steward and Pip, aged nine, who listens at doors.</p></div>
+    <div class="book open"><span class="tag real">New</span><div class="year">1966</div><h3>The Night Operator</h3><p>Someone's private talk with the new therapist program is pinned to the noticeboard. The program swears it keeps nothing. Ask it, the night operator, a student and a charming graduate who writes programs that talk.</p></div>
+    <div class="book open"><span class="tag real">New</span><div class="year">2190</div><h3>Signs of Life</h3><p>You wake on a ship after a long sleep, and nobody speaks as you do now. All you share is the ship's signs. The garden froze last night. Ask a child, the gardener, the ship and the keeper of the key, in signs.</p></div>
+  </div>
+  <p class="small">1966 is the librarian's own year, so that date does not spin. ELIZA itself will be the librarian, the one character in every book. Its terminal is on the shelf already; it is not wired up yet.</p>
+  <div class="shots" style="grid-template-columns:repeat(3,1fr);margin-top:2rem">
+    <figure><img src="assets/signs-spin.png" width="560" height="520" alt="The real screen: the year rolling forward in large digits, 2061, over SIGNS OF LIFE, THE SHIP, 2190" loading="lazy"><figcaption><b>Forward, for once</b>The fourth book is the first after the librarian's year.</figcaption></figure>
+    <figure><img src="assets/signs-greeting.png" width="560" height="520" alt="The real screen: the ship greets you in five small signs, a moon, a cross, a ring, an eye and a heart, over the word list FOLK, SHIP, DO, COLD and TALK" loading="lazy"><figcaption><b>Every word a sign</b>Sixteen pictures in the cartridge's font, each two letters wide.</figcaption></figure>
+    <figure><img src="assets/signs-reply.png" width="560" height="520" alt="The real screen: you say sprout and flake to the ship, it answers in a line of signs, three new signs are learned, and ACT 2: WHO, AND WHY? begins" loading="lazy"><figcaption><b>Learn as you go</b>What a sign means is for you to work out.</figcaption></figure>
   </div>
 </section>
 

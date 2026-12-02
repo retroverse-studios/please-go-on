@@ -47,7 +47,7 @@ CGroups lda #ROW_GROUPS
         sta dptr
         lda #>GrRow
         sta dptr+1
-        lda #SL_BOOK
+        lda bsl
         ldx #24
         jsr CopyIn
         ldx #ROW_GROUPS
@@ -285,7 +285,7 @@ LenOf   ldy sent,x
         lda #>WordLen
         sta dptr+1
         stx tmp+1
-        ldx #SL_WORDS
+        ldx bsl
         jsr RdByte
         ldx tmp+1
         rts
@@ -316,8 +316,8 @@ CSClr   lda #ROW_SENT
 CCursor lda scr
         cmp #S_WHO
         bne .talk
-        lda wid
-        clc
+        lda wid                 ; the witnesses from row 3, then a gap and the shelf
+        cmp #NWIT
         adc #3
         bne .row
 .talk   cmp #S_TALK
@@ -374,7 +374,7 @@ CCopyWord
         pla
         sta dptr+1
         ldx g1
-        lda #SL_WORDS
+        lda bsl
         jsr CopyIn
         lda g1
         rts

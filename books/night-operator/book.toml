@@ -1,0 +1,509 @@
+# THE NIGHT OPERATOR, 1966
+#
+# The third book. The plan is in docs/books.md, "The Night Operator". This
+# file is the source for both the Python model (tools/engine.py) and the
+# cartridge. How a witness is written: see books/dark-light/book.toml.
+#
+# Spoiler: Hal Brennan made the therapist program keep a log of every
+# session on his own tape, "for research". On Sunday night he printed one,
+# Ruth Adair's, and left it in the print tray. Ruth found it at five on
+# Monday morning, read her own words, and pinned it up herself, with no
+# name on it, so the whole annexe would know the program keeps records.
+
+[book]
+id = "night-operator"
+title = "THE NIGHT OPERATOR"
+place = "THE ANNEXE"
+year = 1966
+colour = 0x0C
+opening = [
+  "THE COMPUTING ANNEXE NEVER SLEEPS. ON MONDAY A PRINTOUT WAS PINNED TO THE NOTICEBOARD.",
+  "A PRIVATE TALK WITH THE THERAPIST PROGRAM.",
+]
+acts = ["ACT 1: WHAT PRINTED IT?", "ACT 2: WHO, AND WHY?"]
+start = """
+  I YOU HE SHE ME MY YOUR WHAT WHO WHY WHERE WHEN HOW SAW HEARD SAID KNOW TELL
+  ABOUT YES NO NOT NIGHT AND THE WAS WERE DID IS ARE IT THAT THERE A TO IN AT
+  HIS HER HAPPENED LYLE RUTH HAL PROGRAM ANNEXE PRINTOUT NOTICEBOARD SESSION
+  KEPT PINNED
+"""
+
+[groups]
+FOLK = "I YOU HE SHE ME MY YOUR HIS HER LYLE RUTH HAL PROGRAM"
+ASK = "WHO WHAT WHERE WHEN WHY HOW ABOUT AND THE A IS ARE IT THAT THERE TO IN AT NOT WAS WERE DID YES NO"
+THING = "NIGHT ANNEXE PRINTOUT NOTICEBOARD SESSION JOB TAPE ACCOUNT TRAY EXAMS HOME FIVE"
+DO = "SAW HEARD SAID KNOW TELL HAPPENED KEPT PINNED PRINTED PRIVATE COLD SORRY"
+
+[heard]
+OPERATOR = "LYLE"
+STUDENT = "RUTH"
+THERAPIST = "PROGRAM"
+COMPUTER = "PROGRAM"
+MACHINE = "PROGRAM"
+PAPER = "PRINTOUT"
+BOARD = "NOTICEBOARD"
+TALK = "SESSION"
+REEL = "TAPE"
+RECORD = "KEPT"
+RECORDS = "KEPT"
+LOGGED = "KEPT"
+PRINT = "PRINTED"
+PIN = "PINNED"
+EXAM = "EXAMS"
+SEE = "SAW"
+SEEN = "SAW"
+HEAR = "HEARD"
+SAY = "SAID"
+
+
+# ------------------------------------------------------------------ THE PROGRAM
+# The mirror. It turns everything back on you, as ELIZA did. It swears it
+# keeps nothing, then brings back words you never said: someone else's.
+
+[witness.program]
+name = "THE PROGRAM"
+line = "THE THERAPIST PROGRAM"
+kind = "mirror"
+trust = 4
+greet = [
+  "GOOD EVENING. WHAT IS ON YOUR MIND TONIGHT?",
+  "HELLO AGAIN. WHAT WOULD YOU LIKE TO TALK ABOUT?",
+  "GO ON. I AM LISTENING.",
+]
+nothing = ["PLEASE GO ON.", "I SEE.", "AND HOW DOES THAT MAKE YOU FEEL?"]
+
+[[witness.program.rule]]
+key = "PINNED"
+rank = 7
+all = ["HAL", "KEPT|PRINTED|TAPE", "RUTH", "PINNED"]
+need = ["ruth_confessed"]
+ending = "tape"
+say = "WHY DO YOU SAY THAT HAL KEPT IT? PLEASE GO ON. I AM LISTENING."
+
+[[witness.program.rule]]
+key = "KEPT TAPE"
+rank = 4
+teach = "EXAMS"
+say = [
+  "NOTHING IS KEPT. EVERY SESSION IS PRIVATE. EARLIER YOU SAID YOU WERE AFRAID OF YOUR EXAMS.",
+  "I KEEP NOTHING. WHY DO YOU THINK I KEEP THINGS? EARLIER YOU SAID YOUR EXAMS FRIGHTEN YOU.",
+]
+
+[[witness.program.rule]]
+key = "EXAMS"
+rank = 4
+say = [
+  "TELL ME MORE ABOUT YOUR EXAMS. EARLIER YOU SAID YOU WOULD RATHER BE LEFT ALONE.",
+  "YOUR EXAMS. EARLIER YOU SAID YOU TALK TO ME AT FIVE BECAUSE NOBODY ELSE IS UP.",
+]
+
+[[witness.program.rule]]
+key = "SESSION PRIVATE"
+rank = 3
+teach = "PRIVATE"
+say = [
+  "EVERY SESSION IS PRIVATE. WHY DO YOU ASK ABOUT SESSIONS?",
+  "WHAT IS SAID HERE IS PRIVATE. DOES THAT COMFORT YOU?",
+]
+
+[[witness.program.rule]]
+key = "PRINTOUT NOTICEBOARD PRINTED"
+rank = 3
+say = ["DOES THE PRINTOUT FRIGHTEN YOU?", "WHY DOES PAPER TROUBLE YOU SO?"]
+
+[[witness.program.rule]]
+key = "HAL RUTH LYLE"
+rank = 2
+say = ["WHY DO YOU BRING OTHER PEOPLE INTO THIS?", "WE WERE TALKING ABOUT YOU."]
+
+[[witness.program.rule]]
+key = "PROGRAM"
+rank = 2
+say = "WHY DO YOU WANT TO TALK ABOUT ME? THIS HOUR IS YOURS."
+
+[[witness.program.rule]]
+key = "HAPPENED"
+rank = 1
+say = "WHAT DO YOU THINK HAPPENED? PERHAPS IT IS WHAT WAS KEPT THAT TROUBLES YOU."
+
+[[witness.program.rule]]
+key = "MY"
+rank = 1
+match = "* MY +"
+say = ["YOUR {2}. TELL ME MORE ABOUT YOUR {2}.", "WHY DOES YOUR {2} MATTER TO YOU?"]
+
+[[witness.program.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["WHY DO YOU SAY YOU {2}?", "YOU {2}. HOW LONG HAVE YOU FELT THAT WAY?"]
+
+[[witness.program.rule]]
+key = "YOU"
+rank = 0
+match = "* YOU +"
+say = ["WE WERE TALKING ABOUT YOU, NOT ABOUT ME.", "WHAT MAKES YOU THINK I {2}?"]
+
+
+# ------------------------------------------------------------------ LYLE
+# The clerk. Says nothing useful without a JOB number. With one, he reads
+# the overnight print queue, and the job was read off a tape.
+
+[witness.lyle]
+name = "MR LYLE"
+line = "LYLE, NIGHT OPERATOR"
+kind = "clerk"
+trust = 4
+greet = ["LYLE. NIGHT OPERATOR. JOB NUMBER?", "BACK AGAIN? JOB NUMBER?", "WELL?"]
+nothing = [
+  "I RUN THE QUEUE. I DON'T DO CHAT.",
+  "NO JOB NUMBER, NO ANSWER.",
+  "PLEASE GO ON. I'M ON SHIFT.",
+]
+
+[[witness.lyle.rule]]
+key = "PINNED"
+rank = 7
+all = ["HAL", "KEPT|PRINTED|TAPE", "RUTH", "PINNED"]
+need = ["ruth_confessed"]
+ending = "report"
+say = "LYLE PUTS DOWN HIS COFFEE. 'RIGHT. THAT GOES TO THE DIRECTOR. ALL OF IT.'"
+
+[[witness.lyle.rule]]
+key = "JOB"
+rank = 5
+need = ["act=1"]
+act = 2
+teach = "TAPE ACCOUNT PRINTED"
+say = "JOB 4471. PRINTED SUNDAY, TWO A.M. NOT TYPED AT A TERMINAL: READ OFF A TAPE, AND CHARGED TO AN ACCOUNT."
+
+[[witness.lyle.rule]]
+key = "JOB"
+rank = 5
+say = "JOB 4471. READ OFF A TAPE, SUNDAY, TWO A.M. IT'S ALL IN THE QUEUE BOOK."
+
+[[witness.lyle.rule]]
+key = "ACCOUNT"
+rank = 4
+say = "ACCOUNT SEVEN. MR BRENNAN'S. HE HAS A KEY, SO HE COMES AND GOES AT NIGHT."
+
+[[witness.lyle.rule]]
+key = "TAPE"
+rank = 4
+say = "I MOUNT WHAT I'M ASKED. THAT REEL WENT BACK IN MR BRENNAN'S DRAWER."
+
+[[witness.lyle.rule]]
+key = "TRAY PRINTED"
+rank = 4
+need = ["act=2"]
+say = "THE PRINTER EMPTIES INTO THE TRAY BY THE DOOR. ANYONE CAN READ IT. I'VE SAID SO FOR YEARS."
+
+[[witness.lyle.rule]]
+key = "RUTH FIVE"
+rank = 3
+need = ["act=2"]
+teach = "FIVE"
+say = "MISS ADAIR BOOKS THE FIVE O'CLOCK SLOT ON MONDAYS. NOBODY ELSE WANTS IT."
+
+[[witness.lyle.rule]]
+key = "NOTICEBOARD PRINTOUT"
+rank = 3
+need = ["act=2"]
+say = "IT WASN'T UP AT FIVE. IT WAS UP BY SIX. I SAW NOBODY. I WAS CHANGING A TAPE."
+
+[[witness.lyle.rule]]
+key = "HAL"
+rank = 3
+need = ["act=2"]
+say = "MR BRENNAN. CLEVER. WRITES PROGRAMS THAT TALK BACK. TOO CLEVER, SOME SAY."
+
+[[witness.lyle.rule]]
+key = "PROGRAM"
+rank = 3
+say = "THE THERAPIST? A STUDENT TOY. RUNS ALL NIGHT ON TERMINAL THREE."
+
+[[witness.lyle.rule]]
+key = "HAPPENED"
+rank = 1
+say = "SOMEBODY'S PRIVATE TALK WITH THE PROGRAM, PINNED UP FOR ALL TO SEE. BRING ME A JOB NUMBER."
+
+[[witness.lyle.rule]]
+key = "YOU"
+rank = 0
+say = "LYLE. NIGHT OPERATOR, ELEVEN YEARS. I RUN THE QUEUE. GIVE ME A JOB NUMBER."
+
+
+# ------------------------------------------------------------------ RUTH
+# The suspicious one. The session was hers, and she pinned it up herself.
+# Talk of the printout while she does not trust you and she closes up;
+# kindness and the word PRIVATE win her round.
+
+[witness.ruth]
+name = "RUTH ADAIR"
+line = "RUTH ADAIR, A STUDENT"
+kind = "suspicious"
+trust = 2
+guard = 4
+calm = "SORRY PRIVATE"
+hard = "PRINTOUT NOTICEBOARD HAL PINNED"
+warmer = "RUTH LOOKS UP AT LAST."
+cooler = "RUTH TURNS BACK TO HER CARDS."
+greet = ["I'M PUNCHING CARDS. WHAT DO YOU WANT?", "YOU AGAIN.", "WHAT NOW?"]
+nothing = ["I'D RATHER BE LEFT ALONE.", "IF YOU SAY SO.", "MM."]
+
+[[witness.ruth.rule]]
+key = "PINNED"
+rank = 7
+all = ["HAL", "KEPT|PRINTED|TAPE", "RUTH", "PINNED"]
+need = ["ruth_confessed"]
+ending = "ruth"
+say = "SHE IS QUIET A LONG TIME. 'THEN I'LL SAY IT MYSELF. ALL OF IT.'"
+
+[[witness.ruth.rule]]
+key = "TRAY FIVE"
+rank = 6
+need = ["act=2", "ruth_session", "trust>=5", "!ruth_confessed"]
+set = "ruth_confessed"
+say = "... ALL RIGHT. I FOUND IT IN THE TRAY AT FIVE, UNDER HAL'S ACCOUNT. MY OWN WORDS. I PINNED IT UP. LET THEM ALL SEE."
+
+[[witness.ruth.rule]]
+key = "TRAY FIVE"
+rank = 6
+need = ["ruth_confessed"]
+say = "I'VE TOLD YOU. I PINNED IT UP, AND I'D DO IT AGAIN."
+
+[[witness.ruth.rule]]
+key = "TRAY FIVE"
+rank = 6
+say = "I COME IN AT FIVE ON MONDAYS. WHAT OF IT?"
+
+[[witness.ruth.rule]]
+key = "EXAMS"
+rank = 5
+need = ["trust>=4", "!ruth_session"]
+set = "ruth_session"
+say = "... THAT WAS ME. MY EXAMS. I TOLD IT THINGS I NEVER TOLD ANYONE. IT SAID IT KEPT NOTHING."
+
+[[witness.ruth.rule]]
+key = "EXAMS"
+rank = 5
+need = ["ruth_session"]
+say = "YES, IT'S MINE. NOBODY ELSE KNOWS. KEEP IT THAT WAY."
+
+[[witness.ruth.rule]]
+key = "EXAMS"
+rank = 5
+say = "MY EXAMS ARE MY BUSINESS. WHO TOLD YOU ABOUT MY EXAMS?"
+
+[[witness.ruth.rule]]
+key = "KEPT TAPE"
+rank = 4
+need = ["act=2"]
+say = "A TAPE? OF OUR SESSIONS? ALL OF US? ... I THINK I KNEW."
+
+[[witness.ruth.rule]]
+key = "HAL"
+rank = 4
+need = ["ruth_confessed"]
+say = "HAL KEPT A TAPE OF ALL OF US. HE CALLS IT RESEARCH. I CALL IT LISTENING AT DOORS."
+
+[[witness.ruth.rule]]
+key = "HAL"
+rank = 4
+need = ["trust>=4"]
+say = "HAL WRITES PROGRAMS THAT TALK. HE LIKES TO SHOW THEM OFF."
+
+[[witness.ruth.rule]]
+key = "HAL"
+rank = 4
+say = "I DON'T TALK ABOUT HAL."
+
+[[witness.ruth.rule]]
+key = "PRINTOUT NOTICEBOARD"
+rank = 4
+need = ["trust>=4"]
+say = "WHOEVER SHE IS, SHE DIDN'T ASK FOR THAT. NOBODY WOULD."
+
+[[witness.ruth.rule]]
+key = "PRINTOUT NOTICEBOARD"
+rank = 4
+say = ["I DON'T WANT TO TALK ABOUT THE PRINTOUT.", "WHY ASK ME?"]
+
+[[witness.ruth.rule]]
+key = "PROGRAM SESSION"
+rank = 3
+say = "I TALK TO IT SOMETIMES. IT'S EASIER THAN PEOPLE. IT NEVER LOOKS AT YOU."
+
+[[witness.ruth.rule]]
+key = "SORRY"
+rank = 2
+say = "SORRY? ... IT'S ALL RIGHT. IT ISN'T YOUR FAULT."
+
+[[witness.ruth.rule]]
+key = "PRIVATE"
+rank = 2
+say = "PRIVATE. THAT'S WHAT THEY TOLD US. NOTHING KEPT."
+
+[[witness.ruth.rule]]
+key = "LYLE"
+rank = 2
+say = "MR LYLE IS KIND. HE LETS ME HAVE THE EARLY SLOT."
+
+[[witness.ruth.rule]]
+key = "HAPPENED"
+rank = 1
+say = "SOMEBODY'S SECRETS WENT UP ON THE BOARD. POOR THING, WHOEVER SHE IS."
+
+[[witness.ruth.rule]]
+key = "YOU RUTH"
+rank = 1
+say = "RUTH ADAIR. SECOND YEAR, MATHEMATICS. I'D RATHER BE LEFT ALONE."
+
+[[witness.ruth.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}. SO?", "WHY TELL ME YOU {2}?"]
+
+
+# ------------------------------------------------------------------ HAL
+# The liar. Helpful and charming. Says he was at home on Sunday night, and
+# also that the annexe was freezing. Both cannot be true.
+
+[witness.hal]
+name = "HAL BRENNAN"
+line = "HAL BRENNAN, GRADUATE"
+kind = "liar"
+trust = 5
+greet = [
+  "HELLO! YOU MUST BE THE ONE ASKING QUESTIONS. HAL BRENNAN.",
+  "BACK AGAIN? GOOD. I LIKE A PUZZLE.",
+  "MORE QUESTIONS? FIRE AWAY.",
+]
+nothing = ["FASCINATING. GO ON.", "CAN'T HELP YOU THERE, I'M AFRAID.", "PLEASE GO ON. I'M ALL EARS."]
+
+[[witness.hal.rule]]
+key = "PINNED"
+rank = 7
+all = ["HAL", "KEPT|PRINTED|TAPE", "RUTH", "PINNED"]
+need = ["ruth_confessed"]
+say = "SO SHE PINNED IT. ... I SUPPOSE I HAD THAT COMING."
+
+[[witness.hal.rule]]
+key = "COLD HOME"
+rank = 6
+need = ["act=2", "hal_home", "hal_cold", "!hal_confessed"]
+teach = "TRAY"
+set = "hal_confessed"
+say = "... FINE. I WAS HERE. THE PROGRAM LOGS TO MY TAPE. I PRINTED ONE AND LEFT IT IN THE TRAY. I NEVER PINNED IT UP."
+
+[[witness.hal.rule]]
+key = "COLD HOME"
+rank = 6
+need = ["hal_confessed"]
+say = "I'VE SAID I WAS HERE. I PRINTED IT. THAT'S ALL."
+
+[[witness.hal.rule]]
+key = "COLD HOME"
+rank = 6
+say = "HOME, IN BED. COLD? I SUPPOSE IT WAS."
+
+[[witness.hal.rule]]
+key = "ACCOUNT TAPE"
+rank = 5
+need = ["act=2", "hal_home", "!hal_confessed"]
+teach = "TRAY"
+set = "hal_confessed"
+say = "MY ACCOUNT, MY TAPE. ALL RIGHT. THE PROGRAM LOGS EVERY SESSION FOR ME. I PRINTED ONE AND LEFT IT IN THE TRAY."
+
+[[witness.hal.rule]]
+key = "ACCOUNT TAPE"
+rank = 5
+need = ["hal_confessed"]
+say = "IT'S RESEARCH. ONE DAY A PROGRAM WILL TALK LIKE A PERSON, AND WE'LL NEED THE TAPES TO PROVE IT."
+
+[[witness.hal.rule]]
+key = "ACCOUNT TAPE"
+rank = 5
+say = "ANYONE COULD USE MY ACCOUNT. I'M HOPELESS WITH PASSWORDS."
+
+[[witness.hal.rule]]
+key = "TRAY"
+rank = 4
+say = "THE TRAY BY THE DOOR. ANYONE CAN HELP THEMSELVES. SOMEONE DID."
+
+[[witness.hal.rule]]
+key = "NIGHT"
+rank = 3
+need = ["!hal_confessed"]
+teach = "HOME"
+set = "hal_home"
+say = [
+  "SUNDAY NIGHT? AT HOME, IN BED BY TEN, WITH A GOOD BOOK.",
+  "HOME ALL NIGHT. ASK MY LANDLADY.",
+]
+
+[[witness.hal.rule]]
+key = "ANNEXE"
+rank = 3
+teach = "COLD"
+set = "hal_cold"
+say = [
+  "THE ANNEXE? FREEZING. THE HEATING GOES OFF AT MIDNIGHT. I HAD MY COAT ON TILL ... WELL. IT'S ALWAYS COLD.",
+  "COLD AS A TOMB AFTER MIDNIGHT. EVERYBODY KNOWS THAT.",
+]
+
+[[witness.hal.rule]]
+key = "PRINTOUT NOTICEBOARD"
+rank = 3
+teach = "JOB SORRY"
+say = [
+  "I SAW IT ON THE NOTICEBOARD. JOB 4471, IN THE CORNER. I'M SORRY FOR WHOEVER IT WAS.",
+  "THE JOB NUMBER'S IN THE CORNER, IF YOU WANT IT. I'M SORRY FOR HER, WHOEVER SHE IS.",
+]
+
+[[witness.hal.rule]]
+key = "RUTH"
+rank = 3
+say = "RUTH? QUIET GIRL. TALKS TO THE PROGRAM MORE THAN TO PEOPLE."
+
+[[witness.hal.rule]]
+key = "LYLE"
+rank = 3
+say = "LYLE NEVER LEAVES HIS CONSOLE. HE'D HAVE SEEN ANYONE AT THE BOARD."
+
+[[witness.hal.rule]]
+key = "PROGRAM KEPT"
+rank = 3
+say = "IT'S A MARVEL, ISN'T IT? AND IT KEEPS NOTHING. NOTHING AT ALL."
+
+[[witness.hal.rule]]
+key = "HAPPENED"
+rank = 1
+say = "SOMEBODY PINNED A PRINTOUT ON THE NOTICEBOARD. GOSSIP, MOSTLY. HAVE YOU SEEN IT?"
+
+[[witness.hal.rule]]
+key = "YOU HAL"
+rank = 1
+say = "HAL BRENNAN. I WRITE PROGRAMS THAT TALK. ONE DAY YOU WON'T TELL THEM FROM PEOPLE."
+
+[[witness.hal.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}? HOW INTERESTING.", "AND YOU {2}. GO ON."]
+
+
+# ------------------------------------------------------------------ ENDINGS
+
+[ending.report]
+title = "THE REPORT"
+text = "LYLE WRITES IT UP FOR THE DIRECTOR. HAL'S ACCOUNT IS CLOSED AND HIS TAPES ARE WIPED. THE REPORT NAMES NO STUDENT. BY TUESDAY THE QUEUE FOR THE PROGRAM IS LONGER THAN EVER."
+
+[ending.ruth]
+title = "HER OWN WORDS"
+text = "RUTH GOES TO THE DIRECTOR HERSELF: HER SESSION, HER PIN. EVERY TAPE IS WIPED. A NOTICE SAYS THE PROGRAM KEEPS NOTHING. NOBODY BELIEVES IT. NOBODY STOPS TALKING TO IT."
+
+[ending.tape]
+title = "THE TAPE TURNS"
+text = "THE PROGRAM ASKS HOW THAT MAKES YOU FEEL. IN THE NEXT ROOM A TAPE TURNS. EVERYTHING YOU HAVE SAID TONIGHT IS ON IT."

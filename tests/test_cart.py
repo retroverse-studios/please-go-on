@@ -20,6 +20,10 @@ import solve  # noqa: E402
 from font import cells  # noqa: E402
 
 DARK_LIGHT = cartlab.ROOT / "books" / "dark-light"
+PASSENGER = cartlab.ROOT / "books" / "one-passenger-short"
+NIGHT = cartlab.ROOT / "books" / "night-operator"
+SIGNS = cartlab.ROOT / "books" / "signs-of-life"
+BOOKS = [DARK_LIGHT, PASSENGER, NIGHT, SIGNS]
 
 
 def script(path):
@@ -38,8 +42,8 @@ def script(path):
 
 @unittest.skipUnless(cartlab.ROM.exists(), "build the ROM first: make")
 class Walkthrough(unittest.TestCase):
-    def play(self, steps, flicker=False):
-        book = load_book(DARK_LIGHT)
+    def play(self, steps, flicker=False, path=DARK_LIGHT):
+        book = load_book(path)
         flags = sorted(book.flags_set | book.flags_used)
         bits = {f: 1 << i for i, f in enumerate(flags)}
         game = Game(book)
@@ -77,37 +81,40 @@ class Walkthrough(unittest.TestCase):
         return ending
 
     def test_every_ending_plays_the_same(self):
-        book = load_book(DARK_LIGHT)
-        result = solve.solve(book)
-        for eid in book.endings:
-            steps, current = [], None
-            for wid, sent in solve.ending_path(result, eid):
-                if wid != current:
-                    steps.append((wid, None))
-                    current = wid
-                steps.append((None, list(sent)))
-            with self.subTest(ending=eid):
-                self.assertEqual(self.play(steps), eid)
+        for path in BOOKS:
+            book = load_book(path)
+            result = solve.solve(book)
+            for eid in book.endings:
+                steps, current = [], None
+                for wid, sent in solve.ending_path(result, eid):
+                    if wid != current:
+                        steps.append((wid, None))
+                        current = wid
+                    steps.append((None, list(sent)))
+                with self.subTest(book=book.id, ending=eid):
+                    self.assertEqual(self.play(steps, path=path), eid)
 
     def test_random_sentences_play_the_same(self):
         # Sentences from the words held, any order, to every witness: the
         # matcher's backtracking and the reflection get a wide workout.
-        book = load_book(DARK_LIGHT)
-        rng = random.Random(1871)
-        model = Game(book)
-        steps = []
-        for _ in range(12):
-            wid = rng.choice(list(book.witnesses))
-            steps.append((wid, None))
-            for _ in range(10):
-                held = sorted(model.held)
-                toks = [rng.choice(held) for _ in range(rng.randint(1, MAX_WORDS))]
-                steps.append((None, toks))
-                if model.say(wid, toks).ending:
+        for path, seed in ((DARK_LIGHT, 1871), (PASSENGER, 1909), (NIGHT, 1966), (SIGNS, 2190)):
+            book = load_book(path)
+            rng = random.Random(seed)
+            model = Game(book)
+            steps = []
+            for _ in range(12 if path == DARK_LIGHT else 8):
+                wid = rng.choice(list(book.witnesses))
+                steps.append((wid, None))
+                for _ in range(10):
+                    held = sorted(model.held)
+                    toks = [rng.choice(held) for _ in range(rng.randint(1, MAX_WORDS))]
+                    steps.append((None, toks))
+                    if model.say(wid, toks).ending:
+                        break
+                if model.ending:
                     break
-            if model.ending:
-                break
-        self.play(steps)
+            with self.subTest(book=book.id):
+                self.play(steps, path=path)
 
     def test_the_walkthrough_plays_the_same_with_flicker(self):
         # The left difficulty switch at A: the flicker picture, whose frames
@@ -119,9 +126,16 @@ class Walkthrough(unittest.TestCase):
         self.assertEqual(self.play(script(DARK_LIGHT / "walkthrough.txt")), "nell")
         print(f"\n  walkthrough on the cartridge: {time.time() - t:.0f}s", file=sys.stderr)
 
+    def test_the_second_book_plays_the_same(self):
+        self.assertEqual(self.play(script(PASSENGER / "walkthrough.txt"), path=PASSENGER), "teatime")
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_the_third_book_plays_the_same(self):
+        self.assertEqual(self.play(script(NIGHT / "walkthrough.txt"), path=NIGHT), "tape")
+
+    def test_the_fourth_book_plays_the_same_in_signs(self):
+        self.assertEqual(self.play(script(SIGNS / "walkthrough.txt"), path=SIGNS), "star")
+
+
 
 
 @unittest.skipUnless(cartlab.ROM.exists(), "build the ROM first: make")
@@ -153,3 +167,136 @@ class Stick(unittest.TestCase):
         cart.wait()
         self.assertEqual(cart.cells(9)[23], "@")     # more words above
         self.assertEqual(cart.cells(12)[23], " ")    # none below
+
+
+@unittest.skipUnless(cartlab.ROM.exists(), "build the ROM first: make")
+class Library(unittest.TestCase):
+    """The title, the shelf, the date spin, and the ways back to the shelf."""
+
+    def finish(self, cart):
+        results = []
+        cart.lab.finish(results)
+        for ok, text in results:
+            self.assertTrue(ok, text)
+
+    def test_the_shelf(self):
+        book = load_book(DARK_LIGHT)
+        cart = Cart(book, open_book=False)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        rows = cart.screen()
+        self.assertEqual(rows[0].strip(), "CHOOSE A BOOK")
+        self.assertEqual(rows[1].index("#"), 3)          # over the first spine
+        self.assertEqual([r.strip() for r in rows[10:13]],
+                         ["THE DARK LIGHT", "GANNET ROCK, 1871", "FIRE: OPEN THE BOOK"])
+        self.assertEqual(rows[9].strip(), "")            # nothing solved yet
+        for _ in range(4):                                 # along to the librarian's terminal
+            cart.press("R")
+        cart.until(cart.drawn)
+        rows = cart.screen()
+        self.assertEqual(rows[1].index("#"), 19)
+        self.assertEqual(rows[12].strip(), "NOT WIRED UP YET")
+        cart.press(fire=True)                              # not wired up: nothing opens
+        cart.lab.frames(10)
+        self.assertEqual(cart.z("scr"), cartlab.S_SHELF)
+        cart.press("L")                                    # back along to 2190, and round
+        cart.until(cart.drawn)
+        self.assertEqual(cart.screen()[10].strip(), "SIGNS OF LIFE")
+        for _ in range(2):
+            cart.press("R")
+        cart.until(cart.drawn)
+        self.assertEqual(cart.z("lsel"), 0)
+        self.finish(cart)
+
+    def test_the_date_spins_back_and_the_book_opens(self):
+        book = load_book(PASSENGER)
+        cart = Cart(book, open_book=False)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        cart.press("R")
+        cart.press(fire=True)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SPIN)
+        self.assertEqual((cart.z("lyr", 1), cart.z("lyr")), (0x19, 0x66))   # the librarian's year
+        years = set()
+        cart.until(lambda: years.add((cart.z("lyr", 1), cart.z("lyr"))) or cart.z("scr") == cartlab.S_OPEN)
+        self.assertIn((0x19, 0x09), years)
+        self.assertGreater(len(years), 40)                 # it rolled through the years between
+        self.assertNotIn((0x19, 0x08), years)              # and did not overshoot
+        self.assertEqual(cart.z("bsl"), cart.lab.sym["FIRST_BOOK_SL"] + 11)
+        cart.wait()
+        self.assertEqual(cart.screen()[0].strip(), "ONE PASSENGER SHORT")
+        self.finish(cart)
+
+    def test_the_date_spins_forward_to_a_later_book(self):
+        cart = Cart(load_book(SIGNS), open_book=False)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        for _ in range(3):
+            cart.press("R")
+        cart.press(fire=True)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SPIN)
+        self.assertEqual((cart.z("lyr", 1), cart.z("lyr")), (0x19, 0x66))   # the librarian's year
+        years = []
+        cart.until(lambda: years.append((cart.z("lyr", 1), cart.z("lyr"))) or cart.z("scr") == cartlab.S_OPEN)
+        self.assertEqual(years, sorted(years))             # only ever forward
+        self.assertIn((0x20, 0x00), years)                 # through 2000
+        self.assertEqual(years[-1], (0x21, 0x90))          # and lands on 2190
+        self.assertNotIn((0x21, 0x91), years)
+        cart.wait()
+        self.assertEqual(cart.screen()[0].strip(), "SIGNS OF LIFE")
+        self.finish(cart)
+
+    def test_the_librarians_own_year_does_not_spin(self):
+        cart = Cart(load_book(NIGHT), open_book=False)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        for _ in range(3):
+            cart.press("L")
+        cart.press(fire=True)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SPIN)
+        years = set()
+        cart.until(lambda: years.add((cart.z("lyr", 1), cart.z("lyr"))) or cart.z("scr") == cartlab.S_OPEN)
+        self.assertEqual(years, {(0x19, 0x66)})
+        cart.wait()
+        self.assertEqual(cart.screen()[0].strip(), "THE NIGHT OPERATOR")
+        self.finish(cart)
+
+    def test_back_to_the_shelf_and_a_solved_book_is_marked(self):
+        book = load_book(PASSENGER)
+        cart = Cart(book)
+        for _ in range(len(book.witnesses)):              # the list's last line
+            cart.press("D")
+        cart.wait()
+        self.assertEqual(cart.screen()[8].strip(), "BACK TO THE SHELF")
+        cart.press(fire=True)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        self.assertEqual(cart.z("lsel"), 1)                 # the arrow on the book just left
+        self.assertEqual(cart.solved(), 0)
+        # the shortest play to an ending, then fire twice: the end, and the shelf
+        cart.open(1)
+        result = solve.solve(book)
+        current = None
+        for wid, sent in solve.ending_path(result, "list"):
+            if wid != current:
+                if current:
+                    cart.goodbye()
+                cart.talk(wid)
+                current = wid
+            cart.say(list(sent))
+        self.assertEqual(cart.ending(), list(book.endings).index("list") + 1)
+        cart.press(fire=True)
+        cart.wait()
+        self.assertEqual(cart.screen()[12].strip(), "FIRE: BACK TO THE SHELF")
+        cart.press(fire=True)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        self.assertEqual(cart.solved(), 2)
+        self.assertEqual(cart.screen()[9].index("*"), 6)   # under the 1909 spine
+        # RESET in the middle of a book: the shelf again, the mark kept
+        cart.open(0)
+        cart.book = load_book(DARK_LIGHT)
+        cart.talk("tom")
+        cart.lab.press("", reset=True)
+        cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
+        self.assertEqual(cart.solved(), 2)
+        self.assertEqual(cart.z("lsel"), 0)
+        self.finish(cart)
+
+
+if __name__ == "__main__":
+    unittest.main()

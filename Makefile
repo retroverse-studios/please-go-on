@@ -3,7 +3,7 @@
 # kit/: see kit/KIT.md.
 
 NAME     := please-go-on
-BOOK     := books/dark-light
+BOOKS    := books/dark-light books/one-passenger-short books/night-operator books/signs-of-life
 KIT      := kit
 ROM      := build/$(NAME).bin
 GEN      := build/gen
@@ -11,6 +11,8 @@ DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc $(KIT)/src/*.inc)
 SLICES   := 64
+FIRST_BOOK := 2
+ART0     := $(shell echo $$(( $(SLICES) - 5 )))
 
 all: $(ROM)
 
@@ -18,12 +20,18 @@ $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/font.py $@
 
-# The book, packed into slices from slice 2 (FIRST_BOOK in src/main.asm).
-$(GEN)/book_equ.inc: $(BOOK)/book.toml tools/cart.py tools/engine.py tools/font.py
+# The books, packed into slices from FIRST_BOOK (as src/main.asm says),
+# in the shelf's order.
+$(GEN)/book_equ.inc: $(addsuffix /book.toml,$(BOOKS)) tools/cart.py tools/engine.py tools/font.py tools/art.py
 	@mkdir -p $(GEN)
-	$(PY) tools/cart.py $(BOOK) $(GEN) 2
+	$(PY) tools/cart.py $(GEN) $(FIRST_BOOK) $(BOOKS)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/book_equ.inc
+# The library's pictures, from ART0 (SL_ART0 in src/main.asm).
+$(GEN)/art.inc: tools/art.py tools/font.py
+	@mkdir -p $(GEN)
+	$(PY) tools/art.py $(GEN) $(ART0)
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/book_equ.inc $(GEN)/art.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
 

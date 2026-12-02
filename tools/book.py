@@ -18,8 +18,8 @@ from font import RESERVED  # noqa: E402
 from engine import (FONT, MAX_VOCAB, MAX_WORDS, REPLY_LINES, WIDTH, Book,  # noqa: E402
                     cells, fill, load_book, wrap)
 
-OPENING_LINES = 9
-ENDING_LINES = 11
+OPENING_LINES = 8               # the page: title, place, a gap, these, the act, PRESS FIRE
+ENDING_LINES = 8                # the page: a rule, the title, a rule, these, a rule, the last line
 
 
 def texts(book: Book):
@@ -113,6 +113,8 @@ def check(book: Book):
                 errors.append(f"{wit.id}: calm or hard word {t} is not a book word")
         if (wit.calm or wit.hard) and not (wit.warmer and wit.cooler):
             warnings.append(f"{wit.id}: trust can move but there is no warmer or cooler line to show it")
+        if cells(wit.line) > WIDTH - 1:
+            errors.append(f"{wit.id}: its line on the list of witnesses is wider than {WIDTH - 1}")
         if not wit.greet or not wit.nothing:
             errors.append(f"{wit.id}: needs at least one greeting and one nothing-fits reply")
         for i, t in enumerate(wit.greet + wit.nothing):
@@ -161,7 +163,7 @@ def check(book: Book):
                     if len(wrap(worst)) > REPLY_LINES:
                         long_worst += 1
                 for w in r.teach:
-                    if not re.search(rf"\b{re.escape(w)}\b", t):
+                    if not re.search(rf"(?<![A-Z0-9:]){re.escape(w)}(?![A-Z0-9:])", t):
                         errors.append(f"{r.id} reply {i + 1}: teaches {w} but does not say it")
 
             # effects

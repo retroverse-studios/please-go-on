@@ -32,7 +32,8 @@ from engine import MAX_WORDS, Book, apply, choose, load_book  # noqa: E402
 def candidates(book: Book, wid: str) -> list:
     """Sentences worth trying with this witness, as tuples of words."""
     w = book.witnesses[wid]
-    filler = next((x for x in ["THE", "AND", *book.start] if x not in w.keyrank), book.start[0])
+    filler = next((x for x in ["THE", "AND", *book.start] if x not in w.keyrank and x in book.words),
+                  book.start[0])
     out = {(x,) for x in book.words}
     for r in w.rules:
         if r.all_of is not None:

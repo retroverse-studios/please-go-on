@@ -1,7 +1,7 @@
 """Play the cartridge in the lab kit's cycle-exact 6507 (kit/tools/vcs.py),
 beside the Python model, for the tests.
 
-    cart = Cart()                 # build/please-go-on.bin, at the witness list
+    cart = Cart(book)             # build/please-go-on.bin: title, shelf, the book, its witness list
     cart.talk("tom")              # through the list with the stick
     lines = cart.say("I SAW THE BOAT".split())   # the lines it printed
 
@@ -29,6 +29,10 @@ SAY_HOLD = 40
 QUEUE = 0x200          # the queue of lines, in RAM_SCR
 CNT = 0x100            # the counter page, in RAM_WRK
 C_ENDING = 0x91
+C_SOLVED = 0xE0
+S_OPEN, S_TITLE, S_SHELF, S_SPIN = 0, 6, 7, 8
+# The books in the shelf's order, as the Makefile packs them.
+SHELF = ["dark-light", "one-passenger-short", "night-operator", "signs-of-life"]
 
 
 def expected_lines(game_result, toks) -> list:
@@ -46,16 +50,44 @@ def expected_lines(game_result, toks) -> list:
 
 
 class Cart:
-    def __init__(self, book, flicker=False):
+    def __init__(self, book, flicker=False, open_book=True):
         self.book = book
         self.lab = Lab(str(ROM), str(SYM))
         if flicker:                         # the left difficulty switch at A
             frame = self.lab.run.frame
             self.lab.run.frame = lambda **k: frame(left_a=True, **k)
         self.lab.frames(10)
+        self.until(lambda: self.z("scr") == S_TITLE and self.drawn())
+        self.press(fire=True)               # the title, to the shelf
+        if open_book:
+            self.open(SHELF.index(book.path.parent.name))
+
+    def open(self, item, skip=True):
+        """From the shelf, open item `item`: along the shelf, fire, the date
+        spins (fire lands it at once, if skip), and past the opening."""
+        self.until(lambda: self.z("scr") == S_SHELF and self.drawn())
+        while self.z("lsel") != item:
+            self.press("R")
+        self.press(fire=True)
+        self.until(lambda: self.z("scr") == S_SPIN and self.drawn())
+        if skip:
+            self.press(fire=True)
+        self.until(lambda: self.z("scr") == S_OPEN)
         self.wait()
         self.press(fire=True)               # past the opening
         self.wait()
+
+    def drawn(self):
+        """The library's picture and its rows are all in."""
+        return self.z("lart") == self.z("lend") and self.z("ltodo") == 0 and self.idle()
+
+    def until(self, cond, limit=2000):
+        n = 0
+        while not cond():
+            self.lab.frame()
+            n += 1
+            if n > limit:
+                raise AssertionError("the cartridge never got there")
 
     # ---------------------------------------------------------- reading it
     def z(self, name, i=0):
@@ -116,6 +148,9 @@ class Cart:
 
     def ending(self) -> int:
         return self.lab.m.e3ram[2][CNT + C_ENDING]
+
+    def solved(self) -> int:
+        return self.lab.m.e3ram[2][CNT + C_SOLVED]
 
     # ---------------------------------------------------------- playing it
     def talk(self, wid) -> list:

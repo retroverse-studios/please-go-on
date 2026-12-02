@@ -1,0 +1,691 @@
+# ONE PASSENGER SHORT, 1909
+#
+# The second book. The plan is in docs/books.md, "One Passenger Short". This
+# file is the source for both the Python model (tools/engine.py) and the
+# cartridge. How a witness is written: see books/dark-light/book.toml.
+#
+# Spoiler: Henry Vance faked his death to escape his debts. He sailed as
+# "Mr Grey", hid all the way over in his wife's cabin, and walked off the
+# ship in her black dress and veil. The gangway counted him as Mrs Vance.
+# She is still aboard.
+
+[book]
+id = "one-passenger-short"
+title = "ONE PASSENGER SHORT"
+place = "PORT ASHBY"
+year = 1909
+colour = 0x9C
+opening = [
+  "THE LINER MERROW HAS DOCKED AT PORT ASHBY. 212 CAME ABOARD AT KELL. 211 WALKED OFF.",
+  "NOBODY REMEMBERS THE LAST NAME ON THE LIST.",
+]
+acts = ["ACT 1: WHO IS MISSING?", "ACT 2: WHERE DID HE GO?"]
+start = """
+  I YOU HE SHE ME MY YOUR WHAT WHO WHY WHERE WHEN HOW SAW HEARD SAID KNOW TELL
+  ABOUT YES NO NOT NIGHT AND THE WAS WERE DID SHIP PASSENGER LIST DOCK
+  GALE VANCE DANNY PIP IS ARE IT THAT THERE A TO IN AT HIS HER HAPPENED LEFT
+"""
+
+[groups]
+FOLK = "I YOU HE SHE ME MY YOUR HIS HER GALE VANCE DANNY PIP HUSBAND GREY MAN"
+ASK = "WHO WHAT WHERE WHEN WHY HOW ABOUT AND THE A IS ARE IT THAT THERE TO IN AT NOT WAS WERE DID YES NO"
+THING = "NIGHT SHIP PASSENGER LIST DOCK CABIN FARE TRUNK DEBTS WORK MONEY DINNERS BLACK VEIL"
+DO = "SAW HEARD SAID KNOW TELL HAPPENED LEFT COUNTED PAID DEAD ALONE SEASICK HID WORE ALIVE"
+
+[heard]
+WIFE = "VANCE"
+WIDOW = "VANCE"
+PURSER = "GALE"
+STEWARD = "DANNY"
+CHILD = "PIP"
+GIRL = "PIP"
+LINER = "SHIP"
+BOAT = "SHIP"
+BOX = "TRUNK"
+DINNER = "DINNERS"
+CASH = "MONEY"
+DRESS = "BLACK"
+MOURNING = "BLACK"
+SEE = "SAW"
+SEEN = "SAW"
+HEAR = "HEARD"
+SAY = "SAID"
+COUNT = "COUNTED"
+PAY = "PAID"
+DIED = "DEAD"
+HIDE = "HID"
+HIDING = "HID"
+WEAR = "WORE"
+WORN = "WORE"
+LIVING = "ALIVE"
+
+
+# ------------------------------------------------------------------ GALE
+# The clerk. Says nothing useful until you name the CABIN. Then he reads his
+# list, and the trunk that went ashore unopened leads to the gangway book.
+
+[witness.gale]
+name = "MR GALE"
+line = "MR GALE, THE PURSER"
+kind = "clerk"
+trust = 4
+greet = ["GALE, PURSER. YOUR NAME AND CABIN, PLEASE.", "YES? A CABIN NUMBER?", "WELL?"]
+nothing = [
+  "I DEAL IN CABINS AND FARES, NOT IN TALK.",
+  "A CABIN NUMBER, IF YOU PLEASE.",
+  "PLEASE GO ON. BRIEFLY.",
+]
+
+[[witness.gale.rule]]
+key = "ALIVE"
+rank = 7
+all = ["HUSBAND|GREY", "ALIVE", "WORE|HID", "VEIL|BLACK"]
+need = ["vance_confessed"]
+ending = "list"
+say = "GALE PUTS DOWN HIS PEN. 'THEN I THINK WE HAD BEST SAY THAT I MISCOUNTED.'"
+
+[[witness.gale.rule]]
+key = "ALIVE"
+rank = 7
+need = ["vance_confessed"]
+say = "ALIVE? THEN SAY IT PLAINLY. WHO, AND HOW HE LEFT MY SHIP."
+
+[[witness.gale.rule]]
+key = "CABIN"
+rank = 5
+teach = "GREY FARE"
+set = "gale_open"
+say = [
+  "CABIN FOURTEEN, FIRST CLASS. MR GREY. THE FARE PAID IN CASH AT THE LAST MINUTE.",
+  "FOURTEEN: MR GREY. ONE FARE, IN CASH. NO GREY CAME OFF THIS SHIP.",
+]
+
+[[witness.gale.rule]]
+key = "TRUNK"
+rank = 5
+need = ["act=1"]
+act = 2
+teach = "COUNTED BLACK"
+say = "GREY'S TRUNK WENT ASHORE WITH MRS VANCE'S BOXES. AND SHE WAS COUNTED OFF AT TEN, IN BLACK."
+
+[[witness.gale.rule]]
+key = "TRUNK"
+rank = 5
+say = "THE TRUNK WENT ASHORE UNOPENED, AS THE NOTE ASKED."
+
+[[witness.gale.rule]]
+key = "FARE PAID"
+rank = 4
+need = ["gale_open", "act=1"]
+teach = "TRUNK"
+say = "THE FARE CAME IN AN ENVELOPE, WITH A NOTE: ONE TRUNK, TO GO ASHORE UNOPENED. IT DID."
+
+[[witness.gale.rule]]
+key = "FARE PAID"
+rank = 4
+need = ["gale_open"]
+say = "CASH, AND A LITTLE OVER FOR MY TROUBLE. THAT IS NOT A CRIME."
+
+[[witness.gale.rule]]
+key = "COUNTED BLACK"
+rank = 4
+need = ["act=2"]
+say = [
+  "THE GANGWAY OFFICER TICKS THEM OFF. MRS VANCE, TEN O'CLOCK, IN BLACK, HER FACE COVERED.",
+  "211 COUNTED OFF. THE ONE WHO NEVER LEFT IS MR GREY. THE BOOK IS CLEAR.",
+]
+
+[[witness.gale.rule]]
+key = "GREY"
+rank = 4
+need = ["gale_open"]
+say = "MR GREY. NO ADDRESS, NO PAPERS, NO FACE I CAN RECALL. HE CAME ABOARD AFTER DARK."
+
+[[witness.gale.rule]]
+key = "MONEY"
+rank = 4
+need = ["gale_open"]
+say = "MONEY? THE FARE WAS PAID. WHAT MORE IS THERE TO SAY?"
+
+[[witness.gale.rule]]
+key = "MAN HID WORE"
+rank = 3
+need = ["gale_open"]
+say = "NOBODY HIDES ON MY SHIP. EVERY SOUL ABOARD IS ON MY LIST."
+
+[[witness.gale.rule]]
+key = "VANCE HUSBAND DEBTS"
+rank = 3
+need = ["gale_open"]
+teach = "DEBTS"
+say = [
+  "MRS VANCE, CABIN TWELVE. A WIDOW. HER HUSBAND LEFT DEBTS ALL OVER KELL, THE PAPERS SAY.",
+  "MR VANCE DROWNED IN MARCH. HIS DEBTS DID NOT.",
+]
+
+[[witness.gale.rule]]
+key = "DANNY"
+rank = 3
+need = ["gale_open"]
+say = "SHORE? A GOOD STEWARD. HE SAVES HIS TIPS."
+
+[[witness.gale.rule]]
+key = "PIP"
+rank = 3
+need = ["gale_open"]
+say = "THE CHILD IN SECOND CLASS. SHE COUNTED THE PASSENGERS TOO, AND MADE IT 212."
+
+[[witness.gale.rule]]
+key = "LIST PASSENGER"
+rank = 2
+say = [
+  "212 ON THE LIST. 211 COUNTED OFF. THE LIST IS NEVER WRONG. GIVE ME A CABIN NUMBER.",
+  "MY LIST IS IN ORDER. ONE CABIN WAS NEVER SLEPT IN. FIND OUT WHICH.",
+]
+
+[[witness.gale.rule]]
+key = "SHIP DOCK"
+rank = 2
+say = "THE MERROW, OUT OF KELL, SIX DAYS. WE SAIL AGAIN ON FRIDAY."
+
+[[witness.gale.rule]]
+key = "HAPPENED"
+rank = 1
+say = "212 CAME ABOARD AT KELL. 211 WALKED OFF HERE. SOMEBODY KNOWS WHICH CABIN. BRING ME THE NUMBER."
+
+[[witness.gale.rule]]
+key = "YOU"
+rank = 0
+say = "GALE, PURSER OF THE MERROW. I KEEP THE LIST. BRING ME A CABIN NUMBER."
+
+
+# ------------------------------------------------------------------ VANCE
+# The liar. Gracious, in black, and hiding her husband. She says she travels
+# alone, and she lets slip that Henry was seasick. Two answers that cannot
+# both be true, or the gangway book, bring the truth out.
+
+[witness.vance]
+name = "MRS VANCE"
+line = "MRS VANCE, CABIN 12"
+kind = "liar"
+trust = 5
+greet = [
+  "COME IN. FORGIVE THE BLACK. I AM IN MOURNING.",
+  "YOU AGAIN? DO SIT DOWN.",
+  "MORE QUESTIONS? HOW TIRESOME.",
+]
+nothing = ["I REALLY COULDN'T SAY.", "HOW VERY TIRESOME.", "DO GO ON. I AM LISTENING."]
+
+[[witness.vance.rule]]
+key = "ALIVE"
+rank = 7
+all = ["HUSBAND|GREY", "ALIVE", "WORE|HID", "VEIL|BLACK"]
+need = ["vance_confessed"]
+ending = "quiet"
+say = "SHE OPENS HER PURSE. 'AND HOW MUCH WOULD IT TAKE FOR YOU TO FORGET IT?'"
+
+[[witness.vance.rule]]
+key = "ALIVE"
+rank = 7
+need = ["vance_confessed"]
+say = "ALIVE, AND FAR AWAY BY NOW, I HOPE."
+
+[[witness.vance.rule]]
+key = "ALONE SEASICK"
+rank = 6
+need = ["act=2", "vance_alone", "vance_slipped", "!vance_confessed"]
+teach = "ALIVE HID WORE"
+set = "vance_confessed"
+say = "... VERY WELL. I WAS NOT ALONE. HENRY IS ALIVE. HE HID IN THIS CABIN AND WORE MY BLACK ASHORE."
+
+[[witness.vance.rule]]
+key = "ALONE SEASICK"
+rank = 6
+need = ["vance_confessed"]
+say = "I'VE TOLD YOU. I WAS NEVER ALONE, AND HENRY IS ALIVE."
+
+[[witness.vance.rule]]
+key = "ALONE SEASICK"
+rank = 6
+say = ["ALONE. QUITE ALONE. A WIDOW HAS NOBODY.", "SEASICK? A LITTLE. IT IS NOTHING."]
+
+[[witness.vance.rule]]
+key = "COUNTED BLACK"
+rank = 6
+need = ["act=2", "vance_alone", "!vance_confessed"]
+teach = "ALIVE HID WORE"
+set = "vance_confessed"
+say = "COUNTED OFF AT TEN? ... THEN HE GOT AWAY. YES. HENRY IS ALIVE. HE HID HERE, AND WORE MY BLACK ASHORE."
+
+[[witness.vance.rule]]
+key = "COUNTED BLACK"
+rank = 6
+need = ["vance_confessed"]
+say = "MY BLACK, MY VEIL, MY BOXES. HE TOOK THEM ALL."
+
+[[witness.vance.rule]]
+key = "COUNTED BLACK"
+rank = 6
+say = "COUNTED OFF? I HAVE NOT LEFT THIS CABIN SINCE KELL."
+
+[[witness.vance.rule]]
+key = "DINNERS"
+rank = 5
+need = ["act=2", "!vance_confessed"]
+teach = "SEASICK"
+set = "vance_slipped"
+say = "TWO DINNERS? POOR HENRY IS SO SEASICK HE ... I MEAN, I WAS SEASICK. I EAT FOR TWO WHEN I AM ILL."
+
+[[witness.vance.rule]]
+key = "DINNERS"
+rank = 5
+say = "I DINE IN MY CABIN. A WIDOW DOES NOT DINE IN PUBLIC."
+
+[[witness.vance.rule]]
+key = "HUSBAND DEAD"
+rank = 4
+need = ["vance_confessed"]
+say = "HENRY HAD DEBTS HE COULD NEVER PAY. DEAD MEN OWE NOTHING. SO HE DIED."
+
+[[witness.vance.rule]]
+key = "HUSBAND DEAD"
+rank = 4
+say = [
+  "MY HUSBAND HENRY. LOST FROM HIS YACHT IN MARCH. THEY NEVER FOUND HIM.",
+  "HE IS DEAD. I WOULD RATHER NOT SPEAK OF IT.",
+]
+
+[[witness.vance.rule]]
+key = "MAN"
+rank = 4
+need = ["vance_confessed"]
+say = "THE MAN WAS HENRY. WHO ELSE?"
+
+[[witness.vance.rule]]
+key = "MAN"
+rank = 4
+say = "A MAN? IN MY CABIN? THE STEWARD FORGETS HIMSELF."
+
+[[witness.vance.rule]]
+key = "GREY"
+rank = 4
+need = ["vance_confessed"]
+say = "GREY WAS HIS MOTHER'S NAME. IT WAS THE FIRST THAT CAME TO HIM."
+
+[[witness.vance.rule]]
+key = "GREY"
+rank = 4
+say = "MR GREY? I KNOW NO MR GREY."
+
+[[witness.vance.rule]]
+key = "VEIL"
+rank = 4
+need = ["vance_confessed"]
+say = "NOBODY LOOKS UNDER A WIDOW'S VEIL. HENRY SAID SO, AND HE WAS RIGHT."
+
+[[witness.vance.rule]]
+key = "VEIL"
+rank = 4
+say = "MY VEIL STAYS DOWN. I AM IN MOURNING."
+
+[[witness.vance.rule]]
+key = "HID WORE"
+rank = 4
+say = "IT WAS HIS IDEA. I ONLY LENT HIM THE DRESS."
+
+[[witness.vance.rule]]
+key = "DEBTS MONEY"
+rank = 3
+need = ["!vance_confessed"]
+say = "HENRY'S AFFAIRS ARE NOT YOUR AFFAIR."
+
+[[witness.vance.rule]]
+key = "TRUNK"
+rank = 3
+say = "MY BOXES WENT ASHORE THIS MORNING. I SHALL FOLLOW WHEN MY HEAD IS BETTER."
+
+[[witness.vance.rule]]
+key = "PIP"
+rank = 3
+say = "THAT CHILD LISTENS AT DOORS. SOMEBODY SHOULD SPEAK TO HER MOTHER."
+
+[[witness.vance.rule]]
+key = "DANNY"
+rank = 3
+say = "THE STEWARD? A GOOD BOY. I TIP HIM WELL."
+
+[[witness.vance.rule]]
+key = "GALE"
+rank = 3
+say = "MR GALE IS MOST OBLIGING."
+
+[[witness.vance.rule]]
+key = "PASSENGER SHIP NIGHT CABIN"
+rank = 2
+teach = "ALONE"
+set = "vance_alone"
+say = [
+  "I TRAVEL ALONE NOW. I KEEP TO MY CABIN AND SEE NOBODY.",
+  "QUITE ALONE. A WIDOW HAS NOBODY TO TRAVEL WITH.",
+]
+
+[[witness.vance.rule]]
+key = "HAPPENED"
+rank = 1
+say = "A PASSENGER IS MISSING, THEY SAY. I HAVE NOT LEFT MY CABIN SINCE KELL."
+
+[[witness.vance.rule]]
+key = "YOU VANCE"
+rank = 1
+teach = "HUSBAND DEAD"
+say = [
+  "OTTOLINE VANCE. MY HUSBAND IS DEAD SINCE MARCH. HENCE THE BLACK.",
+  "A WIDOW. MY HUSBAND IS DEAD, AND I TRAVEL TO FORGET.",
+]
+
+[[witness.vance.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}? HOW VERY INTERESTING.", "AND YOU {2}. I SEE."]
+
+
+# ------------------------------------------------------------------ DANNY
+# The suspicious one. He thinks he is about to be blamed. Talk of the ship
+# and his work and he warms; talk of money while he does not trust you and
+# he shuts up. He was paid to carry two dinners and ask nothing.
+
+[witness.danny]
+name = "DANNY SHORE"
+line = "DANNY SHORE, STEWARD"
+kind = "suspicious"
+trust = 2
+guard = 4
+calm = "SHIP WORK DOCK"
+hard = "MONEY PAID CABIN GREY VANCE"
+warmer = "DANNY LOOKS A LITTLE EASIER."
+cooler = "DANNY GOES QUIET AND POLISHES A SPOON."
+greet = ["STEWARD'S PANTRY. NO PASSENGERS IN HERE.", "YOU AGAIN.", "WHAT IS IT NOW?"]
+nothing = ["I'VE TRAYS TO CARRY.", "IF YOU SAY SO.", "HM."]
+
+[[witness.danny.rule]]
+key = "ALIVE"
+rank = 7
+all = ["HUSBAND|GREY", "ALIVE", "WORE|HID", "VEIL|BLACK"]
+need = ["vance_confessed"]
+trust_to = 0
+say = "DON'T. IF IT COMES OUT THAT I TOOK HER MONEY I'LL NEVER SAIL AGAIN."
+
+[[witness.danny.rule]]
+key = "ALIVE"
+rank = 7
+say = "ALIVE? WHO'S ALIVE? I DON'T FOLLOW."
+
+[[witness.danny.rule]]
+key = "VANCE DINNERS"
+rank = 5
+need = ["act=2", "trust>=5", "!danny_told"]
+teach = "MAN DINNERS PAID"
+set = "danny_told"
+say = "ALL RIGHT. TWO DINNERS TO TWELVE EVERY NIGHT. SHE PAID ME TO KNOCK AND WAIT. I HEARD A MAN COUGH."
+
+[[witness.danny.rule]]
+key = "VANCE DINNERS"
+rank = 5
+need = ["danny_told"]
+say = "I'VE TOLD YOU. TWO DINNERS, AND A MAN'S COUGH. THAT'S ALL I KNOW."
+
+[[witness.danny.rule]]
+key = "VANCE DINNERS"
+rank = 5
+need = ["trust>=4"]
+say = "MRS VANCE? CABIN TWELVE. A REAL LADY. SHE DINES IN HER CABIN."
+
+[[witness.danny.rule]]
+key = "VANCE DINNERS"
+rank = 5
+say = "I DON'T TALK ABOUT PASSENGERS."
+
+[[witness.danny.rule]]
+key = "MONEY PAID"
+rank = 5
+need = ["danny_told"]
+say = "A SHILLING A DAY TO KNOCK AND WAIT. I'D NO IDEA WHAT FOR. HONEST."
+
+[[witness.danny.rule]]
+key = "MONEY PAID"
+rank = 5
+say = ["WHO SAYS I TOOK MONEY?", "WHO'S BEEN TALKING TO YOU?"]
+
+[[witness.danny.rule]]
+key = "MAN HUSBAND"
+rank = 4
+need = ["danny_told"]
+say = "A MAN IN TWELVE. I'D SWEAR TO THE COUGH. NO WIDOW COUGHS LIKE THAT."
+
+[[witness.danny.rule]]
+key = "MAN HUSBAND"
+rank = 4
+say = "WHAT MAN? I SEE A HUNDRED MEN A DAY."
+
+[[witness.danny.rule]]
+key = "CABIN"
+rank = 4
+need = ["trust>=4"]
+say = "FOURTEEN? NOT A CRUMB, NOT A HAIR. THE PURSER KEEPS THE CABIN LIST."
+
+[[witness.danny.rule]]
+key = "CABIN"
+rank = 4
+say = "I DON'T GO IN A CABIN WITHOUT THE BELL."
+
+[[witness.danny.rule]]
+key = "GREY"
+rank = 4
+need = ["trust>=4"]
+say = "MR GREY? NEVER SAW HIM. NOBODY DID. THAT'S WHAT'S ODD."
+
+[[witness.danny.rule]]
+key = "GREY"
+rank = 4
+say = "NEVER HEARD OF HIM."
+
+[[witness.danny.rule]]
+key = "PASSENGER LIST"
+rank = 3
+need = ["trust>=4"]
+teach = "CABIN"
+say = [
+  "THE ONE THEY CAN'T FIND? CABIN FOURTEEN. I MADE THAT BED AT KELL AND IT'S MADE YET.",
+  "FOURTEEN. NOBODY EVER SLEPT IN THAT CABIN. ASK THE PURSER WHO HAD IT.",
+]
+
+[[witness.danny.rule]]
+key = "PASSENGER LIST"
+rank = 3
+say = ["PASSENGERS ARE THE PURSER'S BUSINESS. I CARRY TRAYS.", "WHY ASK ME?"]
+
+[[witness.danny.rule]]
+key = "TRUNK"
+rank = 3
+say = "THE PORTERS TAKE THE TRUNKS. NOT MY JOB."
+
+[[witness.danny.rule]]
+key = "VEIL BLACK COUNTED"
+rank = 3
+say = "SHE WEARS BLACK FOR HER HUSBAND. VEIL DOWN, EVEN FOR HER TEA."
+
+[[witness.danny.rule]]
+key = "PIP"
+rank = 3
+say = "PIP? SHE'S EVERYWHERE. HIDES IN THE LIFEBOATS. HEARS EVERYTHING."
+
+[[witness.danny.rule]]
+key = "GALE"
+rank = 3
+say = "THE PURSER? HE'D SELL HIS OWN MOTHER A CABIN."
+
+[[witness.danny.rule]]
+key = "SHIP DOCK"
+rank = 2
+say = [
+  "THE MERROW'S THE BEST SHIP ON THE LINE. SIX YEARS I'VE WORKED HER.",
+  "A GOOD SHIP. A HARD ONE TO WORK, MIND.",
+]
+
+[[witness.danny.rule]]
+key = "WORK"
+rank = 2
+say = "SIXTEEN HOURS A DAY, SEVEN DAYS. IT'S HONEST WORK."
+
+[[witness.danny.rule]]
+key = "YOU DANNY"
+rank = 1
+teach = "WORK"
+say = [
+  "ME? I WORK. DANNY SHORE, STEWARD, FIRST CLASS AND SECOND.",
+  "NEVER MIND ME. I'VE WORK TO DO.",
+]
+
+[[witness.danny.rule]]
+key = "HAPPENED"
+rank = 1
+say = "ONE SHORT AT THE GANGWAY. THE PURSER'S IN A STATE. NOTHING TO DO WITH ME."
+
+[[witness.danny.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}. AND?", "WHY TELL ME YOU {2}?"]
+
+
+# ------------------------------------------------------------------ PIP
+# The echo. Nine, everywhere, and listening at doors. She repeats what the
+# grown-ups said, jumbled, and gives your own words back in another order.
+# She says nothing of her own, but what she repeats shows who she heard.
+
+[witness.pip]
+name = "PIP"
+line = "PIP, AGED NINE"
+kind = "echo"
+trust = 5
+greet = [
+  "I'M PIP. I'M NINE. WHO ARE YOU? WHO ARE YOU?",
+  "HELLO AGAIN! HELLO AGAIN!",
+  "YOU AGAIN! YOU AGAIN!",
+]
+nothing = [
+  "PLEASE GO ON! PLEASE GO ON!",
+  "WHAT? WHAT?",
+  "MOTHER SAYS NOT TO TALK TO STRANGERS. STRANGERS!",
+]
+
+[[witness.pip.rule]]
+key = "ALIVE"
+rank = 7
+all = ["HUSBAND|GREY", "ALIVE", "WORE|HID", "VEIL|BLACK"]
+need = ["vance_confessed"]
+ending = "teatime"
+say = "ALIVE! IN A DRESS! OH, I'M TELLING! I'M TELLING EVERYBODY!"
+
+[[witness.pip.rule]]
+key = "ALIVE"
+rank = 7
+say = "ALIVE, ALIVE-O! THAT'S A SONG. ALIVE, ALIVE-O!"
+
+[[witness.pip.rule]]
+key = "MAN GREY HUSBAND"
+rank = 4
+need = ["act=2"]
+teach = "VEIL"
+say = "THE MAN IN TWELVE SAID 'NOBODY LOOKS UNDER A WIDOW'S VEIL.' NOBODY LOOKS! NOBODY LOOKS!"
+
+[[witness.pip.rule]]
+key = "MAN GREY HUSBAND"
+rank = 4
+say = "A MAN? WHAT MAN? I KNOW LOTS OF MEN."
+
+[[witness.pip.rule]]
+key = "DANNY DINNERS"
+rank = 3
+need = ["act=2"]
+teach = "DINNERS"
+say = "DANNY SAYS 'TWO DINNERS FOR TWELVE, AND NOT A WORD.' TWO DINNERS! NOT A WORD!"
+
+[[witness.pip.rule]]
+key = "DANNY DINNERS"
+rank = 3
+say = "DANNY GIVES ME THE BISCUITS. DON'T TELL. DON'T TELL!"
+
+[[witness.pip.rule]]
+key = "VANCE"
+rank = 3
+say = "THE BLACK LADY! SHE SAYS 'HUSH, HENRY' AT HER DOOR. HUSH, HENRY! BUT NOBODY'S THERE."
+
+[[witness.pip.rule]]
+key = "GALE MONEY PAID FARE"
+rank = 3
+teach = "MONEY"
+say = "THE PURSER SAID 'MONEY, AND NO NAMES.' MONEY! NO NAMES! NO NAMES!"
+
+[[witness.pip.rule]]
+key = "COUNTED BLACK VEIL"
+rank = 3
+say = "I SAW THE BLACK LADY GO DOWN THE GANGWAY. SHE WAS TALLER THAN BEFORE. MUCH TALLER!"
+
+[[witness.pip.rule]]
+key = "LIST PASSENGER"
+rank = 2
+say = "I COUNTED TOO! 212 GOING ON. 211 COMING OFF. I'M GOOD AT SUMS."
+
+[[witness.pip.rule]]
+key = "SHIP DOCK"
+rank = 2
+say = "THE SHIP IS A HUNDRED MILES LONG. I'VE BEEN EVERYWHERE ON IT. EVERYWHERE!"
+
+[[witness.pip.rule]]
+key = "CABIN"
+rank = 2
+say = "FOURTEEN IS EMPTY! I LOOKED! TWELVE HAS A COUGH. A COUGH!"
+
+[[witness.pip.rule]]
+key = "TRUNK"
+rank = 2
+say = "THE PORTER SAID THE TRUNK WAS HEAVY AS A HORSE. HEAVY AS A HORSE!"
+
+[[witness.pip.rule]]
+key = "HAPPENED"
+rank = 1
+say = "SOMEBODY'S MISSING! MOTHER SAYS IT'S A SCANDAL. A SCANDAL!"
+
+[[witness.pip.rule]]
+key = "AND"
+rank = 0
+match = "+ AND +"
+say = "{2} AND {1}! {2} AND {1}!"
+
+[[witness.pip.rule]]
+key = "I"
+rank = 0
+match = "* I +"
+say = ["YOU {2}! YOU {2}!", "{2}? {2}!"]
+
+[[witness.pip.rule]]
+key = "YOU PIP"
+rank = 0
+say = "PIP, AGED NINE. NINE AND A HALF. MOTHER IS IN SECOND CLASS. I AM EVERYWHERE."
+
+
+# ------------------------------------------------------------------ ENDINGS
+
+[ending.list]
+title = "THE PURSER'S LIST"
+text = "GALE RULES A LINE THROUGH MR GREY AND WRITES 211. NOBODY ASKS AGAIN. HENRY VANCE IS NEVER FOUND, AND NEITHER ARE HIS DEBTS PAID. GALE KEEPS HIS PLACE, AND HIS ENVELOPE."
+
+[ending.quiet]
+title = "A QUIET ARRANGEMENT"
+text = "MRS VANCE PAYS FOR YOUR SILENCE AND GOES ASHORE AT NOON, IN GREEN. AT CHRISTMAS A CARD COMES FROM ABROAD, SIGNED ONLY 'GREY'."
+
+[ending.teatime]
+title = "THE WHOLE DOCK KNOWS"
+text = "BY TEATIME THE WHOLE DOCK KNOWS. HENRY VANCE IS FOUND AT THE STATION HOTEL, STILL IN BLACK. HIS CREDITORS GET THERE BEFORE THE POLICE DO."

@@ -13,9 +13,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import book as bookcheck  # noqa: E402
 import solve  # noqa: E402
-from engine import Game, fill, load_book, match, parse_pattern, wrap  # noqa: E402
+from engine import GLYPH, Game, fill, load_book, match, parse_pattern, wrap  # noqa: E402
+from font import GLYPH_CODES, cells as to_cells  # noqa: E402
 
 DARK_LIGHT = ROOT / "books" / "dark-light"
+PASSENGER = ROOT / "books" / "one-passenger-short"
+NIGHT = ROOT / "books" / "night-operator"
+SIGNS = ROOT / "books" / "signs-of-life"
 
 
 class Matching(unittest.TestCase):
@@ -139,6 +143,170 @@ class DarkLight(unittest.TestCase):
         c = game.say("abel", ["YOU"]).reply
         self.assertNotEqual(a, b)
         self.assertEqual(a, c)
+
+
+class PassengerShort(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.book = load_book(PASSENGER)
+        cls.result = solve.solve(cls.book)
+
+    def test_the_book_checks_clean(self):
+        errors, _warnings = bookcheck.check(self.book)
+        self.assertEqual(errors, [])
+
+    def test_every_ending_can_be_reached_and_nobody_gets_stuck(self):
+        self.assertEqual(set(self.result["endings"]), set(self.book.endings))
+        self.assertEqual(self.result["stuck"], [])
+
+    def test_every_rule_fires_somewhere(self):
+        rules = {r.id for w in self.book.witnesses.values() for r in w.rules}
+        self.assertEqual(rules - self.result["fired"], set())
+
+    def test_the_walkthrough_reaches_the_whole_dock_knowing(self):
+        game = Game(self.book)
+        wid, ending = None, None
+        for line in (PASSENGER / "walkthrough.txt").read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("@"):
+                wid = line[1:]
+                game.greet(wid)
+                continue
+            toks = line.split()
+            self.assertIsNone(game.check_sentence(toks), line)
+            ending = game.say(wid, toks).ending or ending
+        self.assertEqual(ending, "teatime")
+
+    def test_the_purser_says_nothing_useful_until_a_cabin(self):
+        game = Game(self.book)
+        res = game.say("gale", ["GALE"])
+        self.assertIn(res.reply, self.book.witnesses["gale"].nothing)
+
+    def test_danny_shuts_up_at_money_talk_and_warms_to_his_work(self):
+        game = Game(self.book)
+        game.say("danny", ["VANCE"])
+        self.assertEqual(game.trust["danny"], 1)
+        self.assertEqual(game.say("danny", ["YOU"]).new_words, ["WORK"])
+        for _ in range(3):
+            game.say("danny", ["WORK"])
+        self.assertEqual(game.say("danny", ["PASSENGER"]).new_words, ["CABIN"])
+
+    def test_pip_gives_your_words_back_in_another_order(self):
+        res = Game(self.book).say("pip", ["SHE", "AND", "HE"])
+        self.assertEqual(res.reply, "HE AND SHE! HE AND SHE!")
+
+    def test_every_witness_answers_what_happened(self):
+        for wid in self.book.witnesses:
+            res = Game(self.book).say(wid, ["WHAT", "HAPPENED"])
+            self.assertNotIn(res.reply, self.book.witnesses[wid].nothing, wid)
+
+
+
+class NightOperator(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.book = load_book(NIGHT)
+        cls.result = solve.solve(cls.book)
+
+    def test_the_book_checks_clean(self):
+        errors, _warnings = bookcheck.check(self.book)
+        self.assertEqual(errors, [])
+
+    def test_every_ending_can_be_reached_and_nobody_gets_stuck(self):
+        self.assertEqual(set(self.result["endings"]), set(self.book.endings))
+        self.assertEqual(self.result["stuck"], [])
+
+    def test_every_rule_fires_somewhere(self):
+        rules = {r.id for w in self.book.witnesses.values() for r in w.rules}
+        self.assertEqual(rules - self.result["fired"], set())
+
+    def test_the_walkthrough_reaches_the_tape(self):
+        game = Game(self.book)
+        wid, ending = None, None
+        for line in (NIGHT / "walkthrough.txt").read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("@"):
+                wid = line[1:]
+                game.greet(wid)
+                continue
+            toks = line.split()
+            self.assertIsNone(game.check_sentence(toks), line)
+            ending = game.say(wid, toks).ending or ending
+        self.assertEqual(ending, "tape")
+
+    def test_the_program_turns_your_words_back(self):
+        res = Game(self.book).say("program", ["I", "SAW", "HER"])
+        self.assertEqual(res.reply, "WHY DO YOU SAY YOU SAW HER?")
+
+    def test_the_program_remembers_words_you_never_said(self):
+        res = Game(self.book).say("program", ["KEPT"])
+        self.assertEqual(res.new_words, ["EXAMS"])
+        self.assertIn("EARLIER YOU SAID", res.reply)
+
+    def test_every_witness_answers_what_happened(self):
+        for wid in self.book.witnesses:
+            res = Game(self.book).say(wid, ["WHAT", "HAPPENED"])
+            self.assertNotIn(res.reply, self.book.witnesses[wid].nothing, wid)
+
+
+
+class SignsOfLife(unittest.TestCase):
+    """The book in signs: every witness speaks only in glyphs."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.book = load_book(SIGNS)
+        cls.result = solve.solve(cls.book)
+
+    def test_the_book_checks_clean(self):
+        errors, _warnings = bookcheck.check(self.book)
+        self.assertEqual(errors, [])
+
+    def test_every_ending_can_be_reached_and_nobody_gets_stuck(self):
+        self.assertEqual(set(self.result["endings"]), set(self.book.endings))
+        self.assertEqual(self.result["stuck"], [])
+        rules = {r.id for w in self.book.witnesses.values() for r in w.rules}
+        self.assertEqual(rules - self.result["fired"], set())
+
+    def test_the_walkthrough_ends_with_the_child(self):
+        game = Game(self.book)
+        wid, ending = None, None
+        for line in (SIGNS / "walkthrough.txt").read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("@"):
+                wid = line[1:]
+                game.greet(wid)
+                continue
+            toks = line.split()
+            self.assertIsNone(game.check_sentence(toks), line)
+            ending = game.say(wid, toks).ending or ending
+        self.assertEqual(ending, "star")
+
+    def test_every_word_is_a_sign(self):
+        self.assertTrue(all(GLYPH.fullmatch(w) for w in self.book.words))
+        self.assertEqual(set(self.book.words), set(self.book.glyphs))
+
+    def test_every_sign_has_a_picture_on_the_cartridge(self):
+        self.assertEqual(set(self.book.glyphs), set(GLYPH_CODES))
+
+    def test_a_glyph_takes_two_cells(self):
+        self.assertEqual(wrap(":FLAKE: " * 9), [":FLAKE: " * 7 + ":FLAKE:", ":FLAKE:"])
+        self.assertEqual(len(to_cells(":FLAKE: :MOON:")), 5)
+
+    def test_a_glyph_is_heard_by_its_name_or_its_emoji(self):
+        game = Game(self.book)
+        self.assertEqual(game.hear("hand eye \u2b55")[0], [":HAND:", ":EYE:", ":RING:"])
+        self.assertEqual(game.hear(":key:"), ([], [":KEY:"]))      # not held yet
+
+    def test_the_child_turns_your_signs_round(self):
+        res = Game(self.book).say("child", [":RING:", ":EYE:"])
+        self.assertEqual(res.reply, ":HAND: :EYE:? :HAND: :EYE:!")
 
 
 if __name__ == "__main__":

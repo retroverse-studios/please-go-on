@@ -1,0 +1,42 @@
+# The Night Operator: one full play, by the long road, to telling the program.
+# python3 tools/play.py books/night-operator --script books/night-operator/walkthrough.txt --expect tape
+
+# Act one. The program swears it keeps nothing.
+@program
+WHAT HAPPENED
+I SAW THE PRINTOUT
+TELL ME ABOUT THE SESSION
+WAS THE SESSION KEPT
+# Lyle wants a job number, and nobody has given one.
+@lyle
+WHAT HAPPENED
+WHO SAW THE PRINTOUT
+# Hal is all help.
+@hal
+WHO ARE YOU
+WHAT ABOUT THE NOTICEBOARD
+WHERE WERE YOU THAT NIGHT
+# The job number, to the operator.
+@lyle
+TELL ME ABOUT THE JOB
+# Act two. A tape, and an account.
+WHAT ABOUT THE ACCOUNT
+WHAT ABOUT RUTH
+# Ruth will not talk about the printout. Kindness first.
+@ruth
+WHAT ABOUT THE PRINTOUT
+I SAID SORRY
+IT WAS PRIVATE
+SORRY
+WHAT ABOUT YOUR EXAMS
+# Hal was home, and the annexe was freezing.
+@hal
+WHAT ABOUT THE ANNEXE
+WAS IT COLD
+YOU SAID YOU WERE HOME
+@ruth
+SORRY
+WHAT ABOUT THE TRAY
+# The last sentence, to the thing that keeps everything.
+@program
+HAL KEPT THE TAPE AND RUTH PINNED IT

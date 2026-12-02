@@ -113,10 +113,10 @@ EngGreet
         sta phase
         jmp FarRet
 
-; EngWit: the witness's slice, for WREAD.
+; EngWit: the witness's slice, for WREAD. The witnesses follow the book.
 EngWit  lda wid
-        clc
-        adc #SL_WIT0
+        sec
+        adc bsl
         sta wsl
         rts
 
@@ -145,7 +145,10 @@ NextIn  tay
         rts
 
 ; ---------------------------------------------------------------- the step
-UnitNeed .byte 12, 30, 10, 24, 10, 34, 30      ; timer ticks each phase's unit needs at most
+; Timer ticks each phase's unit needs at most, measured, and 2 more. UFill
+; copies a whole word of a gap: about 140 cycles a cell, 39 for a word of
+; 12 cells, the longest tools/cart.py allows.
+UnitNeed .byte 14, 30, 10, 24, 10, 39, 30
 UnitLo  .byte <(UKeys-1), <(URule-1), <(UNone-1), <(UApply-1), <(UJob-1), <(UFill-1), <(UWrap-1)
 UnitHi  .byte >(UKeys-1), >(URule-1), >(UNone-1), >(UApply-1), >(UJob-1), >(UFill-1), >(UWrap-1)
 
@@ -490,7 +493,7 @@ UJob    lda njob
         stx tidy
         ldx #24
         stx wwidth
-        ldx #SL_WORDS
+        ldx bsl                 ; the words' templates are in the book's slice
         stx tsl
         cmp #JOB_ECHO
         bne .nech
@@ -521,7 +524,7 @@ UJob    lda njob
 .go     lda #EP_FILL
         sta phase
         lda tsl                 ; a reply with gaps starts with $01: tidy it
-        cmp #SL_WORDS
+        cmp bsl
         beq .x
         jsr TplByte
         cmp #1
@@ -637,7 +640,7 @@ UFill   lda pmode
         lda tmp+1
         sta dptr+1
         ldy wpos
-        ldx #SL_WORDS
+        ldx bsl
         jsr RdByte
         jsr Emit
         inc wpos

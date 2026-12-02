@@ -1,0 +1,30 @@
+# Signs of Life: one full play, by the long road, to the child telling everyone.
+# python3 tools/play.py books/signs-of-life --script books/signs-of-life/walkthrough.txt --expect star
+# A sign may be typed by its name (FLAKE, or :FLAKE:) or pasted as its emoji.
+
+# Act one. The keeper blames the gardener: she left the door open.
+@keeper
+:SPROUT: :FLAKE:
+# The ship saw the garden freeze. No door opened; the heat went out.
+@ship
+:SPROUT: :FLAKE:
+:DOOR:
+# Act two. A child was up in the night, and saw keys.
+@child
+:MOON:
+:PERSON:
+@gardener
+:HEART: :SPROUT:
+:HEART:
+:FLAME:
+# The keeper says the keeper sleeps at night. The gardener says otherwise.
+@keeper
+:FLAME:
+:KEY:
+# Where the heat's power went: to the moon people, the sleepers.
+@ship
+:FLAME:
+:BOLT:
+# The last sentence: the keeper sent the power to the sleepers.
+@child
+:KEY: :BOLT: :ARROW: :MOON:

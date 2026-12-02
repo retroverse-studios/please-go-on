@@ -9,6 +9,7 @@
 ;   CopyIn     bytes from a ROM slice to RAM
 ;   RamCopy    24 bytes from one place in RAM to another, in one bank
 ;   PaintPair  two characters of the screen's RAM onto the picture
+;   Blit       a run of bytes from a ROM slice onto the picture
 ;
 ; RAM: bank RAM_SCR holds the screen (16 rows of 32 bytes, 13 used) and the
 ; queue of lines waiting to be printed (16 more). Bank RAM_WRK holds the
@@ -169,7 +170,7 @@ XCopy   stx rdtmp
         SUBROUTINE
 GroupList
         tax
-        lda #SL_BOOK
+        lda bsl
         sta $3F
         lda GrStart+1,x
         sta rdtmp               ; the end
@@ -178,7 +179,7 @@ GroupList
         ldy #0                  ; how many so far
 .w      cpx rdtmp
         beq .x
-        lda #SL_BOOK
+        lda bsl
         sta $3F
         lda GrWords,x
         sta tmp
@@ -324,4 +325,24 @@ Match   lda wsl
 .no     lda curslice
         sta $3F
         clc
+        rts
+
+; Blit: X bytes (1-255) from (dptr) in ROM slice A to (wp) in the picture's
+; RAM, wp at the write half. The library's pictures and the spin's digits.
+; A run must stay inside one column (KIT.md: no write may cross a page).
+        SUBROUTINE
+Blit    sta g1
+        stx g2
+        ldy #0
+.b      lda g1
+        sta $3F
+        lda (dptr),y
+        ldx #RAM_PIC
+        stx $3E
+        sta (wp),y
+        iny
+        cpy g2
+        bne .b
+        lda curslice
+        sta $3F
         rts

@@ -14,7 +14,9 @@ held    ds HELDLEN              ; the words the player holds, a bit each
 flags   ds 1                    ; the book's flags
 trust   ds NWIT                 ; each witness's trust, 0-7
 act     ds 1                    ; 1 or 2
-wsl     ds 1                    ; the talking witness's slice
+wsl     ds 1                    ; the talking witness's slice: bsl + 1 + wid
+bsl     ds 1                    ; the open book's slice: its texts' table, its words
+lsel    ds 1                    ; the shelf's chosen item
 
 ; ---------------------------------------------------------------- the sentence
 sent    ds 8                    ; word numbers
@@ -24,13 +26,11 @@ wid     ds 1                    ; the witness being talked to
 ; ---------------------------------------------------------------- the engine
 phase   ds 1                    ; what the engine does next: EP_ in engine.inc. 0 idle
 tnew    ds 1                    ; trust after the sentence's own words
-tbefore ds 1                    ; and before
 gs      ds 2                    ; each gap's first word in the sentence (2 gaps at most)
 ge      ds 2                    ; and the word after its last
 jobs    ds 5                    ; texts to print: text numbers, or JOB_ECHO, JOB_NEW
 njob    ds 1
-newlist ds 4                    ; the words just taught
-nnew    ds 1
+nnew    ds 1                    ; how many words were just taught (in RAM at C_NEW)
 ; Choosing a rule, then filling its text: the two never at once, so the
 ; second block is laid over the first. Both are 13 bytes.
 EngA
@@ -94,3 +94,15 @@ rqh     ds 1                    ; the row queue: the next entry to load
 rqt     ds 1                    ; and the next free one
 todo    ds 1                    ; rows to make: T_ in game.inc
 wr      ds 1                    ; the word row being made, 0-3
+
+; ---------------------------------------------------------------- the library
+; The shelf, the title and the date spin (lib.inc) run with no book open, so
+; they use the case's sentence and words held, which a book sets afresh.
+lart    = sent                  ; the next piece of the picture to copy
+lend    = sent+1                ; and the piece after the last
+ltodo   = sent+2                ; rows of text still to write: L_ in lib.inc
+lyr     = sent+3                ; the spin: the year on the counter, BCD, 2 bytes
+lsub    = sent+5                ; and rows on from it toward the next year, 0-23
+lrem    = sent+6                ; rows still to roll, 2 bytes
+lwait   = held                  ; frames to wait once it has landed
+ldrawn  = held+1                ; 4: each digit's place in its strip as drawn, $FF none

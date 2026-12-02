@@ -1,33 +1,43 @@
 #!/usr/bin/env python3
-"""Pack a book into the cartridge's data slices, as dasm source.
+"""Pack the books into the cartridge's data slices, as dasm source.
 
-    python3 tools/cart.py books/dark-light build/gen FIRST_SLICE
+    python3 tools/cart.py build/gen FIRST_SLICE books/dark-light books/one-passenger-short
 
 Writes, into build/gen:
 
-  book_equ.inc     equates: sizes, slice numbers, the witness slices' layout
-  book_words.inc   the word table, reflection and the fixed texts the engine
-                   uses. Included in the engine's slice
-  book_slices.inc  every data slice, each with its own org and rorg
+  book_equ.inc     equates: sizes, the fixed texts, and where everything is
+                   in a book's slice and in a witness's slice
+  book_slices.inc  every book's slices, each with its own org and rorg
+  lib_books.inc    for the library's slice: each book's first slice, colour
+                   and year, and the shelf's lines of text
+
+Every book is laid out the same way, so the cartridge's code reads any of
+them at the same addresses, from the slice in `bsl` (the open book's):
+
+  the book's slice   the table of texts, the witnesses' names and lines,
+                     the groups, the starting words and the words themselves
+  a slice a witness  the same layout for every witness of every book:
+                     K_RANK  a byte a word: the word's rank as a keyword, $FF if not
+                     K_FIRST a byte a word: where its rules start in K_LIST
+                     K_BITS  a byte a word: bit 0 a calm word, bit 1 a hard word
+                     R_*     a byte a rule: the rule's needs, pattern, effects, replies
+                     K_LIST  each keyword's rules, in order, ended by $FF
+                     P_POOL  the patterns (see pack_pattern)
+                     T_POOL  the words each rule teaches, ended by $FF
+  the texts'         after the witnesses, as many as they need
+  slices
+
+The witnesses' slices follow the book's slice, so witness n is in slice
+bsl + 1 + n. The first texts of every book are the same kinds in the same
+order, so their numbers (TX_RULE, TX_OPEN and so on) are the same in every
+book.
 
 Text on the cartridge is stored as cells, one byte a cell: an M is `[\\`
-and a W `]^`, the two halves of the wide letters in tools/font.py. So a
-text's length in bytes is its width on screen.
-
-The layout of each witness's slice is the same, so the engine reads it at
-fixed addresses whichever witness is talking:
-
-  K_RANK   a byte a word: the word's rank as this witness's keyword, $FF if not
-  K_FIRST  a byte a word: where its rules start in K_LIST
-  K_BITS   a byte a word: bit 0 a calm word, bit 1 a hard word
-  R_*      a byte a rule, RMAX of each: the rule's needs, pattern, effects, replies
-  K_LIST   each keyword's rules, in order, ended by $FF
-  P_POOL   the patterns (see pack_pattern)
-  T_POOL   the words each rule teaches, ended by $FF
-
-A text is its bytes and a 0. A reply with gaps starts with $01, which
-asks the engine to tidy it as engine.fill does, and has $81 or $82 where
-the words of gap 1 or 2 go.
+and a W `]^`, the two halves of the wide letters in tools/font.py, and a
+sign, :NAME:, is its two halves, codes 96 to 127. So a text's length in
+bytes is its width on screen. A text is its bytes and a
+0. A reply with gaps starts with $01, which asks the engine to tidy it as
+engine.fill does, and has $81 or $82 where the words of gap 1 or 2 go.
 """
 
 from __future__ import annotations
@@ -37,12 +47,25 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engine import WIDTH, Book, load_book, wrap  # noqa: E402
-from font import cells as to_cells  # noqa: E402
+from font import SIGN, cells as to_cells  # noqa: E402
+import art  # noqa: E402
 
 SLICE = 2048
 ROWS = 13
 RULE_LINE = "-" * WIDTH
 TALK = ["SAY IT", "TAKE BACK", "START AGAIN", "GOODBYE"]
+MAX_ENDINGS = 4
+MAX_WORD = 12                   # cells: the engine copies a word of a gap in one unit
+LIB_YEAR = 1966                 # the librarian's year: every date spin starts here
+SPIN_ROWS = 24                  # rows the counter rolls for a year
+
+# The shelf's items after the books: a book not written yet, and the
+# librarian's terminal. Three rows each, as the books' are.
+MORE_ITEMS = [
+    ("THE NIGHT OPERATOR", "THE ANNEXE, 1966", "NOT WRITTEN YET"),
+    ("THE LIBRARIAN", "A TERMINAL, 1966", "NOT WIRED UP YET"),
+]
+SHELF_HEAD = "CHOOSE A BOOK"
 
 
 class PackError(Exception):
@@ -51,11 +74,13 @@ class PackError(Exception):
 
 def enc(text: str) -> bytes:
     """Text as the cartridge stores it: one byte a cell."""
-    out = to_cells(text)
-    for ch in out:
+    for ch in SIGN.sub("", text):
         if not 32 <= ord(ch) <= 95:
             raise PackError(f"{ch!r} is not in the font: {text!r}")
-    return out.encode("ascii")
+    try:
+        return to_cells(text).encode("ascii")
+    except ValueError as e:
+        raise PackError(f"{e}: {text!r}")
 
 
 def row(text: str) -> bytes:
@@ -63,6 +88,14 @@ def row(text: str) -> bytes:
     if len(b) > WIDTH:
         raise PackError(f"wider than a line: {text!r}")
     return b + b" " * (WIDTH - len(b))
+
+
+def centred(text: str) -> bytes:
+    b = enc(text)
+    if len(b) > WIDTH:
+        raise PackError(f"wider than a line: {text!r}")
+    left = (WIDTH - len(b)) // 2
+    return (b" " * left + b).ljust(WIDTH)
 
 
 def screen(lines: list) -> bytes:
@@ -75,8 +108,7 @@ def screen(lines: list) -> bytes:
 def template(text: str) -> bytes:
     """A reply as the engine fills it: tidy mark, cells, gap codes."""
     out = bytearray()
-    tidy = "{" in text
-    if tidy:
+    if "{" in text:
         out.append(1)
     i = 0
     while i < len(text):
@@ -87,29 +119,29 @@ def template(text: str) -> bytes:
             out.append(0x80 | n)
             i += 3
             continue
-        out += enc(text[i])
-        i += 1
+        m = SIGN.match(text, i)
+        out += enc(m.group(0) if m else text[i])
+        i = m.end() if m else i + 1
     return bytes(out)
 
 
-def asm_list(label: str, items: list) -> list:
-    """A table as dasm source, 16 to a line: dasm cuts long lines short."""
-    items = [str(x) for x in items]
-    lines = [f"{label}"]
-    for i in range(0, len(items), 16):
-        lines.append("        .byte " + ",".join(items[i:i + 16]))
-    return lines
-
-
 def asm_bytes(data: bytes, indent="        ") -> list:
-    lines = []
-    for i in range(0, len(data), 16):
-        lines.append(indent + ".byte " + ",".join(f"${b:02X}" for b in data[i:i + 16]))
-    return lines
+    """Bytes as dasm source, 16 to a line: dasm cuts long lines short."""
+    return [indent + ".byte " + ",".join(f"${b:02X}" for b in data[i:i + 16])
+            for i in range(0, len(data), 16)]
+
+
+def asm_list(label: str, items: list) -> list:
+    items = [str(x) for x in items]
+    return [label] + ["        .byte " + ",".join(items[i:i + 16]) for i in range(0, len(items), 16)]
+
+
+def bcd(n: int) -> int:
+    return ((n // 10) << 4) | (n % 10)
 
 
 class Texts:
-    """Every text the cartridge shows, numbered 0-255, packed into slices."""
+    """Every text a book shows, numbered 0-255."""
 
     def __init__(self):
         self.items = []         # (bytes, terminated?)
@@ -120,28 +152,24 @@ class Texts:
             raise PackError("more than 256 texts")
         return len(self.items) - 1
 
+    def rows(self, data: bytes) -> int:
+        """Rows of 24 cells, numbered one after another. Returns the first."""
+        ids = [self.add(data[i:i + WIDTH], end=False) for i in range(0, len(data), WIDTH)]
+        return ids[0]
+
     def pack(self, first_slice: int):
-        """Fill slices in order. Returns (slices as lists of asm lines, placement)."""
-        slices, place = [], {}
-        cur, used, n = [], 0, first_slice
-        for tid, (data, end) in enumerate(self.items):
-            size = len(data) + (1 if end else 0)
-            if used + size > SLICE:
-                slices.append(cur)
-                cur, used, n = [], 0, n + 1
-            cur.append(f"Tx{tid}")
-            cur += asm_bytes(data + (b"\0" if end else b""))
-            place[tid] = (n, f"Tx{tid}")
-            used += size
-        slices.append(cur)
+        """Fill slices in order. Returns (each slice's bytes, each text's (slice, address))."""
+        slices, place = [], []
+        cur, n = bytearray(), first_slice
+        for data, end in self.items:
+            blob = data + (b"\0" if end else b"")
+            if len(cur) + len(blob) > SLICE:
+                slices.append(bytes(cur))
+                cur, n = bytearray(), n + 1
+            place.append((n, 0xF000 + len(cur)))
+            cur += blob
+        slices.append(bytes(cur))
         return slices, place
-
-
-def add_screen(texts: Texts, lines: list) -> int:
-    """A whole screen as 13 rows of 24 cells, numbered one after another."""
-    data = screen(lines)
-    ids = [texts.add(data[i * WIDTH:(i + 1) * WIDTH], end=False) for i in range(ROWS)]
-    return ids[0]
 
 
 def pack_pattern(book: Book, rule) -> bytes:
@@ -172,44 +200,53 @@ def pack_pattern(book: Book, rule) -> bytes:
     return bytes(out)
 
 
-def build(book: Book, first_slice: int):
-    nw = len(book.words)
+R_COLS = ["NSET", "NCLR", "NTRUST", "NACT", "PAT", "ESET", "ECLR", "TTO", "TDEL",
+          "EACT", "END", "TEACH", "TXT", "NTXT", "GID"]
+W_COLS = ["TRUST0", "GUARD", "NAMETX", "LINETX", "GREETTX", "NGREET",
+          "NOTHTX", "NNOTH", "WARMTX", "COOLTX"]
+
+
+def prepare(book: Book) -> dict:
+    """Everything of one book that does not depend on where it goes."""
     wi = book.word_index
+    nwit = len(book.witnesses)
     texts = Texts()
-    equ, words, data = [], [], []
+    p = {"book": book, "texts": texts}
 
-    # ---------------------------------------------------------- words
-    words.append("; The book's words, as cells. Made by tools/cart.py from " + book.path.name)
-    words += asm_list("WordLo", [f"<Wd{i}" for i in range(nw)])
-    words += asm_list("WordHi", [f">Wd{i}" for i in range(nw)])
-    words += asm_list("WordLen", [len(enc(w)) for w in book.words])
-    refl = []
-    for w in book.words:
-        r = book.reflect.get(w, w)
-        refl.append(wi(r) if r in book.words else wi(w))
-    words += asm_list("Reflect", refl)
-    for i, w in enumerate(book.words):
-        words.append(f"Wd{i}     .byte " + ",".join(f"${b:02X}" for b in enc(w)))
-    words.append('EchoTpl .byte $90,0')
-    for name, text in (("NewTpl1", "NEW WORD: "), ("NewTplN", "NEW WORDS: ")):
-        words.append(f"{name} .byte " + ",".join(f"${b:02X}" for b in enc(text)) + ",$A0,0")
+    # the texts every book has, first and in this order
+    fixed = {}
+    fixed["RULE"] = texts.add(row(RULE_LINE), end=False)
+    fixed["FIRE"] = texts.add(row("----- FIRE: READ ON -----"[:WIDTH]), end=False)
+    fixed["WHO"] = texts.add(row("FIRE: TALK TO THEM"), end=False)
+    fixed["PLACE"] = texts.add(row(f"{book.place}, {book.year}"), end=False)
+    lines = []
+    for w in book.witnesses.values():
+        line = enc(w.line)
+        if len(line) > WIDTH - 1:
+            raise PackError(f"{w.id}: its line on the list is wider than {WIDTH - 1}")
+        lines.append((b" " + line).ljust(WIDTH))
+    lines += [b" " * WIDTH, row(" BACK TO THE SHELF")]      # a gap, then the way out
+    fixed["LINE0"] = texts.rows(b"".join(lines))
+    fixed["SHELF"] = fixed["LINE0"] + nwit + 1
+    op = [book.title, f"{book.place}, {book.year}", ""]
+    for para in book.opening:
+        op += wrap(para) + [""]
+    op += [book.acts[0]]
+    op += [""] * (ROWS - 1 - len(op)) + ["PRESS FIRE"]
+    fixed["OPEN"] = texts.rows(screen(op))
+    p["fixed"] = fixed
 
-    # ---------------------------------------------------------- witnesses
-    wids = list(book.witnesses)
-    rmax = max(len(w.rules) for w in book.witnesses.values())
+    # the witnesses' rules
     flagnames = sorted(book.flags_set | book.flags_used)
     if len(flagnames) > 8:
-        raise PackError("more than 8 flags")
+        raise PackError(f"{book.id}: more than 8 flags")
     fbit = {f: 1 << i for i, f in enumerate(flagnames)}
+    p["flags"] = fbit
     ending_ids = list(book.endings)
-
-    per = []
-    gid = 0
-    for wid in wids:
-        w = book.witnesses[wid]
-        rank = [0xFF] * nw
-        first = [0] * nw
-        klist = bytearray()
+    per, gid = [], 0
+    for wid, w in book.witnesses.items():
+        nw = len(book.words)
+        rank, first, klist = [0xFF] * nw, [0] * nw, bytearray()
         for k, rules in w.keyrules.items():
             if not 0 <= w.keyrank[k] <= 7:
                 raise PackError(f"{wid}: {k}'s rank is not 0 to 7")
@@ -217,9 +254,7 @@ def build(book: Book, first_slice: int):
             first[wi(k)] = len(klist)
             klist += bytes(r.index for r in rules) + b"\xFF"
         bits = [(1 if x in w.calm else 0) | (2 if x in w.hard else 0) for x in book.words]
-        cols = {k: [0] * rmax for k in
-                ["NSET", "NCLR", "NTRUST", "NACT", "PAT", "ESET", "ECLR", "TTO", "TDEL",
-                 "EACT", "END", "TEACH", "TXT", "NTXT", "GID"]}
+        cols = {k: [0] * len(w.rules) for k in R_COLS}
         pool, tpool = bytearray(), bytearray(b"\xFF")
         for r in w.rules:
             i = r.index
@@ -252,187 +287,245 @@ def build(book: Book, first_slice: int):
             cols["NTXT"][i] = len(ids)
             cols["GID"][i] = gid
             gid += 1
-        per.append((w, rank, first, bits, cols, klist, pool, tpool))
+        per.append({"rank": rank, "first": first, "bits": bits, "cols": cols,
+                    "K_LIST": bytes(klist), "P_POOL": bytes(pool), "T_POOL": bytes(tpool)})
+    if gid > 128:
+        raise PackError(f"{book.id}: {gid} rules; the counters have room for 128")
+    p["per"], p["nrules"] = per, gid
 
-    klmax = max(len(p[5]) for p in per)
-    pmax = max(len(p[6]) for p in per)
-    tmax = max(len(p[7]) for p in per)
-    for name, size in (("K_LIST", klmax), ("P_POOL", pmax), ("T_POOL", tmax)):
-        if size > 256:
-            raise PackError(f"{name} is {size} bytes for one witness, more than 256")
-
-    # the witness slices' shared layout
-    addr = 0xF000
-    layout = []
-    for name, size in [("K_RANK", nw), ("K_FIRST", nw), ("K_BITS", nw)] + \
-            [("R_" + k, rmax) for k in per[0][4]] + \
-            [("K_LIST", klmax), ("P_POOL", pmax), ("T_POOL", tmax)]:
-        layout.append((name, addr, size))
-        addr += size
-    if addr > 0xF800:
-        raise PackError(f"a witness's rules take {addr - 0xF000} bytes, more than a slice")
-
-    # ---------------------------------------------------------- witness texts
-    winfo = {k: [] for k in ["TRUST0", "GUARD", "NAMETX", "LINETX", "GREETTX", "NGREET",
-                             "NOTHTX", "NNOTH", "WARMTX", "COOLTX"]}
-    line_ids = []                   # the list of who to talk to: one row each, together
-    for w in book.witnesses.values():
-        line = enc(w.line)
-        if len(line) > WIDTH - 1:
-            raise PackError(f"{w.id}: its line on the list is wider than {WIDTH - 1}")
-        line_ids.append(texts.add((b" " + line).ljust(WIDTH), end=False))
-    for w in book.witnesses.values():
+    # the witnesses' other texts
+    winfo = {k: [] for k in W_COLS}
+    for n, w in enumerate(book.witnesses.values()):
         g = [texts.add(enc(s)) for s in w.greet]
         nth = [texts.add(enc(s)) for s in w.nothing]
         winfo["TRUST0"].append(w.trust)
         winfo["GUARD"].append(w.guard)
         winfo["NAMETX"].append(texts.add(row(w.name), end=False))
-        winfo["LINETX"].append(line_ids[len(winfo["LINETX"])])
+        winfo["LINETX"].append(fixed["LINE0"] + n)
         winfo["GREETTX"].append(g[0])
         winfo["NGREET"].append(len(g))
         winfo["NOTHTX"].append(nth[0])
         winfo["NNOTH"].append(len(nth))
         winfo["WARMTX"].append(texts.add(enc(f"({w.warmer})")) if w.warmer else 0)
         winfo["COOLTX"].append(texts.add(enc(f"({w.cooler})")) if w.cooler else 0)
-        for k in ("WARMTX", "COOLTX"):
-            if winfo[k][-1] == 0 and (w.warmer if k == "WARMTX" else w.cooler):
-                raise PackError("text 0 cannot be a mood line")
+    p["winfo"] = winfo
 
-    acts = [texts.add(enc(a)) for a in book.acts]
-    actrows = [texts.add(row(a), end=False) for a in book.acts]
-    place = texts.add(row(f"{book.place}, {book.year}"), end=False)
-
-    # the opening, as a whole screen
-    op = [book.title, f"{book.place}, {book.year}", ""]
-    for para in book.opening:
-        op += wrap(para) + [""]
-    op += [book.acts[0]]
-    op += [""] * (ROWS - 1 - len(op)) + ["PRESS FIRE"]
-    opening = add_screen(texts, op)
-
-    endings = []
+    p["acts"] = [texts.add(enc(a)) for a in book.acts]
+    p["actrows"] = [texts.add(row(a), end=False) for a in book.acts]
+    if len(book.endings) > MAX_ENDINGS:
+        raise PackError(f"{book.id}: more than {MAX_ENDINGS} endings")
+    p["endings"] = []
     for e in book.endings.values():
-        lines = [RULE_LINE, e.title, RULE_LINE] + wrap(e.text) + [RULE_LINE]
-        lines += [""] * (ROWS - 1 - len(lines)) + ["RESET: READ AGAIN"]
-        endings.append(add_screen(texts, lines))
+        el = [RULE_LINE, e.title, RULE_LINE] + wrap(e.text) + [RULE_LINE]
+        el += [""] * (ROWS - 1 - len(el)) + ["FIRE: BACK TO THE SHELF"]
+        p["endings"].append(texts.rows(screen(el)))
 
-    # ---------------------------------------------------------- groups
+    # the groups
     gnames = list(book.groups) + ["TALK"]
     grow = " ".join(gnames)
     if len(enc(grow)) + 2 > WIDTH:
         raise PackError(f"the group names take more than a line: {grow}")
-    gstart, gpos, glist = [], [], []
-    col = 0
+    gstart, gpos, glist, col = [], [], [], 0
     for g in gnames:
         gpos.append(col)
         col += len(enc(g)) + 1
     for g in book.groups:
         gstart.append(len(glist))
         glist += [wi(x) for x in book.groups[g]]
-    talk = [texts.add(enc(t).ljust(11), end=False) for t in TALK]
-    rule_row = texts.add(row(RULE_LINE), end=False)
-    fire_row = texts.add(row("----- FIRE: READ ON -----"[:WIDTH]), end=False)
-    who_row = texts.add(row("FIRE: TALK TO THEM"), end=False)
+    p["groups"] = (gstart + [len(glist)], gpos + [col], glist, row(" " + grow))
+    p["talk"] = [texts.add(enc(t).ljust(11), end=False) for t in TALK]
+    return p
 
-    # ---------------------------------------------------------- the book slice
-    data.append("BkTop")
-    for k, v in winfo.items():
-        data += asm_list(f"W_{k}", v)
-    data += asm_list("ActTx", acts)
-    data += asm_list("ActRow", actrows)
-    data += asm_list("EndScr", endings)
-    data += asm_list("TalkTx", talk)
-    data += asm_list("GrStart", gstart + [len(glist)])
-    data += asm_list("GrPos", gpos + [col])
-    data += asm_list("GrWords", glist)
-    data.append("GrRow")
-    data += asm_bytes(row(" " + grow))
-    data.append(f"StartHeld")
-    held = [0] * ((nw + 7) // 8)
-    for x in book.start:
-        held[wi(x) >> 3] |= 1 << (wi(x) & 7)
-    data += asm_bytes(bytes(held))
 
-    # ---------------------------------------------------------- equates
-    equ.append("; Made by tools/cart.py from " + str(book.path) + ". Do not edit.")
-    equ.append(f"NWORDS  = {nw}")
-    equ.append(f"HELDLEN = {len(held)}")
-    equ.append(f"NWIT    = {len(wids)}")
-    equ.append(f"NACTS   = {len(book.acts)}")
-    equ.append(f"NGROUPS = {len(book.groups)}")
-    equ.append(f"GR_TALK = {len(book.groups)}")
-    equ.append(f"NRULES  = {gid}")
-    equ.append(f"RMAX    = {rmax}")
-    equ.append(f"TX_OPEN = {opening}")
-    equ.append(f"TX_PLACE = {place}")
-    equ.append(f"TX_RULE = {rule_row}")
-    equ.append(f"TX_FIRE = {fire_row}")
-    equ.append(f"TX_WHO  = {who_row}")
-    equ.append(f"TX_LINE0 = {line_ids[0]}")
-    for name, a, size in layout:
-        equ.append(f"{name:8s}= ${a:04X}             ; {size} bytes")
-    for f, b in fbit.items():
-        equ.append(f"; flag {f} = ${b:02X}")
+def build(books: list, first_slice: int):
+    preps = [prepare(b) for b in books]
+    first = preps[0]
+    for p in preps[1:]:
+        for what, a, b in (("witnesses", len(first["book"].witnesses), len(p["book"].witnesses)),
+                           ("acts", len(first["book"].acts), len(p["book"].acts)),
+                           ("groups", len(first["book"].groups), len(p["book"].groups))):
+            if a != b:
+                raise PackError(f"every book needs the same number of {what}: {p['book'].id} has {b}, not {a}")
+        if p["fixed"] != first["fixed"]:
+            raise PackError(f"{p['book'].id}: its fixed texts are numbered differently")
+    nwit = len(first["book"].witnesses)
+    nacts = len(first["book"].acts)
+    ngroups = len(first["book"].groups)
+    nw = max(len(p["book"].words) for p in preps)
+    heldlen = (nw + 7) // 8
+    nt = max(len(p["texts"].items) for p in preps)
+    rmax = max(len(w["cols"]["TXT"]) for p in preps for w in p["per"])
+    sizes = {k: max(len(w[k]) for p in preps for w in p["per"]) for k in ("K_LIST", "P_POOL", "T_POOL")}
+    for k, v in sizes.items():
+        if v > 256:
+            raise PackError(f"{k} is {v} bytes for one witness, more than 256")
 
-    # ---------------------------------------------------------- slices
-    out = []
-    n = first_slice
-    out.append(f"SL_BOOK = {n}")
-    out.append(f"        org {n} * $800")
-    out.append("        rorg $F000")
-    out += data
-    book_slice = n
-    n += 1
-    wslices = []
-    for wid, (w, rank, first, bits, cols, klist, pool, tpool) in zip(wids, per):
-        wslices.append(n)
-        out.append(f"; {w.name}")
-        out.append(f"        org {n} * $800")
+    # the witness slice's layout, the same for all
+    wlayout, addr = [], 0xF000
+    for name, size in [("K_RANK", nw), ("K_FIRST", nw), ("K_BITS", nw)] + \
+            [("R_" + k, rmax) for k in R_COLS] + [(k, v) for k, v in sizes.items()]:
+        wlayout.append((name, addr, size))
+        addr += size
+    if addr > 0xF800:
+        raise PackError(f"a witness's rules take {addr - 0xF000} bytes, more than a slice")
+
+    # the book slice's layout, the same for all
+    news = {"NewTpl1": enc("NEW WORD: ") + b"\xA0\x00", "NewTplN": enc("NEW WORDS: ") + b"\xA0\x00"}
+    blayout, addr = [], 0xF000
+    for name, size in [("TxtSl", nt), ("TxtLo", nt), ("TxtHi", nt)] + \
+            [("W_" + k, nwit) for k in W_COLS] + \
+            [("ActTx", nacts), ("ActRow", nacts), ("EndScr", MAX_ENDINGS), ("TalkTx", len(TALK)),
+             ("GrStart", ngroups + 1), ("GrPos", ngroups + 2), ("GrRow", WIDTH),
+             ("StartHeld", heldlen), ("GrWords", nw), ("WordLo", nw), ("WordHi", nw),
+             ("WordLen", nw), ("Reflect", nw), ("EchoTpl", 2)] + \
+            [(k, len(v)) for k, v in news.items()]:
+        blayout.append((name, addr, size))
+        addr += size
+    words_at = addr
+
+    out, lib, n = [], [], first_slice
+    info = []
+    for p in preps:
+        book, texts = p["book"], p["texts"]
+        wi = book.word_index
+        book_slice = n
+        tslices, tplace = texts.pack(book_slice + 1 + nwit)
+
+        # the words, after the tables
+        cells_ = bytearray()
+        wlo, whi, wlen = [], [], []
+        for w in book.words:
+            a = words_at + len(cells_)
+            wlo.append(a & 0xFF)
+            whi.append(a >> 8)
+            e = enc(w)
+            wlen.append(len(e))
+            cells_ += e
+        if words_at + len(cells_) > 0xF800:
+            raise PackError(f"{book.id}: its book slice is {words_at + len(cells_) - 0xF000} bytes")
+        for w in book.words:
+            if len(enc(w)) > MAX_WORD:
+                raise PackError(f"{book.id}: {w} is wider than {MAX_WORD} cells; the engine's "
+                                f"UFill is timed for {MAX_WORD} (src/engine.inc, UnitNeed)")
+        refl = []
+        for w in book.words:
+            r = book.reflect.get(w, w)
+            refl.append(wi(r) if r in book.words else wi(w))
+        held = [0] * heldlen
+        for x in book.start:
+            held[wi(x) >> 3] |= 1 << (wi(x) & 7)
+        gstart, gpos, glist, grow = p["groups"]
+        blobs = {
+            "TxtSl": bytes(s for s, _ in tplace), "TxtLo": bytes(a & 0xFF for _, a in tplace),
+            "TxtHi": bytes(a >> 8 for _, a in tplace),
+            "ActTx": bytes(p["acts"]), "ActRow": bytes(p["actrows"]), "EndScr": bytes(p["endings"]),
+            "TalkTx": bytes(p["talk"]), "GrStart": bytes(gstart), "GrPos": bytes(gpos), "GrRow": grow,
+            "StartHeld": bytes(held), "GrWords": bytes(glist), "WordLo": bytes(wlo),
+            "WordHi": bytes(whi), "WordLen": bytes(wlen), "Reflect": bytes(refl),
+            "EchoTpl": b"\x90\x00", **news,
+        }
+        for k, v in p["winfo"].items():
+            blobs["W_" + k] = bytes(v)
+        out.append(f"; {book.title}: the book")
+        out.append(f"        org {book_slice} * $800")
         out.append("        rorg $F000")
-        blobs = {"K_RANK": bytes(rank), "K_FIRST": bytes(first), "K_BITS": bytes(bits),
-                 "K_LIST": bytes(klist), "P_POOL": bytes(pool), "T_POOL": bytes(tpool)}
-        for k, v in cols.items():
-            blobs["R_" + k] = bytes(v)
-        for name, a, size in layout:
+        for name, a, size in blayout:
             b = blobs[name]
+            if len(b) > size:
+                raise PackError(f"{book.id}: {name} is {len(b)} bytes, its place {size}")
             out.append(f"        ; {name}")
             out += asm_bytes(b.ljust(size, b"\xFF"))
+        out.append("        ; the words")
+        out += asm_bytes(bytes(cells_))
         n += 1
-    tslices, tplace = texts.pack(n)
-    for lines in tslices:
-        out.append(f"        org {n} * $800")
-        out.append("        rorg $F000")
-        out += lines
-        n += 1
-    # the text table goes back in the book slice: emitted as equates-free data there
-    n_t = len(texts.items)
-    tab = (asm_list("TxtSl", [tplace[i][0] for i in range(n_t)])
-           + asm_list("TxtLo", [f"<{tplace[i][1]}" for i in range(n_t)])
-           + asm_list("TxtHi", [f">{tplace[i][1]}" for i in range(n_t)]))
-    out[3:3] = tab
-    equ.append(f"SL_WIT0 = {wslices[0]}")
-    equ.append(f"SL_END  = {n}            ; the first slice after the book")
-    return equ, words, out, {"texts": len(texts.items), "slices": n - first_slice,
-                             "rmax": rmax, "flags": fbit, "book_slice": book_slice}
+
+        for wid, w in zip(book.witnesses, p["per"]):
+            out.append(f"; {book.title}: {wid}")
+            out.append(f"        org {n} * $800")
+            out.append("        rorg $F000")
+            blobs = {"K_RANK": bytes(w["rank"]), "K_FIRST": bytes(w["first"]),
+                     "K_BITS": bytes(w["bits"]), "K_LIST": w["K_LIST"],
+                     "P_POOL": w["P_POOL"], "T_POOL": w["T_POOL"]}
+            for k, v in w["cols"].items():
+                blobs["R_" + k] = bytes(v)
+            for name, a, size in wlayout:
+                out.append(f"        ; {name}")
+                out += asm_bytes(blobs[name].ljust(size, b"\xFF"))
+            n += 1
+        for data in tslices:
+            out.append(f"; {book.title}: texts")
+            out.append(f"        org {n} * $800")
+            out.append("        rorg $F000")
+            out += asm_bytes(data)
+            n += 1
+        info.append({"id": book.id, "slice": book_slice, "slices": n - book_slice,
+                     "texts": len(texts.items), "rules": p["nrules"], "flags": p["flags"]})
+
+    # ---------------------------------------------------------- the shelf
+    years = [b.year for b in books]
+    if years != art.SHELF_YEARS[:len(books)]:
+        raise PackError(f"the books' years {years} are not the shelf's {art.SHELF_YEARS}")
+    items = [(b.title, f"{b.place}, {b.year}", "FIRE: OPEN THE BOOK") for b in books]
+    items += MORE_ITEMS[len(books) + len(MORE_ITEMS) - len(art.ITEM_CELLS):]
+    if len(items) != len(art.ITEM_CELLS):
+        raise PackError("the shelf's items and its pictures disagree")
+    lib.append("; Made by tools/cart.py. Do not edit.")
+    lib.append(f"NBOOKS  = {len(books)}")
+    lib += asm_list("BookSl", [i["slice"] for i in info])
+    lib += asm_list("BookCol", [f"${b.colour:02X}" for b in books])
+    lib += asm_list("BookYrLo", [f"${bcd(b.year % 100):02X}" for b in books])
+    lib += asm_list("BookYrHi", [f"${bcd(b.year // 100):02X}" for b in books])
+    rem = [abs(LIB_YEAR - b.year) * SPIN_ROWS for b in books]
+    if not all(r < 65536 for r in rem):
+        raise PackError("a book's year is too far from the librarian's to spin")
+    lib += asm_list("BookRemLo", [r & 0xFF for r in rem])
+    lib += asm_list("BookRemHi", [r >> 8 for r in rem])
+    lib += asm_list("BookFwd", [int(b.year > LIB_YEAR) for b in books])   # the spin rolls forward
+    lib.append(f"LIB_YRLO = ${bcd(LIB_YEAR % 100):02X}")
+    lib.append(f"LIB_YRHI = ${bcd(LIB_YEAR // 100):02X}")
+    lib.append("HeadTx")
+    lib += asm_bytes(centred(SHELF_HEAD))
+    lib.append("ItemTx                          ; three rows an item")
+    for it in items:
+        lib += asm_bytes(b"".join(centred(t) for t in it))
+
+    # ---------------------------------------------------------- equates
+    equ = ["; Made by tools/cart.py from " + ", ".join(str(b.path.parent) for b in books) + ". Do not edit."]
+    for k, v in (("NWORDS", nw), ("HELDLEN", heldlen), ("NWIT", nwit), ("NACTS", nacts),
+                 ("NGROUPS", ngroups), ("GR_TALK", ngroups), ("RMAX", rmax), ("NTEXTS", nt)):
+        equ.append(f"{k:8s}= {v}")
+    for k, v in first["fixed"].items():
+        equ.append(f"TX_{k:5s} = {v}")
+    for name, a, size in blayout + wlayout:
+        equ.append(f"{name:9s}= ${a:04X}             ; {size} bytes")
+    equ.append(f"FIRST_BOOK_SL = {first_slice}")
+    equ.append(f"SL_END  = {n}            ; the first slice after the books")
+    for i in info:
+        equ.append(f"; {i['id']}: slices {i['slice']}-{i['slice'] + i['slices'] - 1}, "
+                   f"{i['texts']} texts, {i['rules']} rules")
+        for f, b in i["flags"].items():
+            equ.append(f";   flag {f} = ${b:02X}")
+    return equ, out, lib, info
 
 
 def main(argv):
-    if len(argv) != 4:
+    if len(argv) < 4:
         print(__doc__.strip())
         return 2
-    book = load_book(argv[1])
-    out = Path(argv[2])
+    books = [load_book(p) for p in argv[3:]]
+    out = Path(argv[1])
     out.mkdir(parents=True, exist_ok=True)
     try:
-        equ, words, slices, info = build(book, int(argv[3]))
+        equ, slices, lib, info = build(books, int(argv[2]))
     except PackError as e:
         print(f"cart.py: {e}")
         return 1
     (out / "book_equ.inc").write_text("\n".join(equ) + "\n")
-    (out / "book_words.inc").write_text("\n".join(words) + "\n")
     (out / "book_slices.inc").write_text("\n".join(slices) + "\n")
-    print(f"cart.py: {book.title}: {info['texts']} texts, {info['slices']} slices, "
-          f"{info['rmax']} rules at most a witness")
+    (out / "lib_books.inc").write_text("\n".join(lib) + "\n")
+    for b, i in zip(books, info):
+        print(f"cart.py: {b.title}: slices {i['slice']}-{i['slice'] + i['slices'] - 1}, "
+              f"{i['texts']} texts, {i['rules']} rules")
     return 0
 
 

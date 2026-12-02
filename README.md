@@ -2,7 +2,7 @@
 
 A detective game for the Atari 2600 that you play by talking. Every witness answers the way ELIZA, the 1966 program, answered. Read [BRIEF.md](BRIEF.md) for the idea and [docs/01-spec.md](docs/01-spec.md) for the first build.
 
-The first book, *The Dark Light*, plays on a cartridge in Stella, and in a terminal on the Python model of the engine. The cartridge is held to the model letter for letter by its tests. There is no bookshelf, librarian or workings screen yet.
+Four books are on the shelf: *The Dark Light* (1871), *One Passenger Short* (1909), *The Night Operator* (1966) and *Signs of Life* (2190), which is spoken entirely in signs. They play on a cartridge in Stella, and in a terminal on the Python model of the engine. The cartridge opens on a title page, then a shelf: choose a book and its date spins from 1966 to its year, back or forward. The cartridge is held to the model letter for letter by its tests. There is no librarian or workings screen yet.
 
 ## Play on the cartridge
 
@@ -14,14 +14,14 @@ You need `dasm`, Stella and Python 3.11 or newer. `make` alone builds `build/ple
 
 | Control | What it does |
 | --- | --- |
-| Fire | Past the opening; talk to the chosen witness; add the chosen word to the sentence |
+| Fire | Past the title; open the chosen book (fire again lands the date at once); past the opening; talk to the chosen witness; add the chosen word to the sentence |
 | Hold fire for a second | Say the sentence |
-| Left and right | Change group: FOLK, ASK, THING, DO, TALK |
+| Left and right | On the shelf, choose a book. In a book, change group: FOLK, ASK, THING, DO, TALK |
 | Up and down | Choose a word, or a witness |
 | SELECT | Take back the last word |
 | TALK group | SAY IT, TAKE BACK, START AGAIN, GOODBYE (back to the list of witnesses) |
 | Fire while a reply prints | Print the rest at once |
-| RESET | The book from the start |
+| RESET | Back to the shelf. So does BACK TO THE SHELF, the last line of the list of witnesses, and fire on an ending's last page. A solved book gets a star under its spine |
 | Left difficulty switch | B (as it starts): scanlines, a terminal's look with no flicker. A: flicker, solid letters twice as tall that flicker at 30 a second. In Stella, F5 for A and F6 for B |
 
 ## Play in the browser
@@ -40,7 +40,12 @@ The paintings are still to come: `art/README.md` has the prompts.
 
 ```
 python3 tools/play.py books/dark-light
+python3 tools/play.py books/one-passenger-short
+python3 tools/play.py books/night-operator
+python3 tools/play.py books/signs-of-life
 ```
+
+In *Signs of Life* every witness speaks in signs, which a terminal shows as emoji. Type a sign by its name (`flake` or `:flake:`) or paste the emoji.
 
 Choose a witness by number, then type sentences. Words you do not hold are passed over. In a conversation, `/words` lists the words you hold, `/why` shows what the engine did with each sentence, and `/bye` goes back to the list. `--slow` prints at teletype speed.
 
@@ -48,22 +53,26 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 
 | Command | What it does |
 | --- | --- |
-| `python3 tools/book.py books/dark-light` | Checks the book: words, font, line lengths, flags, endings |
+| `python3 tools/book.py books/dark-light` | Checks a book: words, font, line lengths, flags, endings |
 | `python3 tools/solve.py books/dark-light` | Walks every state: can each ending be reached, can anyone get stuck, does every rule fire |
 | `python3 tools/solve.py books/dark-light --path report` | The shortest play to one ending, as a script |
 | `python3 tools/play.py books/dark-light --script books/dark-light/walkthrough.txt --expect nell` | Plays a written script |
 | `python3 -m unittest tests/test_engine.py` | All of the above as tests, about 15 seconds |
-| `make test` | Those, and the cartridge played in the lab kit's 6507 against the model: the walkthrough (in both pictures), every ending, 100 random sentences and the joystick. About 2 minutes |
+| `make test` | Those, and the cartridge played in the lab kit's 6507 against the model: every book's walkthrough (the first in both pictures), every ending of every book, random sentences, the joystick, and the title, shelf and date spin. About 6 minutes |
 
 ## Files
 
 | Path | What |
 | --- | --- |
 | `books/dark-light/book.toml` | The first book: words, witnesses, scripts, endings. Spoilers |
+| `books/one-passenger-short/book.toml` | The second book. Spoilers |
+| `books/night-operator/book.toml` | The third book. Spoilers |
+| `books/signs-of-life/book.toml` | The fourth book, in signs. Spoilers |
 | `tools/engine.py` | The engine as a Python model. The cartridge is held to it letter for letter |
 | `tools/book.py`, `tools/solve.py`, `tools/play.py` | Checker, solver, desktop player |
-| `tools/cart.py` | Packs a book into the cartridge's data slices |
-| `src/` | The cartridge: `game.inc` the screens, `engine.inc` the engine, `compose.inc` the rows it builds, `cart_fixed.inc` its routines in the fixed slice |
+| `tools/cart.py` | Packs the books into the cartridge's data slices, every book to the same layout |
+| `tools/art.py` | Draws the title, the shelf and the spin's digits from the font, for the cartridge. `--png DIR` writes them out to look at |
+| `src/` | The cartridge: `game.inc` the screens, `lib.inc` the title, shelf and date spin, `engine.inc` the engine, `compose.inc` the rows it builds, `cart_fixed.inc` its routines in the fixed slice |
 | `kit/` | The lab kit, copied in. Do not edit it here |
 | `tests/` | The model's tests, and `test_cart.py`, the cartridge against the model |
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |
