@@ -204,6 +204,10 @@ For now, the terminal version shows the workings at any time: type `/why` after 
 
 Two sources disagree. The ELIZA history project, run by Jeff Shrager, says Weizenbaum's estate released the code and script under CC0, which gives up all rights. MIT's library record for the files is reported to say an MIT licence. Both allow use with credit, but read the licence file in MIT's copy before copying any of the script's wording into the librarian. Until then, treat the librarian as new writing in the 1966 style.
 
+## How this was made
+
+Michael Borck had the idea and set the direction. The engine, the books, the cartridge, the tests and this manual were written with generative AI under his direction.
+
 ## Sources
 
 - Weizenbaum, J. (1966). ELIZA: a computer program for the study of natural language communication between man and machine. *Communications of the ACM* 9(1), 36 to 45.

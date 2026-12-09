@@ -80,3 +80,7 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |
 | `index.html`, `play/`, `assets/`, `downloads/` | The landing page, its player, its screenshots and the cartridge it plays |
 | `art/` | The prompts for the paintings |
+
+## How this is made
+
+Michael Borck had the idea and set the direction. The engine, the books, the cartridge, the tests and the documents were written with generative AI under his direction.
