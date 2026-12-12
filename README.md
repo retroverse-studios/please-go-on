@@ -83,4 +83,4 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 
 ## How this is made
 
-Michael Borck had the idea and set the direction. The engine, the books, the cartridge, the tests and the documents were written with generative AI under his direction.
+Michael Borck had the idea and set the direction. The engine, the books, the cartridge, the tests and the documents were written with generative AI under his direction. [`AI-USE.md`](AI-USE.md) has the full account.

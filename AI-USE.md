@@ -1,0 +1,43 @@
+# How AI was used to make PLEASE GO ON
+
+Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the game is built.
+
+## What generative AI models did
+
+- Wrote the brief, the spec, the list of decisions and the manual draft, in [`BRIEF.md`](BRIEF.md) and [`docs/`](docs/).
+- Wrote the engine as a Python model (`tools/engine.py`), and the book checker, the solver and the terminal player beside it.
+- Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
+- Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound.
+- Drew the title, the shelf and the date spin's digits from the cartridge's font, with `tools/art.py`, and the sixteen signs of *Signs of Life*.
+- Wrote the tests, the README and the landing page ([`index.html`](index.html)), and the tool that lays out the poster, the box and the cartridge label.
+- Made the box painting. It came from a generative image model run on my own machine, and the cartridge's real title screen was then put on the monitor in the painting. [`art/README.md`](art/README.md) has the prompts and says what the model did not paint.
+
+The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit), another of my projects. It was also made with generative AI models.
+
+## What I did
+
+I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel. This repo does not say that I have reviewed the code or the books, and this page does not claim it. I am a long-time watcher of the scene, not a 2600 expert.
+
+## What AI did not make
+
+- The idea of ELIZA is Joseph Weizenbaum's, from his paper of 1966: keywords with ranks, patterns with gaps, I swapped for YOU, replies taken in turn, and PLEASE GO ON when nothing matches. The engine here is new code based on the paper's description, not on Weizenbaum's code.
+- The suspicious kind of witness is after PARRY, by Kenneth Colby, 1972. No PARRY code or text is used.
+- *The Night Operator*'s plot was inspired by Weizenbaum's account of his secretary and ELIZA in *Computer Power and Human Reason*.
+- The [dasm](https://dasm-assembler.github.io/) assembler, the [Stella](https://stella-emu.github.io/) emulator and Python were written by people.
+- The browser player in [`play/`](play/) is Stellerator 1.1.2, from the 6502.ts project by Christian Speckner and contributors. See [`play/LICENSE-stellerator.md`](play/LICENSE-stellerator.md).
+
+The manual ([`docs/manual.md`](docs/manual.md)) has the full table of where each part came from.
+
+## How the work is checked
+
+- `tools/book.py` checks each book: words, font, line lengths, flags and endings.
+- `tools/solve.py` walks every state of a book to see that each ending can be reached, that nobody can get stuck and that every rule fires.
+- Each book has a written walkthrough that is played as a script.
+- `tests/test_engine.py` runs those checks as 42 tests.
+- `tests/test_cart.py` has 13 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.
+- `kit/tools/check_page.py` checks in headless Chrome that the browser player starts the cartridge.
+- Some facts in the manual's history of ELIZA are marked to be checked again. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/please-go-on/issues).
+
+## The project history
+
+Every commit so far carries a co-author line that names the model which helped. Treat the whole of PLEASE GO ON as made with AI help.
