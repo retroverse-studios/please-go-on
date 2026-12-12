@@ -16,7 +16,7 @@ The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://g
 
 ## What I did
 
-I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel. This repo does not say that I have reviewed the code or the books, and this page does not claim it. I am a long-time watcher of the scene, not a 2600 expert.
+I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel. I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
 
 ## What AI did not make
 
@@ -30,13 +30,14 @@ The manual ([`docs/manual.md`](docs/manual.md)) has the full table of where each
 
 ## How the work is checked
 
+- I have played PLEASE GO ON in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, at each stage as it was built. I also have an UnoCart and a Wi-Fi cartridge, and will test on those next.
 - `tools/book.py` checks each book: words, font, line lengths, flags and endings.
 - `tools/solve.py` walks every state of a book to see that each ending can be reached, that nobody can get stuck and that every rule fires.
 - Each book has a written walkthrough that is played as a script.
 - `tests/test_engine.py` runs those checks as 42 tests.
 - `tests/test_cart.py` has 13 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.
 - `kit/tools/check_page.py` checks in headless Chrome that the browser player starts the cartridge.
-- Some facts in the manual's history of ELIZA are marked to be checked again. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/please-go-on/issues).
+- Some facts in the manual's history of ELIZA are marked to be checked again. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/please-go-on/issues) or send a pull request.
 
 ## The project history
 
