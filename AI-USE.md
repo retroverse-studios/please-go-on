@@ -18,6 +18,10 @@ The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://g
 
 I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel. I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
 
+## The song
+
+*Only One Word*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the manual and the openings of its four books, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 - The idea of ELIZA is Joseph Weizenbaum's, from his paper of 1966: keywords with ranks, patterns with gaps, I swapped for YOU, replies taken in turn, and PLEASE GO ON when nothing matches. The engine here is new code based on the paper's description, not on Weizenbaum's code.
