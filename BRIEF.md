@@ -147,7 +147,7 @@ The inputs, the ports they use and the order to build them in are in `docs/input
 
 The engine is new code. The ideas are Weizenbaum's and get credit by name, and the suspicious talker is credited to Kenneth Colby's PARRY. Every book and witness is new writing.
 
-The librarian could use Weizenbaum's 1966 DOCTOR script. Its code and script were found in his papers in 2021 and released with his estate's permission. Two sources disagree on the licence: the ELIZA history project says CC0, and MIT's library record is reported to say an MIT licence. Read the licence file in MIT's copy before copying any of the script's wording. Until then the librarian is new writing in the 1966 style.
+The librarian could use Weizenbaum's 1966 DOCTOR script. Its code and script were found in his papers in 2021 and released with his estate's permission. The licences allow it: the ELIZA history project's copy is CC0, and MIT Libraries' copy is under the MIT License, which asks us to keep its notice. `docs/decisions.md`, C, says how to use the wording. Until that choice is made, the librarian is new writing in the 1966 style.
 
 The history and a table of whose work each part is go in `docs/manual.md`.
 
@@ -174,7 +174,7 @@ Two checks at build time, for every book:
 
 1. ~~Which book first?~~ The Dark Light, settled 2026-12-01.
 2. ~~How many endings?~~ Three for the first book, as a default in `docs/01-spec.md`.
-3. The librarian: Weizenbaum's 1966 wording, if the licence allows, or new writing in its style?
+3. The librarian: Weizenbaum's 1966 wording, which the licences allow, or new writing in its style?
 4. ~~How is a sentence built?~~ Any words in any order, up to 8, as a default in `docs/01-spec.md`.
 5. How long is a book? Twenty to forty minutes would suit a sitting without a SaveKey.
 6. Saving. A SaveKey or AtariVox could mark solved books and keep a book half done. Without one, nothing is kept.

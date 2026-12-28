@@ -236,7 +236,7 @@ Then it is ordinary DOCTOR from there, turning what you say back into questions,
 
 **After a book.** Coming back to the shelf after an ending, the librarian's first line asks about it: HOW DID THINGS END AT GANNET ROCK? Its memory can hold one gap from a book's conversation, so it may bring back something a witness said: EARLIER SOMEONE SAID THE OIL WAS FILLED.
 
-**Its words.** New writing in the style of Weizenbaum's DOCTOR until the licence question is settled (`decisions.md`, C).
+**Its words.** New writing in the style of Weizenbaum's DOCTOR, unless decision C chooses his 1966 wording, which the licences allow (`decisions.md`, C).
 
 **Left alone** on the shelf for a minute, it talks to Abel Rusk, who thinks it is 1853. Later, not in the first build.
 
