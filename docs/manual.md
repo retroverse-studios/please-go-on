@@ -46,6 +46,8 @@ Push right, and the cartridge draws a square code. Point a phone's camera at it,
 
 Look at your report before you go back to the shelf. The cartridge keeps only the case you have just closed.
 
+The book [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html) follows eight simulated cases, question by question, and shows which habits help. It gives all four books away.
+
 ### Controls
 
 | Control | What it does |

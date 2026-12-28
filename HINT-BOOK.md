@@ -8,6 +8,8 @@ This book gives the four cases away, a little at a time. Every question has thre
 
 Open one, then go back and try it. The [manual](docs/manual.md) explains the controls and the kinds of witness. This book expects you to know them.
 
+When you have closed a case, [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html) shows how eight of them went, question by question, and which habits help. It gives all four books away.
+
 **Contents**
 
 - [Tips for any case](#tips-for-any-case) (no spoilers)

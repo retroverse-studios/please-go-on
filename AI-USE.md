@@ -6,6 +6,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 
 - Wrote the brief, the spec, the list of decisions and the manual, in [`BRIEF.md`](BRIEF.md) and [`docs/`](docs/).
 - Wrote the hint book, [`HINT-BOOK.md`](HINT-BOOK.md), from the four books' files.
+- Wrote the study book, [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html), and the programs that played its cases and measured what it says. Its numbers are checked against the cases when the book is made.
 - Wrote the engine as a Python model (`tools/engine.py`), and the book checker, the solver and the terminal player beside it.
 - Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
 - Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound. Chose the colours in detail, from Michael Borck's outline of which things should differ.
@@ -18,7 +19,7 @@ The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://g
 
 ## What I did
 
-I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel, and putting the game in colour. I check the work by playing it. I read the hint book and approved it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
+I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel, and putting the game in colour. I check the work by playing it. I read the hint book and approved it. The study book was my idea, and I approved it for the page. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
 
 ## The song
 

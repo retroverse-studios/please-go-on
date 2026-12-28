@@ -59,6 +59,8 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 
 [`HINT-BOOK.md`](HINT-BOOK.md) has tips for any case, then hints for each book in three steps: a nudge, a clearer hint and the answer. Each is hidden until you click it. The answers give the cases away. It is also [a page of the game's site](https://please-go-on.retroverse.studio/hint-book.html), with a PDF to print.
 
+[*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html) is a book to learn from: eight simulated cases, how far each was from closed after every question, and what 5,000 more show about the habits that help. Spoilers.
+
 ## Check
 
 | Command | What it does |
@@ -90,6 +92,7 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `tests/` | The model's tests, `test_cart.py`, the cartridge against the model, `test_colours.py`, the colour of every line, and `test_report.py`, the report and its code, square for square. `run.py` runs them side by side |
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual |
 | `HINT-BOOK.md` | Hints for all four books, hidden until clicked. Spoilers |
+| `eight-cases.html`, `eight-cases.css`, `eight-cases.pdf` | The book *Eight Cases*. Made by `tools/asking.py` and `tools/eightcases.py` in the [reports](https://github.com/retroverse-studios/reports) repo; do not edit it here. Spoilers |
 | `pages/`, `style.css` | The list and the template for the pages made from markdown, and the styles they share with the landing page |
 | `index.html`, `play/`, `assets/`, `downloads/` | The landing page, its player, its screenshots and the cartridge it plays |
 | `art/` | The prompts for the paintings |

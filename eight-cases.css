@@ -1,0 +1,91 @@
+/* Please Go On's case files: a ledger for 1871, a typed statement for 1909, a teletype for 1966 and a page of signs for 2190. */
+.please-go-on { --sheet:#f6eedb; --ink:#2b2118; --soft:#6a5a47; --line:#d6c6a5; --mark:#9a4a12; --wash:#ead9b4; --body:'IM Fell English', Georgia, serif; --head:'IM Fell English', Georgia, serif; --you:'Petit Formal Script', cursive; --youink:#1d3a63; color:var(--ink); font:400 1.12rem/1.5 var(--body); }
+.please-go-on.year-1909 { --sheet:#f3efe4; --ink:#26241f; --soft:#5f5b50; --line:#cfc8b5; --mark:#3b4f96; --wash:#dcdfe8; --body:'Courier Prime', Courier, monospace; --head:'Courier Prime', Courier, monospace; --you:var(--body); --youink:var(--ink); font-size:1rem; }
+.please-go-on.year-1966 { --sheet:#f4f6ee; --ink:#20241f; --soft:#555d52; --line:#c5d3bd; --mark:#6b3f8f; --wash:#e3ecda; --body:VT323, 'Courier Prime', monospace; --head:VT323, monospace; --you:var(--body); --youink:var(--mark); font-size:1.32rem; line-height:1.25; }
+.please-go-on.year-2190 { --sheet:#eef4f8; --ink:#13232e; --soft:#4a6070; --line:#c3d5e0; --mark:#0f6a86; --wash:#d3e6ee; --body:Barlow, sans-serif; --head:'Barlow Condensed', sans-serif; --you:var(--body); --youink:var(--mark); font-size:1.05rem; }
+.please-go-on .sheet { background:var(--sheet); padding:1.6rem 2rem 1.8rem; margin:0 0 1.2rem; }
+.please-go-on h1, .please-go-on h2, .please-go-on h3 { font-family:var(--head); font-weight:400; line-height:1.12; margin:0 0 .6rem; color:inherit; text-transform:none; letter-spacing:0; }
+.please-go-on h1 { font-size:clamp(1.9rem, 6vw, 2.9rem); } .please-go-on h2 { font-size:clamp(1.5rem, 4.4vw, 2rem); } .please-go-on h3 { font-size:1.32rem; margin-top:1.3rem; }
+.please-go-on p { margin:.35rem 0; max-width:40rem; } .please-go-on .small { font-size:.92em; color:var(--soft); } .please-go-on .printed { display:none; }
+.please-go-on.year-1871 .sheet { border-left:3px double #c98f7a; }
+.please-go-on.year-1909 h2 { text-decoration:underline; text-underline-offset:.22em; text-decoration-thickness:2px; font-weight:700; } .please-go-on.year-1909 h3, .please-go-on.year-1909 h1 { font-weight:700; }
+.please-go-on.year-1966 .sheet { position:relative; padding-left:3.4rem; padding-right:3.4rem; }
+.please-go-on.year-1966 .sheet::before, .please-go-on.year-1966 .sheet::after { content:""; position:absolute; top:0; bottom:0; width:2rem; background:radial-gradient(circle at 50% 14px, var(--hole, #17130f) 0 5px, transparent 5.6px) 0 0 / 2rem 28px; }
+.please-go-on.year-1966 .sheet::before { left:0; border-right:1px dashed var(--line); } .please-go-on.year-1966 .sheet::after { right:0; border-left:1px dashed var(--line); }
+.please-go-on.year-1966 h1, .please-go-on.year-1966 h2, .please-go-on.year-1966 h3, .please-go-on.year-1966 .over, .please-go-on.year-1966 .place { text-transform:uppercase; }
+.please-go-on.year-2190 h1, .please-go-on.year-2190 h2, .please-go-on.year-2190 h3 { font-weight:700; }
+.please-go-on .sign { height:1.15em; width:1.24em; vertical-align:-.2em; margin:0 .12em; shape-rendering:crispEdges; fill:currentColor; }
+
+.please-go-on .cover { position:relative; }
+.please-go-on .place { color:var(--soft); margin:0; } .please-go-on .over { font-size:1.3em; margin:0 0 .2rem; padding-right:9.5rem; }
+.please-go-on h1 input { font:inherit; color:inherit; background:none; border:0; border-bottom:2px dashed var(--line); width:100%; padding:0 0 .1em; border-radius:0; text-overflow:ellipsis; text-transform:inherit; }
+.please-go-on h1 input::placeholder { color:var(--soft); opacity:.85; }
+.please-go-on .stamp { position:absolute; right:1.6rem; top:1.3rem; margin:0; padding:.3rem .7rem .2rem; border:4px double var(--mark); color:var(--mark); font:700 1.35rem/1.1 'Barlow Condensed', sans-serif; letter-spacing:.06em; text-transform:uppercase; transform:rotate(-7deg); }
+.please-go-on.year-1966 .stamp { right:2.9rem; } .please-go-on .cover h2 { margin-top:1.4rem; } .please-go-on .told { font-style:normal; color:var(--soft); }
+.please-go-on .nums { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1rem; margin:1.4rem 0 0; border-top:1px solid var(--line); padding-top:1rem; }
+.please-go-on .nums div { display:flex; flex-direction:column; } .please-go-on dd { margin:0; } .please-go-on .nums dd { font:400 clamp(2rem, 7vw, 3rem)/1 var(--head); } .please-go-on .nums dt { color:var(--soft); }
+
+.please-go-on .pair { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1.6rem; align-items:start; } .please-go-on .pair h3 { margin-top:.4rem; font-size:1.6rem; }
+.please-go-on .radar, .please-go-on .chart { display:block; width:100%; } .please-go-on .chart { touch-action:pan-y; margin-top:.8rem; }
+.please-go-on svg text { font:400 15px var(--body); fill:var(--soft); } .please-go-on svg text.strong { fill:var(--ink); }
+.please-go-on.year-1966 svg text { font-size:18px; } .please-go-on.year-1871 svg text { font-size:16px; } .please-go-on.year-1909 svg text { font-size:13.5px; }
+.please-go-on .ring { fill:none; stroke:var(--line); stroke-width:1; } .please-go-on .rim { fill:none; stroke:var(--soft); stroke-width:1; }
+.please-go-on .shape { fill:var(--mark); fill-opacity:.2; stroke:var(--mark); stroke-width:2.5; stroke-linejoin:round; }
+.please-go-on .dot { fill:var(--mark); stroke:var(--sheet); stroke-width:2; } .please-go-on .dot.open { fill:var(--sheet); stroke:var(--mark); } .please-go-on .chart .dot.on { stroke:var(--ink); stroke-width:3; }
+.please-go-on .line { fill:none; stroke:var(--mark); stroke-width:2; stroke-opacity:.65; stroke-linejoin:round; }
+.please-go-on .spokes { margin:.8rem 0 0; } .please-go-on .spokes div { display:grid; grid-template-columns:1fr auto; gap:0 .8rem; padding:.4rem 0; border-top:1px solid var(--line); } .please-go-on .spokes dt { font-weight:700; } .please-go-on.year-1871 .spokes dt, .please-go-on.year-1966 .spokes dt { font-weight:400; } .please-go-on .spokes .n { text-align:right; } .please-go-on .spokes dd:last-child { grid-column:1 / -1; color:var(--soft); font-size:.93em; }
+.please-go-on .story { margin:0; padding-left:1.2rem; } .please-go-on .story li { margin:.3rem 0; }
+.please-go-on .say { min-height:3em; margin:.5rem 0 0; } .please-go-on .legend i { display:inline-block; width:.72em; height:.72em; border-radius:50%; background:var(--mark); border:2px solid var(--mark); margin:0 .35em 0 0; vertical-align:-.05em; } .please-go-on .legend i.open { background:var(--sheet); margin-left:1em; }
+
+.please-go-on .needed ol { margin:.8rem 0 0; padding:0; list-style:none; counter-reset:n; } .please-go-on .needed li { counter-increment:n; padding:.5rem 0 .5rem 2.2rem; border-top:1px solid var(--line); position:relative; } .please-go-on .needed li::before { content:counter(n); position:absolute; left:0; color:var(--soft); }
+.please-go-on .needed .ask { color:var(--youink); font-family:var(--you); text-decoration-thickness:1px; text-underline-offset:.2em; } .please-go-on.year-2190 .ask { text-decoration:none; } .please-go-on .why { display:block; color:var(--soft); font-size:.95em; }
+
+.please-go-on .said ol { list-style:none; margin:0; padding:0; } .please-go-on .said h3 { border-bottom:2px solid var(--ink); padding-bottom:.25rem; margin-top:1.8rem; }
+.please-go-on .turn { display:grid; grid-template-columns:2.6rem minmax(0,1fr); padding:.8rem 0; border-bottom:1px solid var(--line); scroll-margin:5rem; } .please-go-on .quiet { padding:.45rem 0; color:var(--soft); }
+.please-go-on .at { color:var(--soft); } .please-go-on .you { color:var(--youink); font-family:var(--you); margin-top:0; } .please-go-on.year-1871 .you, .please-go-on.year-1871 .needed .ask { font-size:.98em; line-height:1.7; }
+.please-go-on .reply { font-size:1.1em; } .please-go-on .quiet p { margin:0; }
+.please-go-on.year-1909 .you::before { content:"Q.  "; } .please-go-on.year-1909 .reply::before { content:"A.  "; } .please-go-on.year-1909 .you, .please-go-on.year-1909 .reply { padding-left:2.2em; text-indent:-2.2em; white-space:pre-line; } .please-go-on.year-1909 .you::before, .please-go-on.year-1909 .reply::before { white-space:pre; }
+.please-go-on.year-1966 .you::before { content:"> "; }
+.please-go-on.year-2190 .you .sign, .please-go-on.year-2190 .reply .sign { height:1.7em; width:1.83em; } .please-go-on.year-2190 .reply { font-size:1.15em; line-height:2; }
+.please-go-on .before { margin:.5rem 0; padding:.45rem .8rem; background:var(--wash); max-width:38rem; } .please-go-on .before span { color:var(--soft); }
+.please-go-on .notes { display:flex; flex-wrap:wrap; gap:.15rem 1.1rem; font-size:.96em; align-items:baseline; } .please-go-on .notes b { color:var(--mark); } .please-go-on .tag { border:1px solid var(--mark); color:var(--mark); padding:0 .45em; font-size:.9em; } .please-go-on .quiet .tag { margin-left:1em; }
+.please-go-on .wordlist { list-style:none; padding:0; margin:.8rem 0 0; display:grid; grid-template-columns:repeat(auto-fill, minmax(9.5rem, 1fr)); gap:.5rem 1.2rem; } .please-go-on .wordlist li { border-bottom:1px solid var(--line); font-size:1.15em; color:var(--youink); } .please-go-on .wordlist span { display:block; font-size:.78em; color:var(--soft); }
+.please-go-on.year-2190 .wordlist .sign { height:1.9em; width:2.05em; }
+.page-please-go-on .again a { color:#f0a83a; font-weight:700; }
+@media (max-width:680px) {
+  .please-go-on .sheet { padding:1.1rem 1rem 1.3rem; } .please-go-on.year-1966 .sheet { padding-left:1.7rem; padding-right:1.7rem; } .please-go-on.year-1966 .sheet::before, .please-go-on.year-1966 .sheet::after { width:1.2rem; background-size:1.2rem 28px; background-image:radial-gradient(circle at 50% 14px, var(--hole, #17130f) 0 3.5px, transparent 4px); }
+  .please-go-on .pair { grid-template-columns:minmax(0,1fr); gap:.6rem; } .please-go-on .stamp { position:static; display:inline-block; margin:.6rem 0 0; } .please-go-on .over { padding-right:0; } .please-go-on .turn { grid-template-columns:2rem minmax(0,1fr); } .please-go-on .nums { gap:.6rem; } .please-go-on .nums dt { font-size:.9em; line-height:1.25; }
+}
+@media print {
+  .page-please-go-on { background:#fff; }
+  .please-go-on { --sheet:#fff !important; --hole:#d5d8d0; font-size:11.5pt !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; } .please-go-on.year-1909 { font-size:10.5pt !important; } .please-go-on.year-1966 { font-size:14pt !important; }
+  .please-go-on .sheet { padding-top:.4rem; margin-bottom:1rem; } .please-go-on .how, .please-go-on .went, .please-go-on .turn, .please-go-on .words, .please-go-on .needed li { break-inside:avoid; } .please-go-on h2, .please-go-on h3 { break-after:avoid; }
+  .please-go-on .said { break-before:page; } .please-go-on .bare .over { display:none; }
+  .please-go-on h1 input, .please-go-on .say, .please-go-on .again { display:none; } .please-go-on .printed { display:inline; } .please-go-on .needed .ask { text-decoration:none; }
+}
+
+/* Eight Cases. Written by tools/eightcases.py in the reports repo: the report page's own look above, and the book's here. */
+* { box-sizing:border-box; } html { scroll-padding-top:1rem; } body { margin:0; background:#17130f; color:#f3e9d6; font:400 1.1rem/1.55 Barlow, sans-serif; }
+.top { background:#100d0a; border-bottom:1px solid #40372d; } .top div { max-width:60rem; margin:0 auto; padding:.8rem 1rem; display:flex; flex-wrap:wrap; gap:.3rem 1.4rem; align-items:baseline; } .top a { color:#f0a83a; text-decoration:none; } .top a:hover { text-decoration:underline; } .top .brand { font:400 1.2rem/1.2 Anton, Impact, sans-serif; text-transform:uppercase; color:#f3e9d6; margin-right:auto; }
+main { max-width:60rem; margin:0 auto; padding:1.5rem 1rem 3rem; } p { max-width:42rem; }
+.btn { display:inline-block; background:#f0a83a; color:#17130f; font:700 1.1rem/1 'Barlow Condensed', sans-serif; padding:.8rem 1.1rem; text-decoration:none; text-transform:uppercase; letter-spacing:.05em; } .btn:hover { background:#ffc367; }
+.page { background:#f6eedb; color:#2b2118; padding:1.8rem 2rem; margin:0 0 1.2rem; } .page a { color:#8a3d0c; } .page .small { color:#6a5a47; font-size:.95rem; }
+.page h1 { font:400 clamp(3rem, 11vw, 6rem)/1 Anton, Impact, sans-serif; text-transform:uppercase; margin:0 0 .8rem; } .page h2 { font:400 clamp(1.7rem, 5vw, 2.4rem)/1.1 Anton, Impact, sans-serif; text-transform:uppercase; margin:0 0 .9rem; } .page h3 { font:700 1.35rem/1.2 'Barlow Condensed', sans-serif; margin:1.3rem 0 .3rem; } .page p { margin:.4rem 0 .7rem; }
+.front .art { display:block; width:auto; max-width:100%; max-height:30rem; margin:0 0 1.4rem; } .front .lead { font-size:1.35rem; line-height:1.4; } .front .over { font:700 1.1rem/1 'Barlow Condensed', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#8a3d0c; }
+.warn { border:3px solid #a3271b; padding:.8rem 1rem; } .warn b { color:#a3271b; }
+.contents ol { list-style:none; margin:0; padding:0; } .contents li { border-top:1px solid #d6c6a5; padding:.4rem 0; } .contents a { font-size:1.2rem; text-decoration:none; } .contents span { display:block; color:#6a5a47; } .page-no { display:none; font-style:normal; }
+details { margin:0 0 1.2rem; } summary { cursor:pointer; background:#251f19; border:1px solid #40372d; padding:1rem 1.2rem; font:700 1.25rem/1.3 'Barlow Condensed', sans-serif; } summary:hover { border-color:#f0a83a; } summary span { display:block; color:#b8a98f; font:400 1rem/1.4 Barlow, sans-serif; } details[open] summary { margin-bottom:1.2rem; }
+.chapter .over { font-size:1em; color:var(--mark); padding:0; } .please-go-on.chapter h3 { margin-top:1.1rem; } .please-go-on.chapter .pair { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; margin-top:.6rem; } .chapter .chart { margin-top:0; }
+.road { display:block; width:100%; } .road .step { fill:none; stroke:var(--mark); stroke-width:2.5; stroke-linejoin:round; } .road .wait { fill:var(--wash); } .road .lead { stroke:var(--soft); stroke-width:1; }
+.talk { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem; } .talk div { border-top:2px solid var(--ink); padding-top:.4rem; } .talk p { margin:.2rem 0; } .chapter .talk .at { color:var(--soft); }
+.please-go-on .moral { border:2px solid var(--mark); padding:.8rem 1rem; font-size:1.2em; line-height:1.35; margin:1.4rem 0; max-width:none; }
+.bars { list-style:none; margin:.4rem 0 1rem; padding:0; } .bars li { display:grid; grid-template-columns:17.5rem minmax(0,1fr) 5rem; gap:.2rem .9rem; align-items:center; padding:.15rem 0; } .bars .track { border-left:1px solid #6a5a47; } .bars i { display:block; height:14px; background:#b79b6c; border-radius:0 4px 4px 0; } .bars .best i { background:#9a4a12; } .bars b { font-weight:600; }
+.wide { overflow-x:auto; } table { border-collapse:collapse; width:100%; } th, td { text-align:left; vertical-align:top; padding:.4rem .6rem .4rem 0; border-top:1px solid #d6c6a5; } thead th { border:0; color:#6a5a47; font-weight:400; font-size:.95rem; line-height:1.2; } .six li { margin:.3rem 0; max-width:42rem; }
+@media (max-width:680px) { .page { padding:1.2rem 1rem; } .please-go-on.chapter .pair, .talk { grid-template-columns:minmax(0,1fr); } .road, .chapter .chart { min-width:640px; } .bars li { grid-template-columns:minmax(0,1fr) 5rem; } .bars li > span:first-child { grid-column:1 / -1; } table { min-width:36rem; } }
+@page { size:A4; margin:13mm 15mm 15mm; @bottom-right { content:counter(page); font:400 10pt Barlow, sans-serif; color:#444; } @bottom-left { content:"Please Go On: Eight Cases"; font:400 10pt Barlow, sans-serif; color:#444; } }
+@page :first { @bottom-right { content:""; } @bottom-left { content:""; } }
+@media print {
+  :root { color-scheme:light; } body { background:#fff; color:#000; font-size:11.5pt; } main { max-width:none; padding:0; } .top, .screen, summary { display:none !important; } details { margin:0; } .page { background:#fff; color:#000; padding:0; margin:0; } .page a, .chapter a { color:inherit; text-decoration:none; }
+  .leaf { break-after:page; } .leaf.end { break-after:auto; } .page-no { display:inline; float:right; } .please-go-on.chapter .sheet { margin:0; } .please-go-on.year-1871.chapter .sheet { border-left:0; } .front .art { max-height:125mm; margin:6mm 0 8mm; } .contents a { font-size:13pt; }
+  .bars i, .road .wait { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .talk div { break-inside:avoid; } .chapter .radar { width:92%; }
+}
