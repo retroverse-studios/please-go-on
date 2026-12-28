@@ -51,6 +51,10 @@ In *Signs of Life* every witness speaks in signs, which a terminal shows as emoj
 
 Choose a witness by number, then type sentences. Words you do not hold are passed over. In a conversation, `/words` lists the words you hold, `/why` shows what the engine did with each sentence, and `/bye` goes back to the list. `--slow` prints at teletype speed.
 
+## If you get stuck
+
+[`HINT-BOOK.md`](HINT-BOOK.md) has tips for any case, then hints for each book in three steps: a nudge, a clearer hint and the answer. Each is hidden until you click it. The answers give the cases away.
+
 ## Check
 
 | Command | What it does |
@@ -80,6 +84,7 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `kit/` | The lab kit, copied in. Do not edit it here |
 | `tests/` | The model's tests, `test_cart.py`, the cartridge against the model, and `test_colours.py`, the colour of every line |
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |
+| `HINT-BOOK.md` | Hints for all four books, hidden until clicked. Spoilers |
 | `index.html`, `play/`, `assets/`, `downloads/` | The landing page, its player, its screenshots and the cartridge it plays |
 | `art/` | The prompts for the paintings |
 
