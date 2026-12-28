@@ -20,6 +20,7 @@ KIT_NO_DOTS     = 1             ; or plot dots: its room is the font's glyphs
 KIT_NO_HELP     = 1             ; or show the kit's help pages
 KIT_ROW_COLOUR  = 1             ; every row of the picture has a colour of its own
 KIT_ROW_RAM     = 3             ; in this RAM bank
+KIT_KEEP_SELECT = 1             ; SELECT on the code's page must not start the cartridge again
 
 SLICES          = 64            ; 128K, as Many Worlds. Each slice is 2K; the last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: the game's screens
@@ -28,18 +29,24 @@ FIRST_BOOK      = 2             ; tools/cart.py packs the books from here (the M
 SL_COMPOSE      = SLICES - 2    ; the rows the screen code makes
 SL_LIB          = SLICES - 3    ; the library: title, shelf, date spin
 KIT_FAR         = SLICES - 6    ; the colours: the kit's part, the lists and ColRow
+SL_CODE         = SLICES - 7    ; the report's QR code: its page and its kernel
+SL_PACK         = SLICES - 8    ; the report, from the log,
+SL_MESS         = SLICES - 9    ; and its message
 SL_ART0         = SLICES - 5    ; tools/art.py packs the library's pictures from here (the Makefile too)
 
 RAM_SCR         = 1             ; RAM bank: the screen, and the lines waiting to print
 RAM_WRK         = 2             ; RAM bank: the text being filled, and the counters
+                                ; and 4 to 6 the report's: code_zp.inc
 
         include "kit_defs.inc"
         include "book_equ.inc"
+        include "send.inc"
         include "game_macros.inc"
 
         org ROOMZP
         include "game_zp.inc"
 ZPEND
+        include "code_zp.inc"
         IF ZPEND > $F4
             ECHO "the game's variables leave under 12 bytes for the stack:", ZPEND
             ERR
@@ -61,15 +68,27 @@ ZPEND
         include "book_slices.inc"
         ECHO "the books: slices", [FIRST_BOOK]d, "to", [SL_END - 1]d
 
-; The empty slices, up to the colours'.
-        IF SL_END > KIT_FAR
-            ECHO "the books run into the colours"
+; The empty slices, up to the report's.
+        IF SL_END > SL_MESS
+            ECHO "the books run into the report's code"
             ERR
         ENDIF
         org SL_END * $800
         rorg $F000
-        ds (KIT_FAR - SL_END) * $800, $FF
-        ECHO [KIT_FAR - SL_END]d, "slices free"
+        ds (SL_MESS - SL_END) * $800, $FF
+        ECHO [SL_MESS - SL_END]d, "slices free"
+
+        org SL_MESS * $800
+        rorg $F000
+        include "message.inc"
+
+        org SL_PACK * $800
+        rorg $F000
+        include "pack.inc"
+
+        org SL_CODE * $800
+        rorg $F000
+        include "code.inc"
 
         org KIT_FAR * $800
         rorg $F000
@@ -93,6 +112,7 @@ ZPEND
         org SL_COMPOSE * $800
         rorg $F000
         include "compose.inc"
+        include "log.inc"
         ECHO "slice", [SL_COMPOSE]d, "the rows:", [$F800 - *]d, "bytes free"
 
         include "kit_fixed.inc"

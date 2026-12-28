@@ -45,3 +45,28 @@
         ldx bsl
         jsr RdByte
         ENDM
+
+; LOG_AT name: a routine, for each of the two slices that need one: rp and X
+; (the RAM bank) on turning point A of the log (code_zp.inc).
+        MAC LOG_AT
+        SUBROUTINE
+{1}   ldx #RAM_LOG
+        cmp #LG_BANK
+        bcc .in
+        sbc #LG_BANK
+        inx
+.in     pha
+        lsr
+        lsr
+        lsr
+        lsr
+        ora #$F0
+        sta rp+1
+        pla
+        asl
+        asl
+        asl
+        asl
+        sta rp
+        rts
+        ENDM

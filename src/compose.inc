@@ -27,7 +27,10 @@ CompUnit
 .4      lsr
         bcc .5
         jmp CSClr
-.5      jmp CCursor
+.5      lsr
+        bcc .6
+        jmp CCursor
+.6      jmp CNote               ; the report's numbers (log.inc)
 
 ; The open group's words.
 CList   lda grp

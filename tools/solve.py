@@ -51,9 +51,18 @@ def candidates(book: Book, wid: str) -> list:
     return sorted(out)
 
 
-def solve(book: Book):
+def with_calm(book: Book, wid: str) -> list:
+    """The same, and each with a word that calms this witness as well: SORRY ABOUT THE RUM does two jobs at once."""
+    base = candidates(book, wid)
+    calm = sorted(book.witnesses[wid].calm)
+    both = {x for s in base if len(s) < MAX_WORDS for c in calm if c not in s for x in ((*s, c), (c, *s))}
+    return base + sorted(both - set(base))
+
+
+def solve(book: Book, sentences=candidates, whole=True):
+    """Every state, or not whole: only as far as the shortest way to each ending."""
     wids = list(book.witnesses)
-    cands = {wid: candidates(book, wid) for wid in wids}
+    cands = {wid: sentences(book, wid) for wid in wids}
     start = (frozenset(book.start), frozenset(),
              tuple(book.witnesses[w].trust for w in wids), 1)
 
@@ -62,7 +71,7 @@ def solve(book: Book):
     endings = {}                     # ending id -> (state it was reached from, witness, sentence)
     fired = set()
     queue = deque([start])
-    while queue:
+    while queue and (whole or len(endings) < len(book.endings)):
         st = queue.popleft()
         held, flags, trust, act = st
         nexts = set()

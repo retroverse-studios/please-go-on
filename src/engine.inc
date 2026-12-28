@@ -14,6 +14,7 @@
 ;   EP_RULE    the next keyword, highest rank first, or one of its rules
 ;   EP_NONE    no rule fired: a nothing-fits reply
 ;   EP_APPLY   a rule fired: its reply and its effects
+;   EP_LOG     what the sentence changed, noted for the report (log.inc, in another slice)
 ;   EP_JOB     the next text to print: the echo, the reply, the mood, new words, the act
 ;   EP_FILL    a piece of the text into the buffer, its gaps filled
 ;   EP_WRAP    a word of the buffer onto the queue of lines
@@ -28,6 +29,7 @@ EP_APPLY        = 4
 EP_JOB          = 5
 EP_FILL         = 6
 EP_WRAP         = 7
+EP_LOG          = 8             ; not EngStep's: slice 0 calls LogUnit
 
 JOB_ECHO        = $FF           ; the player's sentence, after a >
 JOB_NEW         = $FE           ; NEW WORD: and the words just taught
@@ -167,6 +169,8 @@ UnitHi  .byte >(UKeys-1), >(URule-1), >(UNone-1), >(UApply-1), >(UJob-1), >(UFil
         SUBROUTINE
 EngStep
 .l      ldx phase
+        beq .out
+        cpx #EP_LOG
         beq .out
         lda INTIM
         bpl .t
@@ -329,19 +333,26 @@ UNone   ldy wid
         sta trust,x
         lda ppos
         jsr Mood
-        lda #EP_JOB
+        lda #$FF                ; no rule, for the log
+        sta rule
+        lda #EP_LOG
         sta phase
         rts
 
 ; ---------------------------------------------------------------- a rule fired
         SUBROUTINE
-UApply  ldy rule                ; its replies in turn
+UApply  lda flags               ; as they were, for the log
+        sta goff
+        lda act
+        sta goff+1
+        ldy rule                ; its replies in turn
         WREAD R_NTXT
         sta tmp
         ldy rule
         WREAD R_GID
         jsr NextIn
         sta tmp
+        sta gne                 ; (the log's)
         ldy rule
         WREAD R_TXT
         clc
@@ -454,7 +465,7 @@ UApply  ldy rule                ; its replies in turn
         lda evts
         ora #EV_END
         sta evts
-.done   lda #EP_JOB
+.done   lda #EP_LOG
         sta phase
         rts
 

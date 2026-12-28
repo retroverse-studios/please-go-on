@@ -36,12 +36,18 @@ $(GEN)/rows.inc: tools/mkrows.py tools/art.py tools/engine.py $(KIT)/tools/rows.
 	@mkdir -p $(GEN)
 	$(PY) tools/mkrows.py $@ $(BOOKS)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/book_equ.inc $(GEN)/art.inc $(GEN)/rows.inc
+# The report's QR code, and each word's bits in it.
+$(GEN)/send.inc: tools/send.py tools/report.py tools/qr.py tools/engine.py $(addsuffix /book.toml,$(BOOKS))
+	@mkdir -p $(GEN)
+	$(PY) tools/send.py $@
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/book_equ.inc $(GEN)/art.inc $(GEN)/rows.inc $(GEN)/send.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
 
 test: $(ROM)
-	$(PY) -m unittest discover tests
+	$(PY) -B tests/run.py
+	$(PY) -B tools/report.py check
 
 run: $(ROM)
 	stella -type 3E $(ROM)
@@ -63,4 +69,5 @@ release: $(ROM)
 	@mkdir -p downloads
 	cp $(ROM) downloads/$(NAME).bin
 
+.DELETE_ON_ERROR:
 .PHONY: all test run shots gif print release

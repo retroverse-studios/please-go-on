@@ -47,6 +47,7 @@ SCREENS = [
     [KEEP] * 13,                                                    # S_TITLE
     [NEWS, DOES] + [KEEP] * 7 + [SAYS, BOOK, BOOK, OPENS],          # S_SHELF
     [KEEP] * 10 + [BOOK, BOOK, KEEP],                               # S_SPIN
+    [BOOK] * 2 + [SAYS] * 3 + [KEEP] + [BOOK] * 4 + [KEEP] + [DOES] * 2,    # S_NOTE
 ]
 
 
@@ -79,6 +80,8 @@ def lists(books):
     out += [spin(LIBRARY, c) for c in cols]
     at["ROWS_LAND"] = len(out)                      # landed: the book's own
     out += [spin(c, c) for c in cols]
+    at["ROWS_CODE"] = len(out)                      # the report's QR code, and two rows of words under it
+    out.append(bands((0, 0), (66, SAYS), (72, DOES)))
     return out, at
 
 

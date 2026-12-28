@@ -23,7 +23,6 @@ DARK_LIGHT = cartlab.ROOT / "books" / "dark-light"
 PASSENGER = cartlab.ROOT / "books" / "one-passenger-short"
 NIGHT = cartlab.ROOT / "books" / "night-operator"
 SIGNS = cartlab.ROOT / "books" / "signs-of-life"
-BOOKS = [DARK_LIGHT, PASSENGER, NIGHT, SIGNS]
 
 
 def script(path):
@@ -80,24 +79,48 @@ class Walkthrough(unittest.TestCase):
             self.assertTrue(ok, text)
         return ending
 
-    def test_every_ending_plays_the_same(self):
-        for path in BOOKS:
-            book = load_book(path)
-            result = solve.solve(book)
-            for eid in book.endings:
-                steps, current = [], None
-                for wid, sent in solve.ending_path(result, eid):
-                    if wid != current:
-                        steps.append((wid, None))
-                        current = wid
-                    steps.append((None, list(sent)))
-                with self.subTest(book=book.id, ending=eid):
-                    self.assertEqual(self.play(steps, path=path), eid)
+    def every_ending(self, path):
+        book = load_book(path)
+        result = solve.solve(book)
+        for eid in book.endings:
+            steps, current = [], None
+            for wid, sent in solve.ending_path(result, eid):
+                if wid != current:
+                    steps.append((wid, None))
+                    current = wid
+                steps.append((None, list(sent)))
+            with self.subTest(book=book.id, ending=eid):
+                self.assertEqual(self.play(steps, path=path), eid)
 
-    def test_random_sentences_play_the_same(self):
+    # (A book a test, so that tests/run.py can play them side by side.)
+    def test_every_ending_of_the_first_book(self):
+        self.every_ending(DARK_LIGHT)
+
+    def test_every_ending_of_the_second_book(self):
+        self.every_ending(PASSENGER)
+
+    def test_every_ending_of_the_third_book(self):
+        self.every_ending(NIGHT)
+
+    def test_every_ending_of_the_fourth_book(self):
+        self.every_ending(SIGNS)
+
+    def test_random_sentences_in_the_first_book(self):
+        self.random_sentences(DARK_LIGHT, 1871)
+
+    def test_random_sentences_in_the_second_book(self):
+        self.random_sentences(PASSENGER, 1909)
+
+    def test_random_sentences_in_the_third_book(self):
+        self.random_sentences(NIGHT, 1966)
+
+    def test_random_sentences_in_the_fourth_book(self):
+        self.random_sentences(SIGNS, 2190)
+
+    def random_sentences(self, *one):
         # Sentences from the words held, any order, to every witness: the
         # matcher's backtracking and the reflection get a wide workout.
-        for path, seed in ((DARK_LIGHT, 1871), (PASSENGER, 1909), (NIGHT, 1966), (SIGNS, 2190)):
+        for path, seed in (one,):
             book = load_book(path)
             rng = random.Random(seed)
             model = Game(book)
@@ -268,7 +291,7 @@ class Library(unittest.TestCase):
         cart.until(lambda: cart.z("scr") == cartlab.S_SHELF and cart.drawn())
         self.assertEqual(cart.z("lsel"), 1)                 # the arrow on the book just left
         self.assertEqual(cart.solved(), 0)
-        # the shortest play to an ending, then fire twice: the end, and the shelf
+        # the shortest play to an ending, then fire three times: the end, the report, and the shelf
         cart.open(1)
         result = solve.solve(book)
         current = None
@@ -281,6 +304,9 @@ class Library(unittest.TestCase):
             cart.say(list(sent))
         self.assertEqual(cart.ending(), list(book.endings).index("list") + 1)
         cart.press(fire=True)
+        cart.wait()
+        self.assertEqual(cart.screen()[12].strip(), "FIRE: YOUR REPORT")
+        cart.press(fire=True)                             # tests/test_report.py has the report
         cart.wait()
         self.assertEqual(cart.screen()[12].strip(), "FIRE: BACK TO THE SHELF")
         cart.press(fire=True)

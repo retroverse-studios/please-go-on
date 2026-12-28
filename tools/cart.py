@@ -53,6 +53,8 @@ import art  # noqa: E402
 SLICE = 2048
 ROWS = 13
 RULE_LINE = "-" * WIDTH
+NOTE = ["QUESTIONS ASKED", "FEWEST POSSIBLE", "TURNING POINTS"]     # the report: src/log.inc, CNote puts the numbers
+NOTE_NAME = 20                  # at column 21
 TALK = ["SAY IT", "TAKE BACK", "START AGAIN", "GOODBYE"]
 MAX_ENDINGS = 4
 MAX_WORD = 12                   # cells: the engine copies a word of a gap in one unit
@@ -233,6 +235,10 @@ def prepare(book: Book) -> dict:
         op += wrap(para) + [""]
     op += [""] * (ROWS - 2 - len(op)) + [book.acts[0], "PRESS FIRE"]     # always the last two rows: mkrows.py
     fixed["OPEN"] = texts.rows(screen(op))
+    names = [w.name for w in book.witnesses.values()]
+    if max(len(enc(n)) for n in names) > NOTE_NAME:
+        raise PackError(f"{book.id}: a witness's name leaves no room for its number in the report: {names}")
+    fixed["NOTE"] = texts.rows(screen([book.title, RULE_LINE, *NOTE, "", *names, "", "RIGHT: A CODE TO SCAN", "FIRE: BACK TO THE SHELF"]))
     p["fixed"] = fixed
 
     # the witnesses' rules
@@ -316,7 +322,7 @@ def prepare(book: Book) -> dict:
     p["endings"] = []
     for e in book.endings.values():
         el = [RULE_LINE, e.title, RULE_LINE] + wrap(e.text) + [RULE_LINE]
-        el += [""] * (ROWS - 1 - len(el)) + ["FIRE: BACK TO THE SHELF"]
+        el += [""] * (ROWS - 1 - len(el)) + ["FIRE: YOUR REPORT"]
         p["endings"].append(texts.rows(screen(el)))
 
     # the groups

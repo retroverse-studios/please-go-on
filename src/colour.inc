@@ -81,5 +81,5 @@ ColRow  ldy scr
         ldx #RAM_SCR
         jmp RamRd
 
-ScrAt   .byte 0,13,26,39,52,65,78,91,104
+ScrAt   .byte 0,13,26,39,52,65,78,91,104,117
 VoiceCol .byte COL_SAYS, COL_NEWS

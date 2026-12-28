@@ -22,6 +22,7 @@ S_BOOT          = 5             ; the case is being set up
 S_TITLE         = 6             ; the library's screens, lib.inc: the title page
 S_SHELF         = 7             ; the shelf
 S_SPIN          = 8             ; the date spinning back to a book's year
+S_NOTE          = 9             ; after an ending: the report of the case
 
 T_LIST          = $01           ; ComposeUnit's jobs, in todo
 T_GROUPS        = $02
@@ -29,6 +30,7 @@ T_WROWS         = $04
 T_SENT          = $08
 T_SCLR          = $10
 T_CURSOR        = $20
+T_NOTE          = $40
 
 PAIR_FRAMES     = 6             ; frames between pairs of letters: 20 a second
 SAY_HOLD        = 40            ; frames fire is held to say the sentence
@@ -52,6 +54,7 @@ NewGame jsr CntPage             ; the counters, the witnesses met, the ending
         lda #0
         ldx #C_GROUP
         jsr RamFillW
+        FAR LogNew, SL_COMPOSE  ; and what the report will hold
         lda #S_BOOT
         sta scr
         lda #0
@@ -188,6 +191,18 @@ GoEnd   lda #S_END
         ldy #13
         jmp PushRows
 
+; GoNote: the report of the case that has just ended. Its rows are the
+; book's, and the numbers go over them (CNote, log.inc).
+GoNote  lda #S_NOTE
+        sta scr
+        lda #T_NOTE
+        sta todo
+        lda #0
+        sta wr
+        ldx #TX_NOTE
+        ldy #13
+        bne PushRows
+
 ; PushRows: rows A to A+Y-1 from texts X, X+1, ... ($FF: blank rows).
         SUBROUTINE
 PushRows
@@ -257,8 +272,8 @@ Input   lda btnNew              ; RESET: back to the shelf
         sta tmp+1
         jmp (tmp)
 
-InLo    .byte <InOpen, <InWho, <InTalk, <InTalk, <InEnd, <InBoot, <InLib, <InLib, <InLib
-InHi    .byte >InOpen, >InWho, >InTalk, >InTalk, >InEnd, >InBoot, >InLib, >InLib, >InLib
+InLo    .byte <InOpen, <InWho, <InTalk, <InTalk, <InEnd, <InBoot, <InLib, <InLib, <InLib, <InNote
+InHi    .byte >InOpen, >InWho, >InTalk, >InTalk, >InEnd, >InBoot, >InLib, >InLib, >InLib, >InNote
 
 InOpen  lda rqh                 ; once the page is up, fire
         cmp rqt
@@ -303,13 +318,25 @@ InWho   lda rqh
 .x      rts
 
         SUBROUTINE
-InEnd   lda rqh                 ; once the page is up, fire: back to the shelf
+InEnd   lda rqh                 ; once the page is up, fire: the report
         cmp rqt
         bne .x
         bit btnNew
         bpl .x
-        jmp GoShelf
+        jmp GoNote
 .x      rts
+
+InNote  lda todo                ; the report: once its numbers are in, fire goes to the shelf,
+        bne .n
+        bit btnNew
+        bmi GoShelf
+        bit joyNew              ; and right to its code, a room of its own (code.inc)
+        bpl .n
+        sta QST                 ; A is 0
+        sta QI
+        lda #ROOM_CODE
+        sta room
+.n      rts
 
 ; GoShelf: to the library's shelf (lib.inc), from RESET, the list of
 ; witnesses or an ending.
@@ -331,10 +358,14 @@ InLib   FAR LibIn, SL_LIB
 LibUnit lda scr
         cmp #S_TITLE
         bcc .x
+        cmp #S_NOTE
+        bcs .no
         TIME_LEFT 8
         bcc .x
         FAR LibStep, SL_LIB
 .x      rts
+.no     clc
+        rts
 
         SUBROUTINE
 InTalk  lda phase               ; busy while the engine works or lines print
@@ -660,8 +691,12 @@ ComposeUnit
         SUBROUTINE
 EngUnit lda phase
         beq .x
+        cmp #EP_LOG
+        beq .log
         FAR EngStep, SL_ENGINE
 .x      rts
+.log    FAR LogUnit, SL_COMPOSE
+        rts
 
 ; PrintUnit: the next pair of the line being printed, or the start of the
 ; next line on the queue. A full talk area scrolls up a row first.
