@@ -36,7 +36,15 @@ Left and right change the group. Up and down choose a word. Fire adds it to your
 
 **Leave.** GOODBYE in TALK takes you back to the list of witnesses. What they told you stays told.
 
-**Solve it.** When you know what happened, and who did it and why, say it in one sentence to someone. Who you tell decides the ending. Every book has three endings, and none of them is wrong. After the last page, fire takes you back to the shelf, and the book has a star under its spine until the console is switched off.
+**Solve it.** When you know what happened, and who did it and why, say it in one sentence to someone. Who you tell decides the ending. Every book has three endings, and none of them is wrong. After the last page, fire shows your report, and fire again takes you back to the shelf. The book has a star under its spine until the console is switched off.
+
+### Your report
+
+A closed case has a report. It shows how many questions you asked, the fewest that ending can take, how many of yours were turning points, and how many you put to each witness. A turning point is a question after which something was different: a new word, more or less trust, something admitted.
+
+Push right, and the cartridge draws a square code. Point a phone's camera at it, and the [case file](https://reports.retroverse.studio/please-go-on/samples.html) opens in the look of the book's own year: how you asked, the questions that mattered and what each witness said to them. You can name it, print it and save it. Saved cases stay in that browser, on that device, and nowhere else. Fire takes you back from the code to the report, and from the report to the shelf.
+
+Look at your report before you go back to the shelf. The cartridge keeps only the case you have just closed.
 
 ### Controls
 
@@ -48,6 +56,7 @@ Left and right change the group. Up and down choose a word. Fire adds it to your
 | Left, right | Choose a book; change group |
 | Up, down | Choose a witness; choose a word |
 | SELECT | Take back the last word |
+| Right, on the report | The code for your phone. Fire goes back to the report |
 | RESET | Back to the shelf. A book opened again starts from the beginning |
 | Left difficulty switch | B: scanlines, steady, like a terminal. A: solid letters that flicker, which some prefer on a television |
 
@@ -209,6 +218,7 @@ For now, the terminal version shows the workings at any time: type `/why` after 
 | The sixteen signs of Signs of Life | Drawn for this game, 7 dots across, in the cartridge's font |
 | The Night Operator's plot, a person confiding in a program | Inspired by Weizenbaum's account of his secretary and ELIZA in *Computer Power and Human Reason*. Credited by name |
 | The picture, the letters and the text screen | The lab kit from Hands-on AI Lab |
+| The report's code | The QR code, an open standard by Denso Wave. The part of the cartridge that makes it is new, written for the studio's games |
 | Voice input | Hey Stella |
 | Speech | Planned: the AtariVox, designed by Richard Hutchinson around the SpeakJet chip and sold by AtariAge |
 

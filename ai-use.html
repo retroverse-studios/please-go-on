@@ -44,6 +44,7 @@
 <li>Wrote the engine as a Python model (<code>tools/engine.py</code>), and the book checker, the solver and the terminal player beside it.</li>
 <li>Wrote the four books in <a href="https://github.com/retroverse-studios/please-go-on/tree/main/books"><code>books/</code></a>: the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.</li>
 <li>Wrote the cartridge in 6502 assembly (<a href="https://github.com/retroverse-studios/please-go-on/tree/main/src"><code>src/</code></a>): the engine, the screens, the title, the shelf, the date spin and the sound. Chose the colours in detail, from Michael Borck's outline of which things should differ.</li>
+<li>Worked out how to send a closed case to a phone in one QR code, and wrote the part of the cartridge that makes it. The idea of reports from the games is mine.</li>
 <li>Drew the title, the shelf and the date spin's digits from the cartridge's font, with <code>tools/art.py</code>, and the sixteen signs of <em>Signs of Life</em>.</li>
 <li>Wrote the tests, the README and the landing page (<a href="https://github.com/retroverse-studios/please-go-on/blob/main/index.html"><code>index.html</code></a>), the look of the hint book and manual pages beside it, and the tool that lays out the poster, the box and the cartridge label.</li>
 <li>Made the box painting. It came from a generative image model run on my own machine, and the cartridge's real title screen was then put on the monitor in the painting. <a href="art.html"><code>art/README.md</code></a> has the prompts and says what the model did not paint.</li>
@@ -61,6 +62,7 @@
 <li>The suspicious kind of witness is after PARRY, by Kenneth Colby, 1972. No PARRY code or text is used.</li>
 <li><em>The Night Operator</em>'s plot was inspired by Weizenbaum's account of his secretary and ELIZA in <em>Computer Power and Human Reason</em>.</li>
 <li>The <a href="https://dasm-assembler.github.io/">dasm</a> assembler, the <a href="https://stella-emu.github.io/">Stella</a> emulator and Python were written by people.</li>
+<li>The QR code is an open standard, by Denso Wave.</li>
 <li>The browser player in <a href="https://github.com/retroverse-studios/please-go-on/tree/main/play"><code>play/</code></a> is Stellerator 1.1.2, from the 6502.ts project by Christian Speckner and contributors. See <a href="https://github.com/retroverse-studios/please-go-on/blob/main/play/LICENSE-stellerator.md"><code>play/LICENSE-stellerator.md</code></a>.</li>
 </ul>
 <p>The manual (<a href="manual.html"><code>docs/manual.md</code></a>) has the full table of where each part came from.</p>
@@ -71,8 +73,9 @@
 <li><code>tools/solve.py</code> walks every state of a book to see that each ending can be reached, that nobody can get stuck and that every rule fires.</li>
 <li>Each book has a written walkthrough that is played as a script.</li>
 <li><code>tests/test_engine.py</code> runs those checks as 42 tests.</li>
-<li><code>tests/test_cart.py</code> has 13 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.</li>
+<li><code>tests/test_cart.py</code> has 19 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.</li>
 <li><code>tests/test_colours.py</code> has 5 tests that play every book to an ending and check the colour of every line, and of the title, the shelf and the date.</li>
+<li><code>tests/test_report.py</code> plays twelve cases to their ends on the cartridge and on the model, and compares each report's code with the one <code>tools/report.py</code> makes, square for square. The page that opens has <a href="https://github.com/retroverse-studios/reports">checks of its own</a>.</li>
 <li><code>kit/tools/check_page.py</code> checks in headless Chrome that the browser player starts the cartridge.</li>
 <li>The hint book's four full routes, and the sentences its answers give, were played through the Python model when it was written. No test in the repo repeats that yet.</li>
 <li>Generative AI models checked the manual's history of ELIZA against the sources it lists. The manual says which of them were read and which were not.</li>

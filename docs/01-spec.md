@@ -131,6 +131,8 @@ The witness's reply is printed a letter at a time at teletype speed, with a soft
 
 A page of text, the book's end, then a line: SEE THE WORKINGS? YES / NO.
 
+**The report.** Built 2026-12-28. Until the workings are built, fire on the ending's last page shows the case's report, and right on the report draws a QR code that opens a longer one on a phone. Decision 41 has the whole of it.
+
 ### The workings
 
 The same conversation screen, but under each reply a line shows what fired:

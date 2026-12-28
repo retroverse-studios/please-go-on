@@ -28,6 +28,7 @@
     <a href="#talk">How you talk</a>
     <a href="#rules">How to play</a>
     <a href="hint-book.html">Hints</a>
+    <a href="#report">Your report</a>
     <a href="#extras">Take it home</a>
     <a href="https://github.com/retroverse-studios/please-go-on">Source</a>
   </nav>
@@ -189,6 +190,7 @@
         <tr><td>Up, down</td><td>Choose a word, or a witness</td></tr>
         <tr><td>Fire while printing</td><td>Print the rest at once</td></tr>
         <tr><td>SELECT</td><td>Take back the last word</td></tr>
+        <tr><td>Right, on the report</td><td>A code for your phone, when a case is closed</td></tr>
         <tr><td>RESET</td><td>Back to the shelf. A book opened again starts from the beginning</td></tr>
         <tr><td>Left difficulty</td><td>B: scanlines. A: the flicker picture. F5 and F6 in Stella</td></tr>
       </table>
@@ -241,6 +243,21 @@ python3 tools/play.py books/signs-of-life</pre>
     <figure><img src="assets/signs-greeting.png" width="560" height="520" alt="The real screen: the ship greets you in five small signs, a moon, a cross, a ring, an eye and a heart, over the word list FOLK, SHIP, DO, COLD and TALK" loading="lazy"><figcaption><b>Every word a sign</b>Sixteen pictures in the cartridge's font, each two letters wide.</figcaption></figure>
     <figure><img src="assets/signs-reply.png" width="560" height="520" alt="The real screen: you say sprout and flake to the ship, it answers in a line of signs, three new signs are learned, and ACT 2: WHO, AND WHY? begins" loading="lazy"><figcaption><b>Learn as you go</b>What a sign means is for you to work out.</figcaption></figure>
   </div>
+</section>
+
+<section id="report" style="border-top:1px solid var(--line)">
+  <p class="over">Case closed</p>
+  <h2>How did you close it?</h2>
+  <p class="lede">One Passenger Short can be closed in eight questions! How many did you take? When a case is closed, press fire for your report: the questions you asked, the fewest that ending can take, and how many of yours changed something.</p>
+  <div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))">
+    <figure><img src="assets/report.png" width="560" height="520" alt="The real screen: the report of One Passenger Short. 8 questions asked, 8 the fewest possible, 8 turning points, then how many were put to each witness, and in yellow RIGHT: A CODE TO SCAN and FIRE: BACK TO THE SHELF" loading="lazy"><figcaption><b>Your report</b>On the cartridge, at the end of every case.</figcaption></figure>
+    <figure><img src="assets/code.png" width="560" height="520" alt="The real screen: a black QR code on white, and under it POINT YOUR PHONE AT THIS in white and FIRE: BACK in yellow" loading="lazy"><figcaption><b>A code for your phone</b>Push right. This one works, and it gives One Passenger Short away.</figcaption></figure>
+  </div>
+  <p>Point your phone's camera at the code and the case file opens, in the look of the book's own year: how you asked, the questions that mattered, and what each witness said to them. Name it, print it, keep it. A case you save stays in your own browser and nowhere else.</p>
+  <div class="buttons">
+    <a class="btn go" href="https://reports.retroverse.studio/please-go-on/samples.html">See some case files</a>
+  </div>
+  <p class="small">A program played those cases, and each one gives its case away.</p>
 </section>
 
 <section id="extras" style="border-top:1px solid var(--line)">

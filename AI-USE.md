@@ -9,6 +9,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - Wrote the engine as a Python model (`tools/engine.py`), and the book checker, the solver and the terminal player beside it.
 - Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
 - Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound. Chose the colours in detail, from Michael Borck's outline of which things should differ.
+- Worked out how to send a closed case to a phone in one QR code, and wrote the part of the cartridge that makes it. The idea of reports from the games is mine.
 - Drew the title, the shelf and the date spin's digits from the cartridge's font, with `tools/art.py`, and the sixteen signs of *Signs of Life*.
 - Wrote the tests, the README and the landing page ([`index.html`](index.html)), the look of the hint book and manual pages beside it, and the tool that lays out the poster, the box and the cartridge label.
 - Made the box painting. It came from a generative image model run on my own machine, and the cartridge's real title screen was then put on the monitor in the painting. [`art/README.md`](art/README.md) has the prompts and says what the model did not paint.
@@ -33,6 +34,7 @@ The trailer at the top of the game's page was made with [Trailerwright](https://
 - The suspicious kind of witness is after PARRY, by Kenneth Colby, 1972. No PARRY code or text is used.
 - *The Night Operator*'s plot was inspired by Weizenbaum's account of his secretary and ELIZA in *Computer Power and Human Reason*.
 - The [dasm](https://dasm-assembler.github.io/) assembler, the [Stella](https://stella-emu.github.io/) emulator and Python were written by people.
+- The QR code is an open standard, by Denso Wave.
 - The browser player in [`play/`](play/) is Stellerator 1.1.2, from the 6502.ts project by Christian Speckner and contributors. See [`play/LICENSE-stellerator.md`](play/LICENSE-stellerator.md).
 
 The manual ([`docs/manual.md`](docs/manual.md)) has the full table of where each part came from.
@@ -44,8 +46,9 @@ The manual ([`docs/manual.md`](docs/manual.md)) has the full table of where each
 - `tools/solve.py` walks every state of a book to see that each ending can be reached, that nobody can get stuck and that every rule fires.
 - Each book has a written walkthrough that is played as a script.
 - `tests/test_engine.py` runs those checks as 42 tests.
-- `tests/test_cart.py` has 13 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.
+- `tests/test_cart.py` has 19 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.
 - `tests/test_colours.py` has 5 tests that play every book to an ending and check the colour of every line, and of the title, the shelf and the date.
+- `tests/test_report.py` plays twelve cases to their ends on the cartridge and on the model, and compares each report's code with the one `tools/report.py` makes, square for square. The page that opens has [checks of its own](https://github.com/retroverse-studios/reports).
 - `kit/tools/check_page.py` checks in headless Chrome that the browser player starts the cartridge.
 - The hint book's four full routes, and the sentences its answers give, were played through the Python model when it was written. No test in the repo repeats that yet.
 - Generative AI models checked the manual's history of ELIZA against the sources it lists. The manual says which of them were read and which were not.
