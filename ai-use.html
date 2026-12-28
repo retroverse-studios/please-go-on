@@ -39,7 +39,7 @@
 <p>Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the game is built.</p>
 <h2 id="what-generative-ai-models-did">What generative AI models did</h2>
 <ul>
-<li>Wrote the brief, the spec, the list of decisions and the manual draft, in <a href="https://github.com/retroverse-studios/please-go-on/blob/main/BRIEF.md"><code>BRIEF.md</code></a> and <a href="https://github.com/retroverse-studios/please-go-on/tree/main/docs"><code>docs/</code></a>.</li>
+<li>Wrote the brief, the spec, the list of decisions and the manual, in <a href="https://github.com/retroverse-studios/please-go-on/blob/main/BRIEF.md"><code>BRIEF.md</code></a> and <a href="https://github.com/retroverse-studios/please-go-on/tree/main/docs"><code>docs/</code></a>.</li>
 <li>Wrote the hint book, <a href="hint-book.html"><code>HINT-BOOK.md</code></a>, from the four books' files.</li>
 <li>Wrote the engine as a Python model (<code>tools/engine.py</code>), and the book checker, the solver and the terminal player beside it.</li>
 <li>Wrote the four books in <a href="https://github.com/retroverse-studios/please-go-on/tree/main/books"><code>books/</code></a>: the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.</li>
@@ -75,7 +75,8 @@
 <li><code>tests/test_colours.py</code> has 5 tests that play every book to an ending and check the colour of every line, and of the title, the shelf and the date.</li>
 <li><code>kit/tools/check_page.py</code> checks in headless Chrome that the browser player starts the cartridge.</li>
 <li>The hint book's four full routes, and the sentences its answers give, were played through the Python model when it was written. No test in the repo repeats that yet.</li>
-<li>Some facts in the manual's history of ELIZA are marked to be checked again. Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/please-go-on/issues">open an issue</a> or send a pull request.</li>
+<li>Generative AI models checked the manual's history of ELIZA against the sources it lists. The manual says which of them were read and which were not.</li>
+<li>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/please-go-on/issues">open an issue</a> or send a pull request.</li>
 </ul>
 <h2 id="the-project-history">The project history</h2>
 <p>Every commit so far carries a co-author line that names the model which helped. Treat the whole of PLEASE GO ON as made with AI help.</p>

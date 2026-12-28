@@ -4,7 +4,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 
 ## What generative AI models did
 
-- Wrote the brief, the spec, the list of decisions and the manual draft, in [`BRIEF.md`](BRIEF.md) and [`docs/`](docs/).
+- Wrote the brief, the spec, the list of decisions and the manual, in [`BRIEF.md`](BRIEF.md) and [`docs/`](docs/).
 - Wrote the hint book, [`HINT-BOOK.md`](HINT-BOOK.md), from the four books' files.
 - Wrote the engine as a Python model (`tools/engine.py`), and the book checker, the solver and the terminal player beside it.
 - Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
@@ -48,7 +48,8 @@ The manual ([`docs/manual.md`](docs/manual.md)) has the full table of where each
 - `tests/test_colours.py` has 5 tests that play every book to an ending and check the colour of every line, and of the title, the shelf and the date.
 - `kit/tools/check_page.py` checks in headless Chrome that the browser player starts the cartridge.
 - The hint book's four full routes, and the sentences its answers give, were played through the Python model when it was written. No test in the repo repeats that yet.
-- Some facts in the manual's history of ELIZA are marked to be checked again. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/please-go-on/issues) or send a pull request.
+- Generative AI models checked the manual's history of ELIZA against the sources it lists. The manual says which of them were read and which were not.
+- Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/please-go-on/issues) or send a pull request.
 
 ## The project history
 

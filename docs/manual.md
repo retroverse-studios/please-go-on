@@ -1,6 +1,6 @@
 # PLEASE GO ON: the manual
 
-**Draft, 2026-12-28.** It describes the cartridge as built, with four books. Facts marked *(check)* need a source read before the manual is printed.
+This manual describes the cartridge as built in December 2026, with four books.
 
 ## What this is
 
@@ -184,17 +184,17 @@ For now, the terminal version shows the workings at any time: type `/why` after 
 
 **The paper.** Weizenbaum described it in "ELIZA: a computer program for the study of natural language communication between man and machine", *Communications of the ACM*, volume 9, number 1, January 1966, pages 36 to 45. The paper prints a DOCTOR conversation that begins "Men are all alike."
 
-**The ELIZA effect.** People confided in it. Weizenbaum wrote that his secretary, who had watched him build it, asked him to leave the room so she could talk to it in private. It troubled him enough that he spent much of the rest of his career warning that people too readily believe a program understands them. His book *Computer Power and Human Reason* (1976) is that argument. The name for the habit, the ELIZA effect, came later. *(check who named it, and when)*
+**The ELIZA effect.** People confided in it. Weizenbaum wrote that his secretary, who had watched him build it, asked him to leave the room so she could talk to it in private. It troubled him enough that he spent much of the rest of his career warning that people too readily believe a program understands them. His book *Computer Power and Human Reason* (1976) is that argument. The habit is now called the ELIZA effect. We could not find who named it. The earliest use we found is in the Jargon File, the hackers' dictionary, in the version of 16 August 1991. Douglas Hofstadter and Sherry Turkle both wrote about it under that name in the 1990s.
 
-**Copies everywhere.** Others rewrote ELIZA from the paper's description. A Lisp version by Bernie Cosell spread widely, and later versions in BASIC brought it to home computers. Most ELIZAs people have met descend from those rewrites, not from Weizenbaum's code. *(check the BASIC history before naming names)*
+**Copies everywhere.** Others rewrote ELIZA from the paper's description. Bernie Cosell wrote one in Lisp soon after the paper came out, and it spread through universities over the ARPANET. In 1977 the magazine *Creative Computing* printed one in BASIC by Jeff Shrager, just as home computers arrived, and people typed it in and changed it. Most ELIZAs people have met descend from those two, not from Weizenbaum's code.
 
-**PARRY meets the DOCTOR, 1972.** Kenneth Colby at Stanford wrote PARRY, a program that played a man with paranoia. On 18 September 1972 PARRY and a copy of DOCTOR were connected to each other over the ARPANET, the early internet. PARRY ran at Stanford and DOCTOR at BBN, both reached from UCLA. Vint Cerf published the transcript as RFC 439, "PARRY Encounters the DOCTOR", in January 1973. When nobody is playing, the librarian talking to a witness on the title screen follows that example.
+**PARRY meets the DOCTOR, 1972.** Kenneth Colby at Stanford wrote PARRY, a program that played a man with paranoia. On 18 September 1972 PARRY and a copy of DOCTOR were connected to each other over the ARPANET, the early internet. PARRY ran at Stanford and DOCTOR at BBN, both reached from UCLA. Vint Cerf published the transcript as RFC 439, "PARRY Encounters the DOCTOR", in January 1973.
 
-**Found again, 2021.** Weizenbaum's own code was thought lost. In 2021 Jeff Shrager and Myles Crowley, an MIT archivist, found a printout of it, with a DOCTOR script, among his papers at MIT. Weizenbaum's estate gave permission to release it. In 2023 more of the missing code turned up.
+**Found again, 2021.** Weizenbaum's own code was thought lost. In 2021 Jeff Shrager, who had written the BASIC version, and Myles Crowley, an MIT archivist, found a printout of it, with a DOCTOR script, among his papers at MIT. Weizenbaum's estate gave permission to release it. Shrager and David Berry later found more of the code it needed.
 
-**Running again, 2024.** A team restored that code and ran it on CTSS again, on an emulated IBM 7094, in December 2024. It reproduced the "Men are all alike" conversation from the 1966 paper almost word for word. They described the work in "ELIZA Reanimated" (Lane, Hay, Schwarz, Berry and Shrager, January 2025).
+**Running again, 2024.** A team restored that code and ran it on CTSS again, on an emulated IBM 7094, in December 2024. Using the script printed in the 1966 paper, it repeated the "Men are all alike" conversation in all but two places. They described the work in "ELIZA Reanimated" (Lane, Hay, Schwarz, Berry and Shrager, January 2025).
 
-**ELIZA on the Atari 2600.** We found no ELIZA for the 2600 before this one, and none used as a game. That rests on one search in November 2026. *(check again before printing)*
+**ELIZA on the Atari 2600.** We found no ELIZA for the 2600 before this one, and none used as a game. That rests on searches in November and December 2026, so we may have missed one. If you know of one, please [tell us](https://github.com/retroverse-studios/please-go-on/issues).
 
 ## Where this cartridge came from
 
@@ -210,7 +210,7 @@ For now, the terminal version shows the workings at any time: type `/why` after 
 | The Night Operator's plot, a person confiding in a program | Inspired by Weizenbaum's account of his secretary and ELIZA in *Computer Power and Human Reason*. Credited by name |
 | The picture, the letters and the text screen | The lab kit from Hands-on AI Lab |
 | Voice input | Hey Stella |
-| Speech | The AtariVox. *(check: designed by Richard Hutchinson and sold by AtariAge, using the SpeakJet chip)* |
+| Speech | Planned: the AtariVox, designed by Richard Hutchinson around the SpeakJet chip and sold by AtariAge |
 
 ### The DOCTOR script's licence
 
@@ -228,6 +228,11 @@ Michael Borck had the idea and set the direction. The engine, the books, the car
 - Lane, R., Hay, A., Schwarz, A., Berry, D. M. and Shrager, J. (2025). ELIZA Reanimated: the world's first chatbot restored on the world's first time sharing system. arXiv 2501.06707. https://arxiv.org/abs/2501.06707
 - The ELIZA history project (ELIZAGEN), Joseph Weizenbaum's original ELIZA. https://sites.google.com/view/elizagen-org/original-eliza
 - The restored code and how to run it on an emulated 7094. https://github.com/rupertl/eliza-ctss
+- Schwartz, O. (2019). Why people demanded privacy to confide in the world's first chatbot. *IEEE Spectrum*. https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot
 - IEEE Spectrum, The first chatbot's multiple personalities. https://spectrum.ieee.org/eliza-chatbot-source-code
+- The Jargon File, version 2.9.6, 16 August 1991, "ELIZA effect". http://www.catb.org/jargon/oldversions/jarg296.txt
+- Hofstadter, D. R. (1995). *Fluid Concepts and Creative Analogies*. Basic Books. Its Preface 4 is "The Ineradicable Eliza Effect and Its Dangers".
+- Turkle, S. (1995). *Life on the Screen: Identity in the Age of the Internet*. Simon & Schuster.
+- AtariAge, About the AtariVox. https://forums.atariage.com/topic/304233-about-the-atarivox/
 
-Read on 2026-12-01 through search summaries, not the full texts. Read the paper and the RFC themselves before printing.
+The history was checked on 28 December 2026 against the 1966 paper, RFC 439, "ELIZA Reanimated", the Jargon File and the two *IEEE Spectrum* articles. We have not read the books by Weizenbaum, Hofstadter and Turkle. The story of the secretary comes from the 2019 article, and what we say of the other two from Wikipedia's page on the ELIZA effect. The AtariVox facts come from search extracts of AtariAge's pages.

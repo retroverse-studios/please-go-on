@@ -34,7 +34,7 @@ The landing page is `index.html`, published at <https://please-go-on.retroverse.
 | `make shots` | Takes the page's screenshots in `assets/` from the real picture: `tools/shots.py` plays a session in the 6507 model to find the frames, then in the atari-2600 checker to draw them |
 | `make gif` | Records the date spinning, back to 1871 and forward to 2190, as `downloads/date-spin.gif`: `tools/spin_gif.py`, the same way as the screenshots, every third frame |
 | `make print` | Lays out the poster, the box and the cartridge label as HTML in `build/print/` and has headless Chrome make each a PDF and a PNG in `downloads/`: `tools/print_art.py`. The screens on them are the real cartridge's; the painting is `art/boxart-screen.jpg`, with the title put on its monitor by `tools/box_screen.py` |
-| `node ../landing-kit/pages.mjs` | Makes `hint-book.html` and its PDF, `manual.html`, `ai-use.html` and `art.html` from their markdown, as `pages/pages.json` lists them. Run it after changing one of those files or `style.css`. Needs [landing-kit](https://github.com/retroverse-studios/landing-kit) beside this folder, pandoc and Chrome |
+| `node ../landing-kit/pages.mjs` | Makes `hint-book.html` and `manual.html`, each with a PDF, `ai-use.html` and `art.html` from their markdown, as `pages/pages.json` lists them. Run it after changing one of those files or `style.css`. Needs [landing-kit](https://github.com/retroverse-studios/landing-kit) beside this folder, pandoc and Chrome |
 | `python3 kit/tools/check_page.py` | Opens the player in headless Chrome and checks the cartridge starts |
 
 The box painting is made. The others are still to come: `art/README.md` has the prompts.
@@ -84,7 +84,7 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `src/` | The cartridge: `game.inc` the screens, `colour.inc` the colour of a line, `lib.inc` the title, shelf and date spin, `engine.inc` the engine, `compose.inc` the rows it builds, `cart_fixed.inc` its routines in the fixed slice |
 | `kit/` | The lab kit, copied in. Do not edit it here |
 | `tests/` | The model's tests, `test_cart.py`, the cartridge against the model, and `test_colours.py`, the colour of every line |
-| `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |
+| `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual |
 | `HINT-BOOK.md` | Hints for all four books, hidden until clicked. Spoilers |
 | `pages/`, `style.css` | The list and the template for the pages made from markdown, and the styles they share with the landing page |
 | `index.html`, `play/`, `assets/`, `downloads/` | The landing page, its player, its screenshots and the cartridge it plays |

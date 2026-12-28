@@ -29,14 +29,14 @@
 <div class="doc-head"><div class="wrap">
   <p class="over"><a href="index.html">A detective game for the Atari 2600</a></p>
   <h1>PLEASE GO ON: the manual</h1>
-  
+  <a class="pdf" href="manual.pdf" download>Download PDF</a>
   <p class="paper">On paper nothing can be hidden, so every hint and answer is printed in full. Cover the page with a sheet of paper and slide it down as you read.</p>
 </div></div>
 
 <main class="wrap doc-wrap has-toc">
   <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#what-this-is">What this is</a></li><li class="l2"><a href="#how-to-play">How to play</a></li><li class="l2"><a href="#ways-to-talk">Ways to talk</a></li><li class="l2"><a href="#the-library-and-the-books">The library and the books</a></li><li class="l2"><a href="#after-the-ending">After the ending</a></li><li class="l2"><a href="#a-short-history-of-eliza">A short history of ELIZA</a></li><li class="l2"><a href="#where-this-cartridge-came-from">Where this cartridge came from</a></li><li class="l2"><a href="#how-this-was-made">How this was made</a></li><li class="l2"><a href="#sources">Sources</a></li></ol></nav>
   <article class="doc">
-<p><strong>Draft, 2026-12-28.</strong> It describes the cartridge as built, with four books. Facts marked <em>(check)</em> need a source read before the manual is printed.</p>
+<p>This manual describes the cartridge as built in December 2026, with four books.</p>
 <h2 id="what-this-is">What this is</h2>
 <p>A detective game for the Atari 2600 that you play by talking. The library shelf holds four books, and each book is a case set in its own year. Open one and the date spins from 1966 to that year, back or forward. Everyone you question there answers the way ELIZA answered in 1966. You build your questions from words, and the words you learn are your clues.</p>
 <p>The librarian is ELIZA itself: an old terminal at the end of the shelf. On this cartridge it is not wired up yet.</p>
@@ -318,12 +318,12 @@
 <p><strong>The name.</strong> Weizenbaum named the program after Eliza Doolittle in George Bernard Shaw's play <em>Pygmalion</em> (1913), the flower seller who is taught to speak "properly". Like her, the program could be taught to talk better, one script at a time. The program itself has no gender. This cartridge calls it "it".</p>
 <p><strong>DOCTOR.</strong> ELIZA is an engine. What it says comes from a separate script, and the famous script is DOCTOR. It plays a therapist of Carl Rogers' school, who hands what you say back to you as a question. Weizenbaum chose that part because a therapist like that can know nothing about the world and still sound right.</p>
 <p><strong>The paper.</strong> Weizenbaum described it in "ELIZA: a computer program for the study of natural language communication between man and machine", <em>Communications of the ACM</em>, volume 9, number 1, January 1966, pages 36 to 45. The paper prints a DOCTOR conversation that begins "Men are all alike."</p>
-<p><strong>The ELIZA effect.</strong> People confided in it. Weizenbaum wrote that his secretary, who had watched him build it, asked him to leave the room so she could talk to it in private. It troubled him enough that he spent much of the rest of his career warning that people too readily believe a program understands them. His book <em>Computer Power and Human Reason</em> (1976) is that argument. The name for the habit, the ELIZA effect, came later. <em>(check who named it, and when)</em></p>
-<p><strong>Copies everywhere.</strong> Others rewrote ELIZA from the paper's description. A Lisp version by Bernie Cosell spread widely, and later versions in BASIC brought it to home computers. Most ELIZAs people have met descend from those rewrites, not from Weizenbaum's code. <em>(check the BASIC history before naming names)</em></p>
-<p><strong>PARRY meets the DOCTOR, 1972.</strong> Kenneth Colby at Stanford wrote PARRY, a program that played a man with paranoia. On 18 September 1972 PARRY and a copy of DOCTOR were connected to each other over the ARPANET, the early internet. PARRY ran at Stanford and DOCTOR at BBN, both reached from UCLA. Vint Cerf published the transcript as RFC 439, "PARRY Encounters the DOCTOR", in January 1973. When nobody is playing, the librarian talking to a witness on the title screen follows that example.</p>
-<p><strong>Found again, 2021.</strong> Weizenbaum's own code was thought lost. In 2021 Jeff Shrager and Myles Crowley, an MIT archivist, found a printout of it, with a DOCTOR script, among his papers at MIT. Weizenbaum's estate gave permission to release it. In 2023 more of the missing code turned up.</p>
-<p><strong>Running again, 2024.</strong> A team restored that code and ran it on CTSS again, on an emulated IBM 7094, in December 2024. It reproduced the "Men are all alike" conversation from the 1966 paper almost word for word. They described the work in "ELIZA Reanimated" (Lane, Hay, Schwarz, Berry and Shrager, January 2025).</p>
-<p><strong>ELIZA on the Atari 2600.</strong> We found no ELIZA for the 2600 before this one, and none used as a game. That rests on one search in November 2026. <em>(check again before printing)</em></p>
+<p><strong>The ELIZA effect.</strong> People confided in it. Weizenbaum wrote that his secretary, who had watched him build it, asked him to leave the room so she could talk to it in private. It troubled him enough that he spent much of the rest of his career warning that people too readily believe a program understands them. His book <em>Computer Power and Human Reason</em> (1976) is that argument. The habit is now called the ELIZA effect. We could not find who named it. The earliest use we found is in the Jargon File, the hackers' dictionary, in the version of 16 August 1991. Douglas Hofstadter and Sherry Turkle both wrote about it under that name in the 1990s.</p>
+<p><strong>Copies everywhere.</strong> Others rewrote ELIZA from the paper's description. Bernie Cosell wrote one in Lisp soon after the paper came out, and it spread through universities over the ARPANET. In 1977 the magazine <em>Creative Computing</em> printed one in BASIC by Jeff Shrager, just as home computers arrived, and people typed it in and changed it. Most ELIZAs people have met descend from those two, not from Weizenbaum's code.</p>
+<p><strong>PARRY meets the DOCTOR, 1972.</strong> Kenneth Colby at Stanford wrote PARRY, a program that played a man with paranoia. On 18 September 1972 PARRY and a copy of DOCTOR were connected to each other over the ARPANET, the early internet. PARRY ran at Stanford and DOCTOR at BBN, both reached from UCLA. Vint Cerf published the transcript as RFC 439, "PARRY Encounters the DOCTOR", in January 1973.</p>
+<p><strong>Found again, 2021.</strong> Weizenbaum's own code was thought lost. In 2021 Jeff Shrager, who had written the BASIC version, and Myles Crowley, an MIT archivist, found a printout of it, with a DOCTOR script, among his papers at MIT. Weizenbaum's estate gave permission to release it. Shrager and David Berry later found more of the code it needed.</p>
+<p><strong>Running again, 2024.</strong> A team restored that code and ran it on CTSS again, on an emulated IBM 7094, in December 2024. Using the script printed in the 1966 paper, it repeated the "Men are all alike" conversation in all but two places. They described the work in "ELIZA Reanimated" (Lane, Hay, Schwarz, Berry and Shrager, January 2025).</p>
+<p><strong>ELIZA on the Atari 2600.</strong> We found no ELIZA for the 2600 before this one, and none used as a game. That rests on searches in November and December 2026, so we may have missed one. If you know of one, please <a href="https://github.com/retroverse-studios/please-go-on/issues">tell us</a>.</p>
 <h2 id="where-this-cartridge-came-from">Where this cartridge came from</h2>
 <table>
 <thead>
@@ -375,7 +375,7 @@
 </tr>
 <tr>
 <td>Speech</td>
-<td>The AtariVox. <em>(check: designed by Richard Hutchinson and sold by AtariAge, using the SpeakJet chip)</em></td>
+<td>Planned: the AtariVox, designed by Richard Hutchinson around the SpeakJet chip and sold by AtariAge</td>
 </tr>
 </tbody>
 </table>
@@ -391,9 +391,14 @@
 <li>Lane, R., Hay, A., Schwarz, A., Berry, D. M. and Shrager, J. (2025). ELIZA Reanimated: the world's first chatbot restored on the world's first time sharing system. arXiv 2501.06707. <a href="https://arxiv.org/abs/2501.06707">https://arxiv.org/abs/2501.06707</a></li>
 <li>The ELIZA history project (ELIZAGEN), Joseph Weizenbaum's original ELIZA. <a href="https://sites.google.com/view/elizagen-org/original-eliza">https://sites.google.com/view/elizagen-org/original-eliza</a></li>
 <li>The restored code and how to run it on an emulated 7094. <a href="https://github.com/rupertl/eliza-ctss">https://github.com/rupertl/eliza-ctss</a></li>
+<li>Schwartz, O. (2019). Why people demanded privacy to confide in the world's first chatbot. <em>IEEE Spectrum</em>. <a href="https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot">https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot</a></li>
 <li>IEEE Spectrum, The first chatbot's multiple personalities. <a href="https://spectrum.ieee.org/eliza-chatbot-source-code">https://spectrum.ieee.org/eliza-chatbot-source-code</a></li>
+<li>The Jargon File, version 2.9.6, 16 August 1991, "ELIZA effect". <a href="http://www.catb.org/jargon/oldversions/jarg296.txt">http://www.catb.org/jargon/oldversions/jarg296.txt</a></li>
+<li>Hofstadter, D. R. (1995). <em>Fluid Concepts and Creative Analogies</em>. Basic Books. Its Preface 4 is "The Ineradicable Eliza Effect and Its Dangers".</li>
+<li>Turkle, S. (1995). <em>Life on the Screen: Identity in the Age of the Internet</em>. Simon &amp; Schuster.</li>
+<li>AtariAge, About the AtariVox. <a href="https://forums.atariage.com/topic/304233-about-the-atarivox/">https://forums.atariage.com/topic/304233-about-the-atarivox/</a></li>
 </ul>
-<p>Read on 2026-12-01 through search summaries, not the full texts. Read the paper and the RFC themselves before printing.</p>
+<p>The history was checked on 28 December 2026 against the 1966 paper, RFC 439, "ELIZA Reanimated", the Jargon File and the two <em>IEEE Spectrum</em> articles. We have not read the books by Weizenbaum, Hofstadter and Turkle. The story of the secretary comes from the 2019 article, and what we say of the other two from Wikipedia's page on the ELIZA effect. The AtariVox facts come from search extracts of AtariAge's pages.</p>
 
   </article>
 </main>
