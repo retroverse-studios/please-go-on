@@ -18,6 +18,8 @@ KIT_NO_MULTIPLY = 1             ; the game does not multiply
 KIT_NO_CELLS    = 1             ; or shade squares
 KIT_NO_DOTS     = 1             ; or plot dots: its room is the font's glyphs
 KIT_NO_HELP     = 1             ; or show the kit's help pages
+KIT_ROW_COLOUR  = 1             ; every row of the picture has a colour of its own
+KIT_ROW_RAM     = 3             ; in this RAM bank
 
 SLICES          = 64            ; 128K, as Many Worlds. Each slice is 2K; the last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: the game's screens
@@ -25,6 +27,7 @@ SL_ENGINE       = 1             ; the engine
 FIRST_BOOK      = 2             ; tools/cart.py packs the books from here (the Makefile says so too)
 SL_COMPOSE      = SLICES - 2    ; the rows the screen code makes
 SL_LIB          = SLICES - 3    ; the library: title, shelf, date spin
+KIT_FAR         = SLICES - 6    ; the colours: the kit's part, the lists and ColRow
 SL_ART0         = SLICES - 5    ; tools/art.py packs the library's pictures from here (the Makefile too)
 
 RAM_SCR         = 1             ; RAM bank: the screen, and the lines waiting to print
@@ -58,15 +61,23 @@ ZPEND
         include "book_slices.inc"
         ECHO "the books: slices", [FIRST_BOOK]d, "to", [SL_END - 1]d
 
-; The empty slices, up to the pictures'.
-        IF SL_END > SL_ART0
-            ECHO "the books run into the library's pictures"
+; The empty slices, up to the colours'.
+        IF SL_END > KIT_FAR
+            ECHO "the books run into the colours"
             ERR
         ENDIF
         org SL_END * $800
         rorg $F000
-        ds (SL_ART0 - SL_END) * $800, $FF
-        ECHO [SL_ART0 - SL_END]d, "slices free"
+        ds (KIT_FAR - SL_END) * $800, $FF
+        ECHO [KIT_FAR - SL_END]d, "slices free"
+
+        org KIT_FAR * $800
+        rorg $F000
+        include "kit_far.inc"
+        include "rows.inc"
+        include "colour.inc"
+        ECHO "slice", [KIT_FAR]d, "the colours:", [$F800 - *]d, "bytes free"
+        ds $F800 - *, $FF
 
         include "art_slices.inc"
         IF SL_ARTEND != SL_LIB

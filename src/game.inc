@@ -557,6 +557,8 @@ Done    lda #0
         sta scr
         lda #$FF
         sta cur
+        ldx #ROW_GROUPS         ; grey now, as the words will be
+        jsr Dirty
         lda #ROW_RULE
         ldx #TX_FIRE
         ldy #1
@@ -680,32 +682,39 @@ PrintUnit
         bcc .begin
         lda #25                 ; the talk area is full: scroll it first
         sta pcol
-.scroll TIME_LEFT 18
+.scroll TIME_LEFT 20
         bcc .none
         jmp Scroll
-.begin  lda #0
-        sta pcol
+.begin  TIME_LEFT 14            ; whose words they are, and so the row's colour
+        bcc .none
+        ldx #0
+        stx pcol
+        lda qhead
+        jsr QPtr
+        ldy #AT_VOICE
+        ldx #RAM_SCR
+        jsr RamRd
+        pha
+        lda talkrow
+        jsr RowPtr
+        pla
+        ldy #AT_VOICE
+        ldx #RAM_SCR
+        jsr RamWr
+        ldx talkrow
+        FARX ColRow, KIT_FAR
+        sec
+        rts
 .line   lda fast
         bne .now
         lda pwait
         bne .none
-.now    TIME_LEFT 14
+.now    TIME_LEFT 20            ; 16, and a round of units with nothing to do is 3 more
         bcs .go
 .none   clc
         rts
 .go     lda qhead               ; the pair, from the queue's line to the screen's row
-        lsr
-        lsr
-        lsr
-        ora #$F2
-        sta rp+1
-        lda qhead
-        asl
-        asl
-        asl
-        asl
-        asl
-        sta rp
+        jsr QPtr
         ldy pcol
         ldx #RAM_SCR
         jsr RamRd
@@ -768,7 +777,7 @@ Scroll  lda pcol
         jsr RowPtr
         lda #RAM_SCR
         sta g1
-        ldx #24
+        ldx #AT_VOICE+1         ; and whose words they are
         jsr XCopy
         ldx tmp
         jsr Dirty
@@ -814,11 +823,14 @@ PaintUnit
         eor #$FF
         and dirty+1
         sta dirty+1
-        jmp .go
+        jmp .col
 .lo     eor #$FF
         and dirty
         sta dirty
-        jmp .go
+.col    ldx drow                ; its colour first, then its pairs
+        FARX ColRow, KIT_FAR
+        sec
+        rts
 .none   clc
         rts
 .go     ldx drow
@@ -918,6 +930,8 @@ CntPage lda #<CNT
         sta rp+1
         rts
 
+; QPtr: rp at line A of the queue of lines, after the screen's 16 rows.
+QPtr    ora #$10
 ; RowPtr: rp at screen row A.
 RowPtr  tax                     ; $F000 + 32A
         lsr

@@ -33,7 +33,7 @@ The landing page is `index.html`, published at <https://please-go-on.retroverse.
 | `make release` | Copies the built cartridge to `downloads/`, where the page plays it |
 | `make shots` | Takes the page's screenshots in `assets/` from the real picture: `tools/shots.py` plays a session in the 6507 model to find the frames, then in the atari-2600 checker to draw them |
 | `make gif` | Records the date spinning, back to 1871 and forward to 2190, as `downloads/date-spin.gif`: `tools/spin_gif.py`, the same way as the screenshots, every third frame |
-| `make print` | Lays out the poster, the box and the cartridge label as HTML in `build/print/` and has headless Chrome make each a PDF and a PNG in `downloads/`: `tools/print_art.py`. The screens on them are the real cartridge's; the painting is `art/boxart-screen.jpg` |
+| `make print` | Lays out the poster, the box and the cartridge label as HTML in `build/print/` and has headless Chrome make each a PDF and a PNG in `downloads/`: `tools/print_art.py`. The screens on them are the real cartridge's; the painting is `art/boxart-screen.jpg`, with the title put on its monitor by `tools/box_screen.py` |
 | `python3 kit/tools/check_page.py` | Opens the player in headless Chrome and checks the cartridge starts |
 
 The paintings are still to come: `art/README.md` has the prompts.
@@ -60,7 +60,7 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `python3 tools/solve.py books/dark-light --path report` | The shortest play to one ending, as a script |
 | `python3 tools/play.py books/dark-light --script books/dark-light/walkthrough.txt --expect nell` | Plays a written script |
 | `python3 -m unittest tests/test_engine.py` | All of the above as tests, about 15 seconds |
-| `make test` | Those, and the cartridge played in the lab kit's 6507 against the model: every book's walkthrough (the first in both pictures), every ending of every book, random sentences, the joystick, and the title, shelf and date spin. About 6 minutes |
+| `make test` | Those, and the cartridge played in the lab kit's 6507 against the model: every book's walkthrough (the first in both pictures), every ending of every book, random sentences, the joystick, the title, shelf and date spin, and the colour of every line. About 8 minutes |
 
 ## Files
 
@@ -74,9 +74,11 @@ Choose a witness by number, then type sentences. Words you do not hold are passe
 | `tools/book.py`, `tools/solve.py`, `tools/play.py` | Checker, solver, desktop player |
 | `tools/cart.py` | Packs the books into the cartridge's data slices, every book to the same layout |
 | `tools/art.py` | Draws the title, the shelf and the spin's digits from the font, for the cartridge. `--png DIR` writes them out to look at |
-| `src/` | The cartridge: `game.inc` the screens, `lib.inc` the title, shelf and date spin, `engine.inc` the engine, `compose.inc` the rows it builds, `cart_fixed.inc` its routines in the fixed slice |
+| `tools/mkrows.py` | The colour of every row of every screen, for the cartridge |
+| `tools/box_screen.py` | Puts the real title screen on the monitor in the box painting |
+| `src/` | The cartridge: `game.inc` the screens, `colour.inc` the colour of a line, `lib.inc` the title, shelf and date spin, `engine.inc` the engine, `compose.inc` the rows it builds, `cart_fixed.inc` its routines in the fixed slice |
 | `kit/` | The lab kit, copied in. Do not edit it here |
-| `tests/` | The model's tests, and `test_cart.py`, the cartridge against the model |
+| `tests/` | The model's tests, `test_cart.py`, the cartridge against the model, and `test_colours.py`, the colour of every line |
 | `docs/` | Spec, decisions, the proposed books, the input roadmap, the manual draft |
 | `index.html`, `play/`, `assets/`, `downloads/` | The landing page, its player, its screenshots and the cartridge it plays |
 | `art/` | The prompts for the paintings |

@@ -7,7 +7,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - Wrote the brief, the spec, the list of decisions and the manual draft, in [`BRIEF.md`](BRIEF.md) and [`docs/`](docs/).
 - Wrote the engine as a Python model (`tools/engine.py`), and the book checker, the solver and the terminal player beside it.
 - Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
-- Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound.
+- Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound. Chose the colours in detail, from Michael Borck's outline of which things should differ.
 - Drew the title, the shelf and the date spin's digits from the cartridge's font, with `tools/art.py`, and the sixteen signs of *Signs of Life*.
 - Wrote the tests, the README and the landing page ([`index.html`](index.html)), and the tool that lays out the poster, the box and the cartridge label.
 - Made the box painting. It came from a generative image model run on my own machine, and the cartridge's real title screen was then put on the monitor in the painting. [`art/README.md`](art/README.md) has the prompts and says what the model did not paint.
@@ -16,7 +16,7 @@ The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://g
 
 ## What I did
 
-I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel. I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
+I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md) records choices I made, such as building the cartridge before the playtest because the terminal did not give the feel, and putting the game in colour. I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the scene, not a 2600 expert.
 
 ## The song
 
@@ -24,7 +24,7 @@ I had the idea and I set the direction. [`docs/decisions.md`](docs/decisions.md)
 
 ## The trailer
 
-The trailer at the top of the game's page was made with [Trailerwright](https://github.com/retroverse-studios/trailerwright). The gameplay in it is recorded from the cartridge, played by a program. Generative AI models wrote the narration and made the paintings, the music and the voice. Michael Borck chose the style, watched the first versions of the studio's trailers and asked for changes. [How the trailers are made](https://trailerwright.retroverse.studio/making-trailers.html).
+The trailer at the top of the game's page was made with [Trailerwright](https://github.com/retroverse-studios/trailerwright). The gameplay in it is recorded from the cartridge, played by a program, which asks two of the witnesses real questions. Generative AI models wrote the narration and made the paintings, the music and the voice. Michael Borck chose the style, watched the first versions of the studio's trailers and asked for changes. [How the trailers are made](https://trailerwright.retroverse.studio/making-trailers.html).
 
 ## What AI did not make
 
@@ -44,6 +44,7 @@ The manual ([`docs/manual.md`](docs/manual.md)) has the full table of where each
 - Each book has a written walkthrough that is played as a script.
 - `tests/test_engine.py` runs those checks as 42 tests.
 - `tests/test_cart.py` has 13 tests that play the cartridge in the lab kit's 6507 against the Python model, letter for letter: every book's walkthrough, every ending of every book, random sentences, the joystick, and the title, shelf and date spin.
+- `tests/test_colours.py` has 5 tests that play every book to an ending and check the colour of every line, and of the title, the shelf and the date.
 - `kit/tools/check_page.py` checks in headless Chrome that the browser player starts the cartridge.
 - Some facts in the manual's history of ELIZA are marked to be checked again. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/please-go-on/issues) or send a pull request.
 

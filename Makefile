@@ -31,7 +31,12 @@ $(GEN)/art.inc: tools/art.py tools/font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/art.py $(GEN) $(ART0)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/book_equ.inc $(GEN)/art.inc
+# The colour of every row of every screen.
+$(GEN)/rows.inc: tools/mkrows.py tools/art.py tools/engine.py $(KIT)/tools/rows.py $(addsuffix /book.toml,$(BOOKS))
+	@mkdir -p $(GEN)
+	$(PY) tools/mkrows.py $@ $(BOOKS)
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/book_equ.inc $(GEN)/art.inc $(GEN)/rows.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
 
@@ -50,6 +55,7 @@ gif: $(ROM)
 	$(PY) tools/spin_gif.py
 
 print: $(ROM)
+	$(PY) tools/box_screen.py
 	$(PY) tools/print_art.py
 
 # The cartridge the landing page plays and offers.

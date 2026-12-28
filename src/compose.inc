@@ -7,7 +7,7 @@
 ; carry set if it did something.
         SUBROUTINE
 CompUnit
-        TIME_LEFT 34
+        TIME_LEFT 35            ; 31, and 3 for a round of units with nothing to do
         bcs .go
         clc
         jmp FarRet

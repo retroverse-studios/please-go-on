@@ -15,7 +15,7 @@ These were open questions. The spec takes a default for each so work can start. 
 | How a sentence is built | Any words, in any order, up to 8 | ELIZA only looks for keywords, so order rarely matters, and a free list is the easiest to play and to drive by voice |
 | Taking a new word | Automatic, with a chime and a line saying which | One less thing to do. Nobody wants to miss a clue for not pressing fire |
 | How long a book is | Aim for 20 to 40 minutes | One sitting without saving |
-| The look | The kit's scanlines (`KIT_SCANLINES`) for a terminal's look. One colour | Already built for Phosphor Deep. Row colours stay an option (see "Screens") |
+| The look | The kit's scanlines (`KIT_SCANLINES`) for a terminal's look. A colour for each row since 2026-12-28 | Already built for Phosphor Deep. What each colour means is decision 40 |
 
 ## The whole loop
 
@@ -125,7 +125,7 @@ The act appears at the top once act two starts: ACT 2: WHO, AND WHY?
 
 The witness's reply is printed a letter at a time at teletype speed, with a soft click a letter. Fire skips to the end of the reply. **(try)** the speed: about 15 letters a second.
 
-**Row colours, maybe later.** Many Worlds has a kernel that gives every row its own colour. With it, your lines and the witness's lines could differ, and NEW WORD could flash. Nobody has yet put row colours and the kit's scanlines together. Start with one colour and `>`.
+**Row colours.** Built 2026-12-28 with the kit's `KIT_ROW_COLOUR`, which gives every row of the picture its own colour, with the scanlines or the flicker. Your lines are white, the witness's are in the book's colour, news is green, and what the stick and fire do is yellow. Decision 40 has the whole list.
 
 ### The ending
 
@@ -375,4 +375,4 @@ A fourth ending is possible: TOM SLEPT alone, said to Fenwick, before Nell's par
 3. The fourth ending.
 4. How much the librarian remembers between books, given the RAM it is allowed to keep.
 5. Whether the workings show the pattern, or only the keyword.
-6. Row colours with scanlines, if one colour proves too plain.
+6. Row colours with scanlines: done, 2026-12-28 (decision 40).

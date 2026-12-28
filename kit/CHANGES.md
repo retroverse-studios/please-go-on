@@ -2,6 +2,28 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-28: each line of text has its own colour (KIT_TEXT_COLOUR)
+
+With `KIT_TEXT_COLOUR` the two lines of text shared one colour. Each now has its own, with a blank line over each. A cartridge that uses it must do three things: `TEXT_COLOUR` is told the line in A (8 or 16), the picture is one line longer, so run the tests again, and `r2` is the kit's while the picture is drawn. Asked for by Lot & Block, which shows what the stick and fire will do in blue and what to know in white.
+
+A cartridge that does not define it has nothing to change: the kit builds byte for byte as before.
+
+## 2026-12-28: the page check looks for colour, not green
+
+`tools/check_page.py` failed a first screen of white and coloured lines. It now asks that a fifth of the lit dots have a colour, so a picture without any still fails. A cartridge has nothing to change.
+
+## 2026-12-28: a colour for every row (KIT_ROW_COLOUR)
+
+A cartridge may define `KIT_ROW_COLOUR`, and each of the picture's 80 rows has a colour of its own, with the cursor kept, with scanlines, flicker or both. No zero page. New files: `src/kit_far.inc`, which goes in a slice of the cartridge's choosing, and `tools/rows.py`, which writes the lists of colours. `kit_map.inc` colours its lists too. Asked for by Hands-on AI Lab. `KIT.md`, "A colour for every row"; `make -C example test-row-colour`.
+
+A cartridge has nothing to change: without it the kit builds byte for byte as before. One that opts in must run its own tests again: the kit takes about 30 cycles more of each frame.
+
+## 2026-12-28: the two lines of text may have their own colour (KIT_TEXT_COLOUR)
+
+A cartridge may define `KIT_TEXT_COLOUR` and a macro `TEXT_COLOUR`, and rows 64 to 79 are drawn in the colour the macro gives, after one blank line. Asked for by Lot & Block, whose text ran into its map. `KIT.md`, "A colour for the text", has the rules: a room sets its own colour every frame, and a kernel of a room's own draws 129 lines.
+
+A cartridge has nothing to change: without it the kit builds byte for byte as before.
+
 ## 2026-12-02: the dots and the help pages may be left out (KIT_NO_DOTS, KIT_NO_HELP)
 
 A cartridge may define `KIT_NO_DOTS`, and `Plot`, `Unplot`, `FlipDot` and `ClearCol` are left out of the fixed slice: about 165 bytes. It may define `KIT_NO_HELP`, and `HelpStep` and its table are left out, about 57 bytes, and it needs no `HelpLo` or `HelpHi`. Asked for by Please Go On, which draws only text and whole pictures, and needed 160 bytes of the fixed slice for a font of 96 characters. `KIT.md`, "Room for more rooms". The map plots dots, so `KIT_MAP` with `KIT_NO_DOTS` stops the build. The example uses all of them, so no test of the example defines either; Please Go On builds with both and runs its tests.

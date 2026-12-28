@@ -17,7 +17,6 @@
 ; case's sentence and words held for its own variables (game_zp.inc): no
 ; book is open while it runs.
 
-COL_LIB         = $C8           ; the library's colour: a 1966 terminal's green
 L_HEAD          = $01           ; ltodo: row 0, the shelf's heading
 L_ARROW         = $02           ; row 1, an arrow over the chosen item
 L_MARKS         = $04           ; row 9, a star under each book solved
@@ -154,6 +153,7 @@ LibIn   lda lart                ; nothing until the picture is in
         bpl .set
         ldx #NITEMS-1
 .set    stx lsel
+        jsr LRows               ; the shelf in its colour
         lda ltodo
         ora #L_ARROW|L_INFO0|L_INFO1|L_INFO2
         sta ltodo
@@ -183,9 +183,6 @@ LSpin   lda lrem
 .open   ldx lsel
         lda BookSl,x
         sta bsl
-        lda BookCol,x
-        sta COLUP0
-        sta COLUP1
         lda #0
         sta ltodo
         sec
@@ -265,7 +262,8 @@ LSpin   lda lrem
         ora lrem+1
         beq .land
         jmp .no
-.land   lda #SN_ACT
+.land   jsr LRows               ; from the librarian's green to the book's colour
+        lda #SN_ACT
         jsr LTune
         jmp .no
 
@@ -274,7 +272,7 @@ LSpin   lda lrem
 LibStep lda lart
         cmp lend
         beq .rows
-        TIME_LEFT 26            ; a piece of the picture: 40 bytes, about 21 ticks
+        TIME_LEFT 28            ; a piece of the picture: 40 bytes, about 21 ticks
         bcc .none
         ldx lart
         ldy ArtCol,x
@@ -295,6 +293,11 @@ LibStep lda lart
         tax
         tya
         jsr Blit
+        lda lart                ; the last piece: out of the dark
+        cmp lend
+        bne .piece
+        jsr LRows
+.piece
         sec
         jmp FarRet
 .none   clc
@@ -431,7 +434,7 @@ LDigit  lda lsub
         jmp FarRet
 
 .draw   pha
-        TIME_LEFT 32            ; two runs of 24: about 26 ticks
+        TIME_LEFT 36            ; two runs of 24: 32 ticks, and 3 for a round of idle units
         pla
         bcc .no
         sta ldrawn,x
@@ -474,7 +477,7 @@ LDigit  lda lsub
 
 ; ---------------------------------------------------------------- helpers
 ; LReset: no book's work left over: the engine, the printing, the rows,
-; the sounds. The library's colour.
+; the sounds.
 LReset  lda #0
         sta phase
         sta todo
@@ -495,14 +498,34 @@ LReset  lda #0
         sta drow
         sta cur
         sta hold
-        lda #COL_LIB
-        sta COLUP0
-        sta COLUP1
         rts
 
-; LArt: copy pieces X to Y-1 of the pictures; no rows to write yet.
+; LRows: the colours of the library's screen: the shelf's by its item, the
+; date's by its book and whether it has landed.
+        SUBROUTINE
+LRows   ldx scr
+        lda #ROWS_SHELF
+        cpx #S_SHELF
+        beq .item
+        lda #0                  ; the title's
+        bcc .put
+        lda #ROWS_ROLL
+        ldx lrem
+        bne .item
+        ldx lrem+1
+        bne .item
+        lda #ROWS_LAND
+.item   clc
+        adc lsel
+.put    ora #$80                ; as the kit's ROWS
+        sta nextroom
+        rts
+
+; LArt: copy pieces X to Y-1 of the pictures; no rows to write yet. In the
+; dark, so that the old picture is not seen being covered.
 LArt    stx lart
         sty lend
+        ROWS ROWS_DARK
         lda #0
         sta ltodo
         rts

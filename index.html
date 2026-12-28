@@ -329,9 +329,9 @@ footer p { max-width: 52rem; }
       <p>Four people were on the rock that night. One of them is mistaken. One of them is lying. One of them will not say anything at all until you name the right thing. Act one: did the light go out? Act two: who let it, and why?</p>
     </div>
     <figure class="screen">
-      <img src="assets/opening.png" width="560" height="520" alt="The real screen: THE DARK LIGHT, GANNET ROCK, 1871, and the case in amber letters on black" loading="lazy">
+      <img src="assets/opening.png" width="560" height="520" alt="The real screen: THE DARK LIGHT, GANNET ROCK, 1871, the case in white letters, the question of act 1 in green, and PRESS FIRE in yellow" loading="lazy">
       <span class="tag real">As played</span>
-      <figcaption>The opening, on the cartridge. Amber letters, 24 to a line, the way a terminal printed them.</figcaption>
+      <figcaption>The opening, on the cartridge. 24 letters to a line, the way a terminal printed them, and each book in a colour of its own.</figcaption>
     </figure>
   </div>
 
@@ -379,9 +379,9 @@ footer p { max-width: 52rem; }
   <p class="small">ELIZA with its DOCTOR script, from Weizenbaum's paper of 1966. The witnesses on Gannet Rock run on the same rules. Their answers are for you to find.</p>
 
   <div class="shots">
-    <figure><img src="assets/greeting.png" width="560" height="520" alt="The real screen: Abel Rusk greets you, and below are the groups of words FOLK, ASK, THING, DO and TALK" loading="lazy"><figcaption><b>1. Meet them</b>Pick a witness. They speak first. Below the talk are the words you hold, in five groups.</figcaption></figure>
-    <figure><img src="assets/sentence.png" width="560" height="520" alt="The real screen: the sentence WHAT HAPPENED being built from the word list" loading="lazy"><figcaption><b>2. Build a sentence</b>Left and right change the group, up and down choose a word, fire adds it. Hold fire to say it.</figcaption></figure>
-    <figure><img src="assets/reply.png" width="560" height="520" alt="The real screen: Abel Rusk answers that nothing happened, the light burns all night as it has since he came" loading="lazy"><figcaption><b>3. Listen</b>The answer prints a letter at a time. A good one hands you a new word. That word is your clue.</figcaption></figure>
+    <figure><img src="assets/greeting.png" width="560" height="520" alt="The real screen: Abel Rusk greets you, and below are the groups of words FOLK, ASK, THING, DO and TALK" loading="lazy"><figcaption><b>1. Meet them</b>Pick a witness. They speak first, in the book's own colour. Below the talk, in yellow, are the words you hold, in five groups.</figcaption></figure>
+    <figure><img src="assets/sentence.png" width="560" height="520" alt="The real screen: the sentence WHAT HAPPENED being built from the word list" loading="lazy"><figcaption><b>2. Build a sentence</b>Left and right change the group, up and down choose a word, fire adds it. Your words are white. Hold fire to say them.</figcaption></figure>
+    <figure><img src="assets/reply.png" width="560" height="520" alt="The real screen: Abel Rusk answers that nothing happened, the light burns all night as it has since he came" loading="lazy"><figcaption><b>3. Listen</b>The answer prints a letter at a time. A good one hands you a new word, in green. That word is your clue.</figcaption></figure>
   </div>
 
   <ul class="facts">
@@ -389,8 +389,9 @@ footer p { max-width: 52rem; }
     <li><b>Trust goes up and down</b>Each witness has a number for how far they trust you. Some words calm them. Some make them clam up.</li>
     <li><b>ELIZA's own rules</b>Keywords with ranks, patterns with gaps, I swapped for YOU, replies taken in turn. The game adds three things: a reply can teach a word, set a fact, or change trust.</li>
     <li><b>No processor in the cartridge</b>The console's own 6507 runs the engine, 105 rules and 138 replies. The cartridge is 128K of memory and nothing else.</li>
+    <li><b>Colour says who is talking</b>You are white. The witness has the book's colour. New words and other news are green. Anything the stick and fire can do is yellow.</li>
     <li><b>Two pictures</b>The left difficulty switch picks one. B: scanlines, like a terminal, with no flicker. A: solid letters twice as tall that flicker at 30 a second.</li>
-    <li><b>Checked, line for line</b>Every line the cartridge prints is compared with a Python model of the engine, in a model of the 6507, over every ending and a hundred random sentences. Every frame is 262 lines.</li>
+    <li><b>Checked, line for line</b>Every line the cartridge prints is compared with a Python model of the engine, in a model of the 6507, over every ending and a hundred random sentences, and so is the colour of every line. Every frame is 262 lines.</li>
   </ul>
   <p class="small" style="margin-top:2rem">It has been played in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge, but few people have played it through. That is where you come in.</p>
 </section>
@@ -442,7 +443,7 @@ footer p { max-width: 52rem; }
     <div>
       <p>The cartridge opens on its title. Press fire for the shelf, push left and right to choose a book, and press fire to open it. The year rolls from 1966, the librarian's year, back or forward to the book's own. Press fire to land it at once.</p>
       <p>Choose a witness from the list and press fire. They greet you. Under the talk is your sentence, and under that the words you hold, in five groups: FOLK, ASK, THING, DO and TALK. Arrows on the right of the list mean there are more words above or below.</p>
-      <p>Pick words one at a time and hold fire to say the sentence. Whatever they answer, read it twice. When a reply teaches you a word, it is added to its group. TALK has SAY IT, TAKE BACK, START AGAIN and GOODBYE, which goes back to the list.</p>
+      <p>Pick words one at a time and hold fire to say the sentence. Whatever they answer, read it twice. What the stick and fire can do is always yellow, your words are white, and the witness speaks in the book's colour. When a reply teaches you a word, it is added to its group. TALK has SAY IT, TAKE BACK, START AGAIN and GOODBYE, which goes back to the list.</p>
       <table>
         <tr><th>Control</th><th>What it does</th></tr>
         <tr><td>Fire</td><td>Past the title; open the chosen book; past the opening; talk to the chosen witness; add the chosen word</td></tr>
@@ -478,9 +479,9 @@ python3 tools/play.py books/signs-of-life</pre>
   <h2>One shelf. Many years.</h2>
   <p class="lede">The cartridge opens on a bookshelf. Pick a book, the date spins back to its year, and a new case begins. A book you have solved gets a star under its spine, until the console is switched off.</p>
   <div class="shots" style="grid-template-columns:repeat(3,1fr)">
-    <figure><img src="assets/title.png" width="560" height="520" alt="The real screen: RETROVERSE STUDIOS, PLEASE GO ON in large letters, A DETECTIVE GAME, YOU PLAY BY TALKING, PRESS FIRE" loading="lazy"><figcaption><b>The title</b>In the library's green, the colour of a 1966 terminal.</figcaption></figure>
-    <figure><img src="assets/shelf.png" width="560" height="520" alt="The real screen: four book spines marked 1871, 1909, 1966 and 2190, and an old terminal, on a shelf. THE DARK LIGHT, GANNET ROCK, 1871 is chosen" loading="lazy"><figcaption><b>The shelf</b>Four books to open, and the librarian's terminal.</figcaption></figure>
-    <figure><img src="assets/spin.png" width="560" height="520" alt="The real screen: the year rolling back in large digits, over THE DARK LIGHT, GANNET ROCK, 1871" loading="lazy"><figcaption><b>The date spins</b>From 1966 to the book's year, back or forward, slowing as it lands.</figcaption></figure>
+    <figure><img src="assets/title.png" width="560" height="520" alt="The real screen: RETROVERSE STUDIOS, PLEASE GO ON in large letters, A DETECTIVE GAME, YOU PLAY BY TALKING, PRESS FIRE" loading="lazy"><figcaption><b>The title</b>Its colours run through the shelf's years, from the amber of 1871 to the blue-green of 2190.</figcaption></figure>
+    <figure><img src="assets/shelf.png" width="560" height="520" alt="The real screen: four book spines marked 1871, 1909, 1966 and 2190, and an old terminal, on a shelf. THE DARK LIGHT, GANNET ROCK, 1871 is chosen" loading="lazy"><figcaption><b>The shelf</b>Four books to open, and the librarian's terminal. The shelf takes the colour of the book you point at.</figcaption></figure>
+    <figure><img src="assets/spin.png" width="560" height="520" alt="The real screen: the year rolling back in large digits, over THE DARK LIGHT, GANNET ROCK, 1871" loading="lazy"><figcaption><b>The date spins</b>From 1966 to the book's year, back or forward, slowing as it lands. It rolls in green and lands in the book's colour.</figcaption></figure>
   </div>
   <div class="shelf">
     <div class="book open"><span class="tag real">Out now</span><div class="year">1871</div><h3>The Dark Light</h3><p>A lighthouse, a dark hour and a boat on the reef.</p></div>
@@ -503,7 +504,7 @@ python3 tools/play.py books/signs-of-life</pre>
   <div class="extras">
     <figure><img src="downloads/date-spin.gif" width="560" height="520" alt="The real screen, moving: the shelf, the year rolling back from 1966 to 1871 and The Dark Light's opening, then along the shelf and forward to 2190 and Signs of Life" loading="lazy">
       <figcaption><b>The date spins</b>Back to 1871, then forward to 2190. 19 seconds, looping.
-      <span class="get"><a href="downloads/date-spin.gif" download>GIF, 133K</a></span></figcaption></figure>
+      <span class="get"><a href="downloads/date-spin.gif" download>GIF, 162K</a></span></figcaption></figure>
     <figure><img src="assets/extra-poster.jpg" width="600" height="800" alt="The poster: PLEASE GO ON in tall letters over four rows, 1871, 1909, 1966 and 2190, each with its book's title, a line about it and its real opening screen" loading="lazy">
       <figcaption><b>The poster</b>18 by 24 inches.
       <span class="get"><a href="downloads/please-go-on-poster.pdf" download>PDF</a><a href="downloads/please-go-on-poster.png" download>PNG</a></span></figcaption></figure>

@@ -231,8 +231,7 @@ def prepare(book: Book) -> dict:
     op = [book.title, f"{book.place}, {book.year}", ""]
     for para in book.opening:
         op += wrap(para) + [""]
-    op += [book.acts[0]]
-    op += [""] * (ROWS - 1 - len(op)) + ["PRESS FIRE"]
+    op += [""] * (ROWS - 2 - len(op)) + [book.acts[0], "PRESS FIRE"]     # always the last two rows: mkrows.py
     fixed["OPEN"] = texts.rows(screen(op))
     p["fixed"] = fixed
 
@@ -472,7 +471,6 @@ def build(books: list, first_slice: int):
     lib.append("; Made by tools/cart.py. Do not edit.")
     lib.append(f"NBOOKS  = {len(books)}")
     lib += asm_list("BookSl", [i["slice"] for i in info])
-    lib += asm_list("BookCol", [f"${b.colour:02X}" for b in books])
     lib += asm_list("BookYrLo", [f"${bcd(b.year % 100):02X}" for b in books])
     lib += asm_list("BookYrHi", [f"${bcd(b.year // 100):02X}" for b in books])
     rem = [abs(LIB_YEAR - b.year) * SPIN_ROWS for b in books]

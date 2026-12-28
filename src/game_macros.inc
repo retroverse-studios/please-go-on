@@ -30,6 +30,12 @@
         jsr FarCall
         ENDM
 
+; FARX routine, slice: the same, with X handed to it.
+        MAC FARX
+        stx tmp+1
+        FAR {1}, {2}
+        ENDM
+
 ; WDREAD table: A = table[Y] from the book's words, in its slice. Keeps Y.
         MAC WDREAD
         lda #<{1}

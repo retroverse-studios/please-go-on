@@ -4,7 +4,7 @@
 
 It was made with limn and the SDXL model `juggernautXL_v9` on the author's own machine, at 896 by 1152, seed 1871, with the negative prompt below. The prompt (in `boxart.json`) asked for four books with their scenes rising from them; the model painted the library and the terminal and left those out. Seed 47 of the same prompt was a close second. The lighthouse prompt below was tried with seeds 47 and 1871 and not used: both times the model lit the lamp, and the story needs it dark.
 
-The title screen went on the monitor in Python: `assets/title.png` cropped to its picture, scaled into the screen's rectangle (343, 569 to 551, 767), brightened, with a soft glow and rounded corners, over a dark green.
+The title screen goes on the monitor in Python, with `tools/box_screen.py`: `assets/title.png` cropped to its picture, scaled into the screen's rectangle (343, 569 to 551, 767), brightened, with a soft glow and rounded corners, over near black. `make print` does it again each time, so the box shows the title as it is now. It has been the title in colour since 2026-12-28.
 
 The rest are still to make. The box on the landing page's first screen is still the SVG stand-in.
 

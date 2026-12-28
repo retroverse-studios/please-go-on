@@ -53,6 +53,8 @@ C_GROUP         = $A0           ; the open group's words, up to 32
 ; ---------------------------------------------------------------- entry
         SUBROUTINE
 EngSay  jsr EngWit
+        lda #3
+        jsr SetV
         lda #JOB_ECHO
         sta jobs
         lda #1
@@ -69,6 +71,8 @@ EngSay  jsr EngWit
         SUBROUTINE
 EngGreet
         jsr EngWit
+        lda #V_YOU              ; no echo: the first words are the witness's
+        jsr SetV
         lda #0
         sta evts
         ldx wid
@@ -120,6 +124,14 @@ EngWit  lda wid
         sta wsl
         rts
 
+; SetV: A into C_VOICE.
+SetV    pha
+        jsr ECntPage
+        pla
+        ldy #C_VOICE
+        ldx #RAM_WRK
+        jmp RamWr
+
 ; ECntPage: rp at the page of counters in RAM_WRK.
 ECntPage lda #<CNT
         sta rp
@@ -148,7 +160,7 @@ NextIn  tay
 ; Timer ticks each phase's unit needs at most, measured, and 2 more. UFill
 ; copies a whole word of a gap: about 140 cycles a cell, 39 for a word of
 ; 12 cells, the longest tools/cart.py allows.
-UnitNeed .byte 14, 30, 10, 24, 10, 39, 30
+UnitNeed .byte 14, 30, 10, 27, 12, 39, 35
 UnitLo  .byte <(UKeys-1), <(URule-1), <(UNone-1), <(UApply-1), <(UJob-1), <(UFill-1), <(UWrap-1)
 UnitHi  .byte >(UKeys-1), >(URule-1), >(UNone-1), >(UApply-1), >(UJob-1), >(UFill-1), >(UWrap-1)
 
@@ -495,6 +507,16 @@ UJob    lda njob
         stx wwidth
         ldx bsl                 ; the words' templates are in the book's slice
         stx tsl
+        pha                     ; whose words: yours, then the witness's, then news
+        jsr ECntPage
+        ldy #C_VOICE
+        ldx #RAM_WRK
+        jsr RamRd
+        tax
+        lda NextV,x
+        ldx #RAM_WRK
+        jsr RamWr
+        pla
         cmp #JOB_ECHO
         bne .nech
         dec wwidth
@@ -532,6 +554,10 @@ UJob    lda njob
         sta tidy
         jsr TplNext
 .x      rts
+
+; The voice of the next text, by the one before: C_VOICE is 3 for a sentence
+; about to be echoed, and V_YOU for a greeting, which has no echo.
+NextV   .byte V_NEWS, V_WIT, V_NEWS, V_YOU
 
 ; TplByte: A = the byte at tpos. TplNext: move on one.
 TplByte lda tpos
@@ -793,7 +819,16 @@ LineAt  lda qtail
         rts
 
 ; Open: a fresh line at qtail, all spaces, with a > if this is the echo.
-Open    jsr LineAt
+Open    jsr ECntPage
+        ldy #C_VOICE
+        ldx #RAM_WRK
+        jsr RamRd
+        pha
+        jsr LineAt
+        pla
+        ldy #AT_VOICE
+        ldx #RAM_SCR
+        jsr RamWr
         lda #" "
         ldx #24
         jsr RamFill

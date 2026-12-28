@@ -5,6 +5,19 @@
         org (SLICES - 1) * $800
         rorg $F800
 
+    IFCONST KIT_ROW_COLOUR
+Reset   sei
+        cld
+        ldx #$FF
+        txs
+        lda #0
+.clr    sta 0,x                 ; the TIA and the RAM, $FF down to $01
+        dex
+        bne .clr
+        lda #KIT_FAR            ; the rest is in kit_far.inc. (Not the loop: it writes $3F)
+        sta $3F
+        jmp FarReset
+    ELSE
 Reset   sei
         cld
         ldx #$FF
@@ -37,6 +50,7 @@ Reset   sei
         sta nextroom
         lda #SL_MENU
         sta curslice
+    ENDIF
 
 ; ---------------------------------------------------------------- the frame
 ; Lines 0-2 VSYNC. 3-55 picture off: input, then the room's work. 56-215 the
@@ -80,13 +94,23 @@ Frame   lda #2
         sta RESP1               ; 38
         sta WSYNC
         sta HMOVE
+    IFCONST KIT_ROW_COLOUR
+        lda #KIT_FAR
+        sta $3F
+        jsr FarFrame            ; the controls, and new colours for the rows if asked for
+    ELSE
         jsr ReadInput           ; long after the HMOVE
+    ENDIF
         sta HMCLR
 
         lda nextroom            ; a new room: clear the picture over the next few
         bmi .work               ; frames, with the picture off, then start it
         sta room
+    IFCONST KIT_ROW_COLOUR
+        lda #$FD                ; and its first list of colours
+    ELSE
         lda #$FF
+    ENDIF
         sta nextroom
         lda #CLEAR_UNITS+1
         sta clearing
@@ -129,13 +153,28 @@ Frame   lda #2
 ; the stack pointer sits on ENABL, so each line's php writes "is this the
 ; cursor's row?" into the ball's enable bit. Nothing is called from here,
 ; and the stack is empty at this point of the frame, so $FF puts it back.
+    IFCONST KIT_TEXT_COLOUR
+HiTail  ldy #15                 ; rows 64 to 79 only, after a room's own kernel, which
+        lda #8                  ; has set the first line's colour: the next change is after row 71
+        bne .stop
+.hires  ldy #79                 ; all 80 rows
+HiGo    lda #16                 ; and the first change of colour after row 63
+.stop   sta TEXTGAP
+        ldx #ENABL
+    ELSE
 .hires  ldy #79                 ; all 80 rows
         bne HiGo
 HiTail  ldy #15                 ; rows 64 to 79 only, after a room's own kernel
 HiGo    ldx #ENABL
+    ENDIF
         txs
+    IFCONST KIT_ROW_COLOUR
+        lda #KIT_ROW_RAM        ; each row's top line starts with its colour
+    ELSE
         lda #RAM_PIC
+    ENDIF
         sta $3E
+HiOn
     IFCONST KIT_DISPLAY_SWITCH
         lda flicker             ; the cartridge's choice, this frame
         beq .scan
@@ -162,8 +201,45 @@ BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
         ENDIF
         ALIGN 256
       ENDIF
-.s      sta WSYNC
-HiS     HLINE COL0,COL2,COL4,COL6,COL8,COL10,0      ; 57
+.s
+    IFCONST KIT_ROW_COLOUR
+        dex                     ; each row's top line starts by pulling
+        txs
+    ENDIF
+        sta WSYNC
+HiS
+    IFCONST KIT_ROW_COLOUR
+        HROW COL0,COL2,COL4,COL6,COL8,COL10,0       ; 57
+        lda #$80                ; 59
+        sta HMP0                ; 62
+        sta HMP1                ; 65
+        lda #0                  ; 67
+        sta HMBL                ; 70
+        pla                     ; 74: the stack pointer back on ENABL
+        nop                     ; 76, the bottom line's 0
+        sta HMOVE               ; 3
+        lda COL1,y              ; 7
+        sta GRP0                ; 10
+        lda COL3,y              ; 14
+        sta GRP1                ; 17
+        ldx COL9,y              ; 21
+        cpy cur                 ; 24: is this the cursor's row?
+        php                     ; 27: the pull is in the next top line
+        sta HMCLR               ; 30: the players' 0 for the late HMOVE
+        lda #$80                ; 32: which moves the ball 8 left of this,
+        sta.w HMBL              ; 36: so not at all
+        lda COL5,y              ; 40
+        sta GRP0                ; 43
+        lda COL7,y              ; 47
+        sta GRP1                ; 50
+        stx GRP0                ; 53
+        lda COL11,y             ; 57
+        sta GRP1                ; 60
+        lda #KIT_ROW_RAM        ; 62
+        sta $3E                 ; 65
+        bit frame               ; 68
+    ELSE
+        HLINE COL0,COL2,COL4,COL6,COL8,COL10,0      ; 57
         lda #$80                ; 59: right 8 at the next line's start
         sta HMP0                ; 62
         sta HMP1                ; 65
@@ -176,11 +252,20 @@ HiS     HLINE COL0,COL2,COL4,COL6,COL8,COL10,0      ; 57
         lda COL3,y              ; 14
         sta GRP1                ; 17
         ldx COL9,y              ; 21
+    IFCONST KIT_TEXT_COLOUR
+        nop                     ; 23: the ball is as the top line left it
+        nop                     ; 25
+        sta HMCLR               ; 28: the players' 0 for the late HMOVE
+        lda #$80                ; 30: which moves the ball 8 left of this,
+        sta HMBL                ; 33: so not at all
+        bit frame               ; 36
+    ELSE
         cpy cur                 ; 24: is this the cursor's row?
         php                     ; 27
         pla                     ; 31
         lda #$80                ; 33: the late HMOVE moves the ball 8 left of this,
         sta HMBL                ; 36: so not at all
+    ENDIF
         lda COL5,y              ; 40
         sta GRP0                ; 43
         lda COL7,y              ; 47
@@ -188,9 +273,16 @@ HiS     HLINE COL0,COL2,COL4,COL6,COL8,COL10,0      ; 57
         stx GRP0                ; 53
         lda COL11,y             ; 57
         sta GRP1                ; 60
+    IFCONST KIT_TEXT_COLOUR
+        cpy TEXTGAP             ; 63: the last row over a line of text?
+        beq .gap                ; 65
+        bit frame               ; 68
+    ELSE
         lda #0                  ; 62
         sta HMP0                ; 65
         sta HMP1                ; 68
+    ENDIF
+    ENDIF
         dey                     ; 70
         sta HMOVE               ; 73: late, so 0 is 8 dots left
         bpl HiS                 ; 76, the next line's 0
@@ -199,25 +291,76 @@ HiS     HLINE COL0,COL2,COL4,COL6,COL8,COL10,0      ; 57
         ERR
       ENDIF
         jmp HiOff               ; 2 of the line after the picture, as after HiEnd's WSYNC
+      IFCONST KIT_TEXT_COLOUR
+.gap    nop                     ; 68
+        nop                     ; 70
+        sta HMOVE               ; 73
+        jmp HiGapIn             ; 76, the blank line's 0
+      ENDIF
     ENDIF
     IF KIT_FLICK
 HiFlick lda frame
         lsr
         bcs .odd
 HiA     sta WSYNC
+    IFCONST KIT_ROW_COLOUR
+        HROW COL0,COL2,COL4,COL6,COL8,COL10,0
+    ELSE
         HLINE COL0,COL2,COL4,COL6,COL8,COL10,0
+    ENDIF
         sta WSYNC
         HLINE COL0,COL2,COL4,COL6,COL8,COL10,0
+    IFCONST KIT_ROW_COLOUR
+        lda #KIT_ROW_RAM
+        sta $3E
+    ENDIF
+      IFCONST KIT_TEXT_COLOUR
+        cpy TEXTGAP             ; the last row over a line of text?
+        beq HiGap
+      ENDIF
         dey
         bpl HiA
         bmi HiEnd
 .odd
 HiB     sta WSYNC
+    IFCONST KIT_ROW_COLOUR
+        HROW COL1,COL3,COL5,COL7,COL9,COL11,1
+    ELSE
         HLINE COL1,COL3,COL5,COL7,COL9,COL11,1
+    ENDIF
         sta WSYNC
         HLINE COL1,COL3,COL5,COL7,COL9,COL11,1
+    IFCONST KIT_ROW_COLOUR
+        lda #KIT_ROW_RAM
+        sta $3E
+    ENDIF
+      IFCONST KIT_TEXT_COLOUR
+        cpy TEXTGAP
+        beq HiGap
+      ENDIF
         dey
         bpl HiB
+    ENDIF
+    IFCONST KIT_TEXT_COLOUR
+      IF KIT_FLICK
+        bmi HiEnd
+      ENDIF
+; Each of the two lines of text has a colour of its own (KIT.md): one blank
+; line after row 63 and one after row 71, to change it in.
+HiGap   sta WSYNC
+HiGapIn lda #0
+        sta GRP0
+        sta GRP1
+        sta ENABL               ; a cursor on row 63 ends there
+        lda TEXTGAP             ; 14: on from the next row: 15, then 7
+        tay                     ; 16
+        dey                     ; 18
+        eor #16^8               ; 20: and the next stop: 8, then 16, which does not come again
+        sta TEXTGAP             ; 23
+        TEXT_COLOUR             ; the cartridge's macro: A is 8 for the first line and 16 for the second. X = the colour
+        stx COLUP0
+        stx COLUP1
+        jmp HiOn
     ENDIF
 HiEnd   sta WSYNC
 HiOff   lda #0
@@ -305,6 +448,7 @@ RoomWork
 Return  rts                     ; jsr Return: 12 cycles of nothing
 
 ; ---------------------------------------------------------------- input
+    IFNCONST KIT_ROW_COLOUR
 ReadInput
         lda SWCHA
         eor #$FF
@@ -337,6 +481,23 @@ ReadInput
 .done
     ENDIF
         rts
+    ELSE
+; FillRows: X rows of the table of rows from index Y down, colour A. Leaves
+; Y at the next. For FarFrame, which cannot reach the RAM from its slice.
+        SUBROUTINE
+FillRows
+        pha
+        lda #KIT_ROW_RAM
+        sta $3E
+        pla
+.l      sta ROWCOL+$400,y
+        dey
+        dex
+        bne .l
+        lda #KIT_FAR
+        sta $3F
+        rts
+    ENDIF
 
 ; ---------------------------------------------------------------- the picture
 ; Twelve column arrays of 80 bytes, three to a page, so an index never

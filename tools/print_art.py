@@ -30,7 +30,7 @@ BOOKS = [
      "The lamp went dark for an hour. The keeper swears it never went out."),
     ("one-passenger-short", 1909, "One Passenger Short", "Port Ashby", "#75b5ef",
      "212 came aboard. 211 walked off. Nobody remembers the last name on the list."),
-    ("night-operator", 1966, "The Night Operator", "The computing annexe", "#d6d6d6",
+    ("night-operator", 1966, "The Night Operator", "The computing annexe", "#a285e0",
      "Someone's private talk with the therapist program is pinned to the noticeboard."),
     ("signs-of-life", 2190, "Signs of Life", "The ship", "#75cceb",
      "You wake from a long sleep. Nobody speaks as you do now. Only the signs are left."),

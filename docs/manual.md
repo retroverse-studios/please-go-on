@@ -1,6 +1,6 @@
 # PLEASE GO ON: the manual
 
-**Draft, 2026-12-02.** It describes the cartridge as built, with four books. Facts marked *(check)* need a source read before the manual is printed.
+**Draft, 2026-12-28.** It describes the cartridge as built, with four books. Facts marked *(check)* need a source read before the manual is printed.
 
 ## What this is
 
@@ -10,7 +10,7 @@ The librarian is ELIZA itself: an old terminal at the end of the shelf. On this 
 
 ## How to play
 
-**The title and the shelf.** Press fire at the title. The shelf has four books and the librarian's terminal. Push left and right to choose a book; its title, place and year show underneath. Press fire to open it.
+**The title and the shelf.** Press fire at the title. The shelf has four books and the librarian's terminal. Push left and right to choose a book; its title, place and year show underneath, and the shelf takes that book's colour. Press fire to open it.
 
 **The date spins.** The year rolls from 1966, the librarian's year, to the book's year, and slows as it lands. Press fire to land it at once. Then the book's opening tells you what happened. Press fire to go on.
 
@@ -30,7 +30,7 @@ Left and right change the group. Up and down choose a word. Fire adds it to your
 
 **Say it.** Hold fire for a second, or choose SAY IT from TALK. The reply prints a letter at a time, like a teletype. Press fire to print the rest at once. Read every reply twice.
 
-**Learn words.** When a reply teaches you a word, NEW WORD shows under the rule, and the word joins its group. A word you do not hold yet cannot be said. Most of a book's words are earned this way, and they are the clues.
+**Learn words.** When a reply teaches you a word, NEW WORD shows in green under the reply, and the word joins its group. A word you do not hold yet cannot be said. Most of a book's words are earned this way, and they are the clues.
 
 **Leave.** GOODBYE in TALK takes you back to the list of witnesses. What they told you stays told.
 
@@ -48,6 +48,16 @@ Left and right change the group. Up and down choose a word. Fire adds it to your
 | SELECT | Take back the last word |
 | RESET | Back to the shelf. A book opened again starts from the beginning |
 | Left difficulty switch | B: scanlines, steady, like a terminal. A: solid letters that flicker, which some prefer on a television |
+
+### What the colours mean
+
+| Colour | Means |
+| --- | --- |
+| Yellow | What the stick and fire can do: the words you can choose, and any line that starts FIRE |
+| White | What you say, and the story being told to you |
+| The book's own colour | The witness, speaking to you. Amber in 1871, blue in 1909, violet in 1966, blue-green in 2190 |
+| Green | News from the library: a new word, a witness warming or closing up, the next act, the date as it rolls |
+| Grey | Words you cannot use now, once a case is over |
 
 ### People are not all alike
 
@@ -118,7 +128,7 @@ Act one: who is missing? Act two: where did he go?
 
 ### The Night Operator, 1966
 
-*The computing annexe.* The librarian's own year, so the date does not spin.
+*The computing annexe.* In violet. The librarian's own year, so the date does not spin.
 
 > The computing annexe never sleeps. On Monday a printout was pinned to the noticeboard: a private talk with the therapist program.
 
@@ -135,7 +145,7 @@ The book closest to ELIZA, and to what worried Weizenbaum about it: people telli
 
 ### Signs of Life, 2190
 
-*The ship.* The date spins forward.
+*The ship.* In blue-green. The date spins forward.
 
 > You wake from a long sleep. Nobody aboard speaks as you do now. Everyone knows the signs. Last night the garden froze.
 

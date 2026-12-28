@@ -127,7 +127,7 @@ def main():
         menu = picture(shot(os.path.join(args.out, "menu.png"), 6, "autostart=1"))
         share = lit_share(menu)
         say("powered on, the first screen shows: between 1% and 20% of the picture is lit", 0.01 < share < 0.20, f"{share:.1%}")
-        say("its text is green", coloured_share(menu) > 0.5, f"{coloured_share(menu):.0%} of lit pixels coloured")
+        say("it is in colour", coloured_share(menu) > 0.2, f"{coloured_share(menu):.0%} of lit pixels coloured")
     finally:
         server.shutdown()
     print(f"check_page: {'all pass' if not fails else str(fails) + ' FAILED'}. Screenshots are in {args.out}")

@@ -68,6 +68,12 @@ MapInit clc
         sta MREG
         ldx MSCREEN
         beq .map
+    IFCONST KIT_ROW_COLOUR
+        txa                     ; a list's colours
+        clc
+        adc #$80 + MAP_ROWS - 1
+        sta nextroom
+    ENDIF
         lda ListStart,x         ; a list
         sta MLIST
         lda ListLen,x
