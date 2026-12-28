@@ -202,7 +202,7 @@ For now, the terminal version shows the workings at any time: type `/why` after 
 |---|---|
 | The idea of ELIZA: keywords with ranks, patterns with gaps, I swapped for YOU, replies taken in turn, PLEASE GO ON when nothing matches | Joseph Weizenbaum, 1966. Credited by name |
 | The engine on this cartridge | New code, written for this game in 6502 assembly. Based on the paper's description, not on Weizenbaum's code |
-| The librarian's words | Open. Either Weizenbaum's 1966 DOCTOR script, used under its licence, or new writing in its style. See below |
+| The librarian's words | Not written yet, since the librarian is not wired up on this cartridge |
 | Every book, witness and word list | New writing for this game. All invented: no real people, ships or crimes |
 | A reply that teaches a word, sets a flag, or changes trust | New to this game |
 | The suspicious kind of witness | After PARRY, Kenneth Colby, 1972. Credited by name. No PARRY code or text is used |
@@ -211,10 +211,6 @@ For now, the terminal version shows the workings at any time: type `/why` after 
 | The picture, the letters and the text screen | The lab kit from Hands-on AI Lab |
 | Voice input | Hey Stella |
 | Speech | Planned: the AtariVox, designed by Richard Hutchinson around the SpeakJet chip and sold by AtariAge |
-
-### The DOCTOR script's licence
-
-Two sources disagree. The ELIZA history project, run by Jeff Shrager, says Weizenbaum's estate released the code and script under CC0, which gives up all rights. MIT's library record for the files is reported to say an MIT licence. Both allow use with credit, but read the licence file in MIT's copy before copying any of the script's wording into the librarian. Until then, treat the librarian as new writing in the 1966 style.
 
 ## How this was made
 

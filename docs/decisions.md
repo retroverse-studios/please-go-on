@@ -84,7 +84,7 @@ Settled choices and open questions. Add to this file as things are decided. Star
 
 ## Open
 
-**C. The librarian's words: Weizenbaum's 1966 DOCTOR script or new writing in its style?** Needs MIT's licence file read. Until then, new writing. `manual.md`, "The DOCTOR script's licence".
+**C. The librarian's words: Weizenbaum's 1966 DOCTOR script or new writing in its style?** Needs MIT's licence file read. Two sources disagree. The ELIZA history project, run by Jeff Shrager, says Weizenbaum's estate released the code and script under CC0, which gives up all rights. MIT's library record for the files is reported to say an MIT licence. Both allow use with credit, but read the licence file in MIT's copy before copying any of the script's wording into the librarian. Until then, treat the librarian as new writing in the 1966 style.
 
 **E. How long is a book?** Twenty to forty minutes would suit a sitting without saving. For The Dark Light the solver's shortest road is 10 sentences and the walkthrough, with mistakes, 31; for One Passenger Short, 9 and 23; for The Night Operator, 10 and 23. Only people playing them will say.
 
