@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The paintings</title>
+<meta name="description" content="The box painting is made, 2026-12-02. boxart.jpg is a library at night: a brass lamp, a green sea and a ship through the window, shelves of old books and an old monitor. boxart-screen.jpg is the…">
+<meta property="og:title" content="The paintings">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090f'/%3E%3Cpath d='M12 30l2-20h4l2 20z' fill='%23efe6d2'/%3E%3Crect x='13' y='5' width='6' height='5' fill='%23f0a830'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-art">
+<div class="bands"></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html">Please go on</a>
+  <nav>
+    <a href="index.html#play">Play</a>
+    <a href="manual.html">Manual</a>
+    <a href="hint-book.html">Hints</a>
+    <a href="index.html#extras">Take it home</a>
+    <a href="https://github.com/retroverse-studios/please-go-on">Source</a>
+  </nav>
+</div></header>
+
+<div class="doc-head"><div class="wrap">
+  <p class="over"><a href="index.html">A detective game for the Atari 2600</a></p>
+  <h1>The paintings</h1>
+  
+  <p class="paper">On paper nothing can be hidden, so every hint and answer is printed in full. Cover the page with a sheet of paper and slide it down as you read.</p>
+</div></div>
+
+<main class="wrap doc-wrap">
+  
+  <article class="doc">
+<p><strong>The box painting is made, 2026-12-02.</strong> <code>boxart.jpg</code> is a library at night: a brass lamp, a green sea and a ship through the window, shelves of old books and an old monitor. <code>boxart-screen.jpg</code> is the same with the cartridge's real title screen put on the monitor, which is the one the box, the label and the landing page's downloads use (<code>tools/print_art.py</code>).</p>
+<p>It was made with limn and the SDXL model <code>juggernautXL_v9</code> on the author's own machine, at 896 by 1152, seed 1871, with the negative prompt below. The prompt (in <code>boxart.json</code>) asked for four books with their scenes rising from them; the model painted the library and the terminal and left those out. Seed 47 of the same prompt was a close second. The lighthouse prompt below was tried with seeds 47 and 1871 and not used: both times the model lit the lamp, and the story needs it dark.</p>
+<p>The title screen goes on the monitor in Python, with <code>tools/box_screen.py</code>: <code>assets/title.png</code> cropped to its picture, scaled into the screen's rectangle (343, 569 to 551, 767), brightened, with a soft glow and rounded corners, over near black. <code>make print</code> does it again each time, so the box shows the title as it is now. It has been the title in colour since 2026-12-28.</p>
+<p>The landing page shows this box at the top, under the trailer, since 2026-12-28. The rest are still to make.</p>
+<p>Wanted:</p>
+<ul>
+<li><code>key.jpg</code>, 1344 by 768: the wide painting for the top of the case section.</li>
+<li><code>abel.jpg</code>, <code>tom.jpg</code>, <code>nell.jpg</code>, <code>fenwick.jpg</code>, 1152 by 896: one for each witness card.</li>
+</ul>
+<p>Every prompt begins <code>1981 vintage video game box art, epic airbrushed painting:</code> and ends <code>rich saturated gouache and airbrush, dramatic rim light, 1980s pulp illustration, no text</code>, with this negative prompt:</p>
+<pre><code>text, letters, numbers, words, typography, logo, watermark, signature, frame, border, photo, 3d render, anime</code></pre>
+<table>
+<thead>
+<tr>
+<th>Painting</th>
+<th>The middle of the prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boxart.jpg</code></td>
+<td>a tall red and white striped lighthouse on a black rock in a stormy sea at night, the lantern room at the top is completely dark with no beam, a full moon behind racing clouds, a small wooden sailing boat broken on jagged reef rocks below with one tiny lantern glowing, a single lit window in the keeper's cottage, rain, huge waves, mystery and dread</td>
+</tr>
+<tr>
+<td><code>key.jpg</code></td>
+<td>a lonely Victorian lighthouse on a rock far out at sea at night, its lamp dark, a wrecked supply boat on the reef in the foreground, a stormy sky with a pale moon, a lantern-lit figure climbing the outside stair, vast scale, mystery</td>
+</tr>
+<tr>
+<td><code>abel.jpg</code></td>
+<td>an old Victorian lighthouse keeper with a white beard and a heavy wool coat sitting by an iron stove, lamplight on his face, kind eyes looking into the distance as if remembering another night, a storm at the round window</td>
+</tr>
+<tr>
+<td><code>tom.jpg</code></td>
+<td>a young Victorian assistant lighthouse keeper in shirtsleeves and braces, guarded and tired, polishing a great brass lamp lens at the top of the tower, a bottle half hidden behind a coil of rope, night outside</td>
+</tr>
+<tr>
+<td><code>nell.jpg</code></td>
+<td>a young Victorian woman in a plain dress and shawl pouring tea in a lighthouse cottage kitchen, a bright helpful smile, ink on her fingers, a logbook open on the table beside the teapot</td>
+</tr>
+<tr>
+<td><code>fenwick.jpg</code></td>
+<td>a stern Victorian inspector in a black frock coat and spectacles at a desk in a lighthouse watch room, a stack of ledgers and an oil can, a pen raised, morning light after a storm</td>
+</tr>
+</tbody>
+</table>
+<p>The model cannot spell, so the prompts ask for no lettering and all the type is set afterwards. Write down the seed and model for each one kept, as Many Worlds does, and say what the model did not paint.</p>
+<p>The paintings will be under CC BY-NC-SA 4.0: <code>LICENSE-DOCS</code>.</p>
+
+  </article>
+</main>
+
+<div class="bands thin"></div>
+<footer><div class="wrap">
+  <p>Made with the help of generative AI models. <a href="ai-use.html">How AI was used</a>. This page is made from <code>art/README.md</code> in the <a href="https://github.com/retroverse-studios/please-go-on">repository</a>. CC BY-NC-SA 4.0. Atari and Atari 2600 are trademarks of their owner. This is an independent project, not made or endorsed by Atari.</p>
+  <p><a href="https://retroverse.studio/">Retroverse Studios</a></p>
+</div></footer>
+</body>
+</html>

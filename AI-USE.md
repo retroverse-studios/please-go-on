@@ -10,7 +10,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
 - Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound. Chose the colours in detail, from Michael Borck's outline of which things should differ.
 - Drew the title, the shelf and the date spin's digits from the cartridge's font, with `tools/art.py`, and the sixteen signs of *Signs of Life*.
-- Wrote the tests, the README and the landing page ([`index.html`](index.html)), and the tool that lays out the poster, the box and the cartridge label.
+- Wrote the tests, the README and the landing page ([`index.html`](index.html)), the look of the hint book and manual pages beside it, and the tool that lays out the poster, the box and the cartridge label.
 - Made the box painting. It came from a generative image model run on my own machine, and the cartridge's real title screen was then put on the monitor in the painting. [`art/README.md`](art/README.md) has the prompts and says what the model did not paint.
 
 The lab kit in [`kit/`](kit/) is copied unchanged from [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit), another of my projects. It was also made with generative AI models.

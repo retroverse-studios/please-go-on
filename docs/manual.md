@@ -74,7 +74,7 @@ The engine is the same for everyone, but people talk in different ways. Learning
 
 ### When nobody understands
 
-If no word in your sentence means anything to a witness, they say something like PLEASE GO ON, as ELIZA did. Try a word they used in their last reply. If you are stuck, talk to someone else: the word you need is usually held by another witness.
+If no word in your sentence means anything to a witness, they say something like PLEASE GO ON, as ELIZA did. Try a word they used in their last reply. If you are stuck, talk to someone else: the word you need is usually held by another witness. If you are still stuck, the [hint book](https://please-go-on.retroverse.studio/hint-book.html) has hints for every book, a small nudge first.
 
 ## Ways to talk
 

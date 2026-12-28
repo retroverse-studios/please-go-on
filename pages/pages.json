@@ -1,0 +1,13 @@
+{
+  "repo": "https://github.com/retroverse-studios/please-go-on",
+  "site": ".",
+  "template": "template.html.in",
+  "pages": [
+    { "from": "HINT-BOOK.md", "to": "hint-book.html", "pdf": true,
+      "description": "Hints for the four cases of PLEASE GO ON, a detective game for the Atari 2600: a nudge, a clearer hint and the answer, each hidden until you click it." },
+    { "from": "docs/manual.md", "to": "manual.html", "toc": 2,
+      "description": "The manual for PLEASE GO ON, a detective game for the Atari 2600: how to play, ways to talk, the four books, and a short history of ELIZA." },
+    { "from": "AI-USE.md", "to": "ai-use.html" },
+    { "from": "art/README.md", "to": "art.html" }
+  ]
+}
