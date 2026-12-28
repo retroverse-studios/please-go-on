@@ -73,18 +73,8 @@ section { padding: 4.5rem 0; }
 .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4.5rem; }
 .hero h1 span { display: block; color: var(--amber); }
 .boxwrap { position: relative; justify-self: center; width: min(100%, 25rem); }
-.box { position: relative; aspect-ratio: 3 / 4; background: var(--night); transform: rotate(2.5deg); box-shadow: -14px 18px 0 #000, -14px 18px 0 2px var(--line); border: 1px solid #000; overflow: hidden; }
-.box svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.box .title { position: absolute; left: 0; right: 0; top: 0; padding: 4% 6% 0; }
-.box .title b { display: block; font: 400 clamp(2.6rem, 9vw, 4.1rem)/.86 var(--display); text-transform: uppercase; color: var(--paper); text-shadow: 0 4px 0 #000; letter-spacing: .01em; }
-.box .title i { display: block; height: .7rem; margin: .7rem 0 .5rem; background: linear-gradient(var(--brick) 0 20%, var(--red) 0 40%, var(--orange) 0 60%, var(--amber) 0 80%, var(--yellow) 0); }
-.box .title small { font: 700 .8rem/1.2 var(--cond); letter-spacing: .26em; text-transform: uppercase; color: var(--amber); }
-.box .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: .55rem 6% .5rem; background: rgba(7, 9, 15, .82); font: 700 .78rem/1.2 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--paper); display: flex; justify-content: space-between; gap: .5rem; }
-.burst { position: absolute; left: -3.4rem; bottom: -2.6rem; width: 9.5rem; height: 9.5rem; display: grid; place-items: center; text-align: center;
-         background: var(--red); color: #fff; font: 400 1.35rem/1 var(--display); text-transform: uppercase; transform: rotate(-12deg);
-         clip-path: polygon(50% 0%,61% 12%,75% 6%,79% 21%,94% 21%,91% 36%,100% 50%,91% 64%,94% 79%,79% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,21% 79%,6% 79%,9% 64%,0% 50%,9% 36%,6% 21%,21% 21%,25% 6%,39% 12%); }
-.burst b { display: block; font-size: 2.2rem; font-weight: 400; color: var(--yellow); }
-.standin { position: absolute; right: -6px; top: -14px; z-index: 2; }
+.box { display: block; position: relative; aspect-ratio: 3 / 4; background: var(--night); transform: rotate(2.5deg); box-shadow: -14px 18px 0 #000, -14px 18px 0 2px var(--line); border: 1px solid #000; overflow: hidden; }
+.box img { width: 100%; height: 100%; display: block; }
 
 /* ---- the shouted strip ---- */
 .strip { background: var(--amber); color: var(--ink); overflow: hidden; white-space: nowrap; padding: .55rem 0 .45rem; font: 400 1.6rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
@@ -184,8 +174,6 @@ footer p { max-width: 52rem; }
   .hero, .case, .two { grid-template-columns: 1fr; }
   .shots, .shelf { grid-template-columns: 1fr; }
   .boxwrap { width: min(100%, 21rem); }
-  .burst { left: -.6rem; bottom: -2.4rem; width: 7.5rem; height: 7.5rem; font-size: 1.05rem; }
-  .burst b { font-size: 1.7rem; }
   section { padding: 3.2rem 0; }
 }
 </style>
@@ -222,97 +210,7 @@ footer p { max-width: 52rem; }
       <p class="small">For the Atari 2600. 128K, cartridge type 3E, no extra chips. Plays in your browser, in Stella, or on a Harmony, UnoCart or PlusCart.</p>
     </div>
     <!-- trailer --><div class="rv-side"><a class="rv-card" data-trailer data-captions="trailer/please-go-on.vtt" href="trailer/please-go-on.mp4" aria-label="Watch the Please Go On trailer, 52 seconds"><img src="trailer/please-go-on.jpg" width="1280" height="720" alt=""><span class="rv-play" aria-hidden="true"></span><span class="rv-label"><span>Watch the trailer</span><span>0:52</span></span></a><!-- /trailer --><div style="width:100%;zoom:0.5"><div class="boxwrap">
-      <div class="box" role="img" aria-label="The box: PLEASE GO ON in tall letters over five bands of red and amber, above a lighthouse on a rock at night, its lamp dark, and a small boat broken on the reef below">
-        <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#05070f"/><stop offset=".45" stop-color="#16213f"/><stop offset=".72" stop-color="#3a3350"/><stop offset=".8" stop-color="#7a4a3c"/>
-            </linearGradient>
-            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#1b2a44"/><stop offset="1" stop-color="#060a14"/>
-            </linearGradient>
-            <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#8f8a80"/><stop offset=".35" stop-color="#efe6d2"/><stop offset="1" stop-color="#5d5a55"/>
-            </linearGradient>
-            <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#5a1812"/><stop offset=".35" stop-color="#c8362f"/><stop offset="1" stop-color="#3d100c"/>
-            </linearGradient>
-            <radialGradient id="moonglow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#f6e7b8" stop-opacity=".55"/><stop offset="1" stop-color="#f6e7b8" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="ember" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#f0a830" stop-opacity=".9"/><stop offset="1" stop-color="#f0a830" stop-opacity="0"/>
-            </radialGradient>
-            <clipPath id="towerclip"><path d="M262 330 L338 330 L362 640 L238 640 Z"/></clipPath>
-          </defs>
-          <rect width="600" height="800" fill="url(#sky)"/>
-          <g fill="#efe6d2" opacity=".8">
-            <circle cx="60" cy="250" r="1.6"/><circle cx="130" cy="300" r="1.2"/><circle cx="520" cy="270" r="1.4"/><circle cx="440" cy="330" r="1.1"/>
-            <circle cx="210" cy="260" r="1"/><circle cx="560" cy="360" r="1.2"/><circle cx="90" cy="380" r="1"/><circle cx="380" cy="250" r="1.3"/>
-          </g>
-          <circle cx="455" cy="355" r="110" fill="url(#moonglow)"/>
-          <circle cx="455" cy="355" r="44" fill="#f3e6bd"/>
-          <path d="M330 372 q40 -34 92 -14 q30 -30 78 -6 q46 -10 70 22 q30 6 30 30 L600 420 L330 420 Z" fill="#1c2238"/>
-          <path d="M0 330 q50 -30 110 -8 q40 -26 96 -2 q30 10 20 34 L0 380 Z" fill="#141a2d"/>
-          <path d="M0 520 L600 520 L600 800 L0 800 Z" fill="url(#sea)"/>
-          <path d="M0 520 q75 -10 150 0 t150 0 t150 0 t150 0" stroke="#7a4a3c" stroke-width="3" fill="none" opacity=".6"/>
-          <!-- the rock -->
-          <path d="M150 700 L200 640 L236 628 L262 600 L340 600 L372 626 L420 640 L470 700 L510 800 L120 800 Z" fill="#10131c"/>
-          <path d="M200 640 L236 628 L262 600 L300 606 L262 650 L220 660 Z" fill="#232838"/>
-          <!-- the cottage, one window lit -->
-          <path d="M170 690 L190 650 L250 640 L250 700 Z" fill="#10131c"/>
-          <path d="M176 622 L240 622 L240 660 L176 660 Z" fill="#2a2a33"/>
-          <path d="M168 624 L208 596 L248 624 Z" fill="#1a1a22"/>
-          <rect x="214" y="633" width="14" height="14" fill="#f0a830"/>
-          <circle cx="221" cy="640" r="22" fill="url(#ember)" opacity=".7"/>
-          <!-- the tower -->
-          <path d="M262 330 L338 330 L362 640 L238 640 Z" fill="url(#tower)"/>
-          <g clip-path="url(#towerclip)">
-            <rect x="220" y="390" width="160" height="44" fill="url(#band)"/>
-            <rect x="220" y="490" width="160" height="44" fill="url(#band)"/>
-            <rect x="220" y="590" width="160" height="50" fill="url(#band)"/>
-          </g>
-          <rect x="290" y="440" width="12" height="20" fill="#0b0d14"/>
-          <rect x="294" y="545" width="12" height="20" fill="#0b0d14"/>
-          <!-- the gallery and the dark lantern -->
-          <rect x="246" y="318" width="108" height="14" fill="#1b1b22"/>
-          <path d="M248 318 L248 300 M262 318 L262 300 M276 318 L276 300 M290 318 L290 300 M304 318 L304 300 M318 318 L318 300 M332 318 L332 300 M346 318 L346 300 M352 318 L352 300" stroke="#2c2c36" stroke-width="3"/>
-          <rect x="246" y="298" width="108" height="5" fill="#2c2c36"/>
-          <rect x="266" y="246" width="68" height="56" fill="#05060a" stroke="#3a3a46" stroke-width="4"/>
-          <path d="M283 246 L283 302 M300 246 L300 302 M317 246 L317 302" stroke="#3a3a46" stroke-width="3"/>
-          <path d="M258 248 Q300 196 342 248 Z" fill="#c8362f"/>
-          <path d="M258 248 Q300 196 342 248" stroke="#5a1812" stroke-width="3" fill="none"/>
-          <rect x="297" y="190" width="6" height="22" fill="#2c2c36"/>
-          <circle cx="300" cy="188" r="6" fill="#2c2c36"/>
-          <!-- no beam: the light is out -->
-          <!-- the sea's crests -->
-          <g stroke="#9fb1c9" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round">
-            <path d="M20 590 q20 -12 40 0 t40 0"/><path d="M480 570 q20 -12 40 0 t40 0"/><path d="M70 660 q24 -14 48 0 t48 0"/>
-            <path d="M500 650 q24 -14 48 0 t48 0"/><path d="M10 740 q30 -16 60 0 t60 0"/><path d="M520 740 q30 -16 60 0"/>
-          </g>
-          <!-- the boat on the reef -->
-          <g transform="translate(560 676) rotate(14) scale(-1 1)">
-            <path d="M0 0 L110 0 L92 26 L14 26 Z" fill="#3a2418"/>
-            <path d="M0 0 L110 0" stroke="#7a5236" stroke-width="3"/>
-            <path d="M52 0 L58 -88" stroke="#3a2418" stroke-width="5"/>
-            <path d="M58 -84 L96 -20 L56 -14 Z" fill="#cfc4ad" opacity=".85"/>
-            <circle cx="18" cy="-6" r="4" fill="#f0a830"/>
-            <circle cx="18" cy="-6" r="16" fill="url(#ember)" opacity=".8"/>
-          </g>
-          <path d="M440 712 L470 692 L496 708 L530 696 L580 722 L540 736 L470 734 Z" fill="#0c0f17"/>
-          <g stroke="#dfe6ef" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round">
-            <path d="M432 708 q12 -18 26 -6"/><path d="M566 714 q14 -20 30 -4"/>
-          </g>
-          <!-- rain -->
-          <g stroke="#9fb1c9" stroke-width="1.4" opacity=".22">
-            <path d="M40 420 l-14 40 M140 380 l-14 40 M230 450 l-14 40 M420 430 l-14 40 M520 470 l-14 40 M90 520 l-14 40 M370 500 l-14 40 M560 400 l-14 40 M180 560 l-14 40 M470 580 l-14 40"/>
-          </g>
-        </svg>
-        <div class="title"><b>Please go on</b><i></i><small>Book one &middot; The Dark Light, 1871</small></div>
-        <div class="foot"><span>1 player &middot; joystick</span><span>128K cartridge</span></div>
-      </div>
-      <span class="tag standin">Stand-in painting</span>
-      <div class="burst"><span><b>3</b>endings<br>to find!</span></div>
+      <a class="box" href="#extras" aria-label="The box, to print"><img src="assets/extra-box.jpg" width="600" height="800" alt="The box: PLEASE GO ON over a painting of a library at night, with an old monitor showing the game's title in colour. A red burst says 4 books, 12 endings"></a>
     </div></div><!-- trailer-end --></div><!-- /trailer-end -->
   </div>
 </div>

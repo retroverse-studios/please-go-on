@@ -36,7 +36,7 @@ The landing page is `index.html`, published at <https://please-go-on.retroverse.
 | `make print` | Lays out the poster, the box and the cartridge label as HTML in `build/print/` and has headless Chrome make each a PDF and a PNG in `downloads/`: `tools/print_art.py`. The screens on them are the real cartridge's; the painting is `art/boxart-screen.jpg`, with the title put on its monitor by `tools/box_screen.py` |
 | `python3 kit/tools/check_page.py` | Opens the player in headless Chrome and checks the cartridge starts |
 
-The paintings are still to come: `art/README.md` has the prompts.
+The box painting is made. The others are still to come: `art/README.md` has the prompts.
 
 ## Play in a terminal
 

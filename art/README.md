@@ -6,7 +6,7 @@ It was made with limn and the SDXL model `juggernautXL_v9` on the author's own m
 
 The title screen goes on the monitor in Python, with `tools/box_screen.py`: `assets/title.png` cropped to its picture, scaled into the screen's rectangle (343, 569 to 551, 767), brightened, with a soft glow and rounded corners, over near black. `make print` does it again each time, so the box shows the title as it is now. It has been the title in colour since 2026-12-28.
 
-The rest are still to make. The box on the landing page's first screen is still the SVG stand-in.
+The landing page shows this box at the top, under the trailer, since 2026-12-28. The rest are still to make.
 
 Wanted:
 
