@@ -30,6 +30,8 @@ Left and right change the group. Up and down choose a word. Fire adds it to your
 
 **Say it.** Hold fire for a second, or choose SAY IT from TALK. The reply prints a letter at a time, like a teletype. Press fire to print the rest at once. Read every reply twice.
 
+**Don't worry about grammar.** Witnesses listen for words they know, not for good sentences. LIGHT THE SAW I works as well as I SAW THE LIGHT, saying a word twice does no harm, and often one word is enough. Some witnesses hand your words back to you, so a tidy sentence gets a tidier reply. What counts is which words you choose: an extra one can change the subject, or put a suspicious witness on guard. The sentence that solves the case needs several words together, and those can go in any order too.
+
 **Learn words.** When a reply teaches you a word, NEW WORD shows in green under the reply, and the word joins its group. A word you do not hold yet cannot be said. Most of a book's words are earned this way, and they are the clues.
 
 **Leave.** GOODBYE in TALK takes you back to the list of witnesses. What they told you stays told.
