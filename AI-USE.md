@@ -10,7 +10,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - Wrote the engine as a Python model (`tools/engine.py`), and the book checker, the solver and the terminal player beside it.
 - Wrote the four books in [`books/`](books/): the witnesses, their scripts, the word lists, the endings and the walkthroughs. All of it is invented.
 - Wrote the cartridge in 6502 assembly ([`src/`](src/)): the engine, the screens, the title, the shelf, the date spin and the sound. Chose the colours in detail, from Michael Borck's outline of which things should differ.
-- Worked out how to send a closed case to a phone in one QR code, and wrote the part of the cartridge that makes it. The idea of reports from the games is mine.
+- Worked out how to send a closed case to a phone in one QR code, and wrote the part of the cartridge that makes it. The idea of reports from the games is mine. The "Open my report" button in the browser player, which takes the same letters from the cartridge's memory, was written with generative AI models too. Its code is in the [reports](https://github.com/retroverse-studios/reports/tree/main/button) repo.
 - Drew the title, the shelf and the date spin's digits from the cartridge's font, with `tools/art.py`, and the sixteen signs of *Signs of Life*.
 - Wrote the tests, the README and the landing page ([`index.html`](index.html)), the look of the hint book and manual pages beside it, and the tool that lays out the poster, the box and the cartridge label.
 - Made the box painting. It came from a generative image model run on my own machine, and the cartridge's real title screen was then put on the monitor in the painting. [`art/README.md`](art/README.md) has the prompts and says what the model did not paint.

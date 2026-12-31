@@ -141,13 +141,16 @@
   <h2>Play it now! Right here!</h2>
   <p class="lede">Power on, then click the screen so it hears the keys. Press Space at the title, choose a book on the shelf, and press Space again. The date spins to the book's year, and the case begins.</p>
   <div class="player">
-    <div class="screen" id="screen" tabindex="0" aria-label="The game screen. Click it, then use the arrow keys and Space.">
-      <canvas id="tv"></canvas>
-      <div class="cover" id="cover">
-        <img src="assets/opening.png" width="560" height="520" alt="">
-        <button class="btn go" id="power" type="button">Power on</button>
-        <p class="note" id="status">The cartridge runs in a 2600 emulator, here in your browser.</p>
+    <div>
+      <div class="screen" id="screen" tabindex="0" aria-label="The game screen. Click it, then use the arrow keys and Space.">
+        <canvas id="tv"></canvas>
+        <div class="cover" id="cover">
+          <img src="assets/opening.png" width="560" height="520" alt="">
+          <button class="btn go" id="power" type="button">Power on</button>
+          <p class="note" id="status">The cartridge runs in a 2600 emulator, here in your browser.</p>
+        </div>
       </div>
+      <div id="ready" role="status" hidden></div>
     </div>
     <div class="side">
       <h3>Controls</h3>
@@ -254,6 +257,7 @@ python3 tools/play.py books/signs-of-life</pre>
     <figure><img src="assets/code.png" width="560" height="520" alt="The real screen: a black QR code on white, and under it POINT YOUR PHONE AT THIS in white and FIRE: BACK in yellow" loading="lazy"><figcaption><b>A code for your phone</b>Push right. This one works, and it gives One Passenger Short away.</figcaption></figure>
   </div>
   <p>Point your phone's camera at the code and the case file opens, in the look of the book's own year: how you asked, the questions that mattered, and what each witness said to them. Name it, print it, keep it. A case you save stays in your own browser and nowhere else.</p>
+  <p>No phone? If you play on this page, an Open my report button appears under the screen when the case is closed!</p>
   <div class="buttons">
     <a class="btn go" href="https://reports.retroverse.studio/please-go-on/samples.html">See some case files</a>
   </div>
@@ -345,6 +349,7 @@ I'm listening, please go on</p></details>
   <p><a href="https://github.com/retroverse-studios/please-go-on">github.com/retroverse-studios/please-go-on</a> &middot; <a href="https://retroverse.studio/">Retroverse Studios</a></p>
 </div></footer>
 <script src="play/stellerator-embedded.js"></script>
+<script src="play/report-button.js"></script>
 <script>
 (function () {
   'use strict';
@@ -368,7 +373,7 @@ I'm listening, please go on</p></details>
       var response = await fetch('downloads/please-go-on.bin');
       if (!response.ok) throw new Error('the cartridge did not load: ' + response.status);
       var rom = new Uint8Array(await response.arrayBuffer());
-      st = new S(canvas, 'play/worker/stellerator.js', {
+      st = new S(canvas, 'play/report-worker.js', {
         gamma: 1,
         scalingMode: S.ScalingMode.qis,
         tvEmulation: S.TvEmulation.composite,
@@ -382,6 +387,7 @@ I'm listening, please go on</p></details>
       setPicture();
       setSound(soundOn);
       cover.hidden = true;
+      if (window.ReportButton) ReportButton.watch({ stellerator: st, rom: rom, base: 'play/', el: document.getElementById('ready'), className: 'btn go' });
       reset.disabled = select.disabled = false;
       screen.focus();
       window.addEventListener('resize', function () { st.isFullscreen() || st.resize(); });
